@@ -67,3 +67,9 @@ attempt. Say where the value came from, and never infer it from a status.
 DANFSe for an NFS-e — base64-encoded in `content_base64`. The XML is the legally valid
 document; the PDF is a convenience. A `502` from it means the authorizer is unavailable, not
 that the invoice is wrong: say which, because the two lead the person to do opposite things.
+
+`get_invoice_xml` returns the authorized XML of a document the company issued, by access key
+and `document_type` (`nfe` or `nfse`) — the legal document itself, where the PDF is its
+rendering. Read-only. An XML above 500 KB is not inlined: the answer says to download it with
+the SDK or the API, using the company's API key; relay that rather than retrying. For an NF-e issued **against** the company the
+tool is `get_received_invoice_xml` — see `received-invoices`.

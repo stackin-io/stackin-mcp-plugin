@@ -22,7 +22,7 @@ Ask in plain language — *"issue an NFS-e for this service"*, *"why was my last
 *"cancel invoice 1042 and tell me the reason code"* — and the model does it through Stackin,
 against SEFAZ and the municipal NFS-e webservices.
 
-**Forty-three tools, fourteen skills, one hosted server.** No SDK to install, no XML to sign, no
+**Fifty-two tools, seventeen skills, one hosted server.** No SDK to install, no XML to sign, no
 certificate to juggle in the client.
 
 - 🧾 **NF-e** (goods) and **NFS-e** (services) — issue, consult, cancel
@@ -37,6 +37,9 @@ certificate to juggle in the client.
 - 🚀 **First invoice from the conversation** — see what blocks the company, complete its address from the registry, test in homologation, then go to production
 - 🧭 **Rejection explained** in plain words, with the field at fault, and **item classification** suggested from a description, always confirmed before use
 - 📊 **Stats** — how many documents, how much billed, whether rejections are rising
+- 💳 **Account and credit** — read the plan, the usage, the credit ledger and the packs for sale; buying stays in the dashboard
+- 📬 **Notifications** — read the inbox and mark what you have seen
+- 🛍️ **Connected store** — read the Nuvemshop orders and data requests, read only
 - 🔔 **Webhooks** — register, list and remove endpoints, and see whether deliveries arrive
 
 ## Table of contents
@@ -87,7 +90,7 @@ claude plugin marketplace add stackin-io/stackin-mcp-plugin
 claude plugin install stackin@stackin
 ```
 
-The plugin brings the fourteen skills and points Claude Code at `https://mcp.stackin.io/mcp`.
+The plugin brings the seventeen skills and points Claude Code at `https://mcp.stackin.io/mcp`.
 **There is nothing to configure**: the first tool call answers 401 with `WWW-Authenticate`,
 and Claude Code follows it — run `/mcp` in the session, authorize in the browser that opens,
 and the token is stored for you.
@@ -392,6 +395,13 @@ registration (`/oauth/register`), so a client that registers itself gets a `clie
 anyone being asked. Cursor can also hold static client credentials under an `auth` key instead
 of registering dynamically.
 
+**What a connection is asked to allow.** The consent screen lists the scopes. Four of them
+cover the account and the store: `account:read`, `billing:read`, `notifications` and
+`integration:read`. `get_account`, `get_billing` and `notifications` read a person, not a
+company, so they need the OAuth connection: an API key is refused with `user_required`.
+`get_integrations` needs `integration:read`. A connection made before these scopes existed is
+asked to reconnect the first time one of the tools is used.
+
 The browser leg has been completed from ChatGPT and from Claude Code (the plugin's
 `.mcp.json` carries no header, so every call it makes runs on an OAuth token). If a client
 stops midway, look at the `redirect_uri` it uses: `/oauth/authorize` only accepts a URI the
@@ -405,18 +415,21 @@ description cannot carry on its own.
 | Skill | What it carries |
 |---|---|
 | `issue-invoice` | Which document the situation needs, checking the company is ready, looking the recipient up in the client registry and each line in the catalog, and validating before issuing |
-| `first-invoice` | From "not ready" to the first real document: readiness once, completing the company with `update_company`, a test in homologation, then production |
-| `consult-invoice` | Finding a document, which identifier each operation takes, settling an `OUTCOME_UNKNOWN` NFS-e by its DPS id, and counting with `invoice_stats` |
+| `first-invoice` | From "not ready" to the first real document: readiness once, completing the company with `update_company`, reading the NFS-e profile, the document counters, the reference tables and a CEP first, a test in homologation, then production |
+| `consult-invoice` | Finding a document, which identifier each operation takes, settling an `OUTCOME_UNKNOWN` NFS-e by its DPS id, reading the authorized XML with `get_invoice_xml`, and counting with `invoice_stats` |
 | `cancel-invoice` | Confirming before an irreversible act, and when a correction letter is the right tool instead |
 | `diagnose-invoice` | Reading the tax authority's own rejection code, `explain_rejection`, and choosing between reissue and correction |
 | `correct-invoice` | Filing a correction letter against an authorized NF-e, and what a CC-e may not change |
 | `invalidate-numbering` | Checking what was already declared, then declaring an NF-e range reserved and never used |
-| `received-invoices` | Reading documents other companies issued against this one, downloading their full XML, and answering them |
+| `received-invoices` | Reading documents other companies issued against this one, downloading their full XML, reading their stats, detail and PDF with `get_received_invoice`, and answering them |
 | `fiscal-lookup` | Resolving an NCM, CFOP or CEST before issuing, and treating a `classify_item` suggestion as one, and simulating IBS/CBS with `calculate_ibs_cbs` |
 | `taxpayer-lookup` | Confirming who a tax id belongs to, and why a 404 is not an invalid CNPJ |
 | `manage-clients` | Finding, saving and fixing the company's saved clients, and why a duplicate is refused |
 | `manage-items` | Finding, saving and fixing the company's catalog of products and services, and issuing from it with `item_id` |
-| `select-company` | Choosing which company a call acts for when one connection covers several |
+| `select-company` | Choosing which company a call acts for when one connection covers several, and seeing the apps connected to it |
+| `account-billing` | Reading the person's profile, the account's plan and usage, the credit ledger and the packs for sale; never buying credit or changing a plan |
+| `notifications` | Reading the inbox, unread first, and marking read only when asked |
+| `integrations` | Reading the connected Nuvemshop store's orders by status and its data requests, read only |
 | `manage-webhooks` | Registering an endpoint once, never echoing its secret, changing its events in place with `update_webhook`, removing one, and reading its deliveries |
 
 ## What is in this repository
@@ -437,7 +450,7 @@ server itself lives at `https://mcp.stackin.io/mcp` and speaks the Model Context
 | `gemini-extension.json` | Gemini CLI extension: the hosted server and `GEMINI.md` as context |
 | `GEMINI.md` | The skills and the rules every call follows, for Gemini CLI |
 | `server.json` | The MCP Registry entry |
-| `skills/` | The fourteen workflows that need more than a tool description |
+| `skills/` | The seventeen workflows that need more than a tool description |
 | `assets/` | Icon and logo |
 | `scripts/` | `check_skills.py` (skills against the live server), `check_manifests.py` (every manifest, the app id, one version) |
 
@@ -588,6 +601,13 @@ fourteen skills.
 complement and abroad fields; an NFS-e carries one line and an MEI cannot send the fields the
 API refuses with `*_NOT_FOR_MEI`. `suggest_nbs` lists the NBS candidates for a service code,
 covered by `fiscal-lookup`. **Forty-three tools now**, fourteen skills.
+
+**The dashboard reads, stackin-mcp v0.23.0.** `get_invoice_xml`, `get_received_invoice`,
+`get_company_info`, `get_reference_data`, `get_integrations`, `get_account`, `get_billing` and
+`notifications`, with the `account:read`, `billing:read`, `notifications` and `integration:read`
+scopes. The skills `account-billing`, `notifications` and `integrations` are new; `consult-invoice`,
+`received-invoices`, `first-invoice` and `select-company` grew. **Fifty-two tools now**,
+seventeen skills.
 
 **The connector caches the tool list from the moment it was scanned.** The app was authorized
 at 10:48 on 2026-09-06 and the NFS-e restriction went live at 12:00, so ChatGPT kept
