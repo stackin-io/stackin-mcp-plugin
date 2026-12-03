@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.9.1 — 2026-12-03
+
+### Docs
+- **skills:** change webhook events with update_webhook (#25) (#26)
+
+### CI
+- **conventional-commit:** name the job conventional-commit, the check the platform requires
+
 ## v1.9.0 — 2026-11-25
 
 ### Features
