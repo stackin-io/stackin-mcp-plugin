@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.10.0 — 2026-12-03
+
+### Docs
+- **skills:** account, billing, notifications and integrations skills (#28) (#29)
+
 ## v1.9.1 — 2026-12-03
 
 ### Docs
