@@ -1,6 +1,6 @@
 ---
 name: manage-webhooks
-description: Register, list and remove the URLs that receive a company's document events, and check whether one is actually receiving.
+description: Register, list, change the events of and remove the URLs that receive a company's document events, and check whether one is actually receiving.
 ---
 
 # Managing webhooks
@@ -16,7 +16,7 @@ connection never delivers production documents, and the other way round.
 
 ## Before creating one
 
-`list_webhooks` first. Each row is one endpoint: its `id` (what `delete_webhook` takes), the
+`list_webhooks` first. Each row is one endpoint: its `id` (what `update_webhook` and `delete_webhook` take), the
 URL, the events and whether it is active. Secrets are never returned.
 
 **Every endpoint gets every event it subscribes to.** Two registrations of the same URL are
@@ -38,6 +38,18 @@ there, say so instead of registering it again.
   an NF-e issued against the company was stored, summary or full, the first time —
   and `received_invoice.full_document` — its full XML arrived after a manifestation);
   omitted means every one, including events added later.
+
+## Changing its events
+
+`update_webhook` with the endpoint's id from `list_webhooks` and `events`, the whole list the
+endpoint receives from now on — it replaces the current ones, it does not add to them. Read
+the resulting list back and confirm it before calling. The URL and the secret stay as they
+are, and the deliveries already queued are kept.
+
+**Never delete and register again to change the events.** That drops the queued deliveries,
+and the new endpoint has a new `id`. An `id` the company does not have, or an inactive
+endpoint, is refused (404); say so and run `list_webhooks` again instead of registering a
+new one.
 
 ## Removing one
 

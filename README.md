@@ -417,7 +417,7 @@ description cannot carry on its own.
 | `manage-clients` | Finding, saving and fixing the company's saved clients, and why a duplicate is refused |
 | `manage-items` | Finding, saving and fixing the company's catalog of products and services, and issuing from it with `item_id` |
 | `select-company` | Choosing which company a call acts for when one connection covers several |
-| `manage-webhooks` | Registering an endpoint once, never echoing its secret, removing one, and reading its deliveries |
+| `manage-webhooks` | Registering an endpoint once, never echoing its secret, changing its events in place with `update_webhook`, removing one, and reading its deliveries |
 
 ## What is in this repository
 
