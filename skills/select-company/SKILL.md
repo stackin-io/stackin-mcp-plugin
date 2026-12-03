@@ -30,12 +30,18 @@ same for every company in it.
 Call it before acting when the person has more than one company, or when a tool answered that
 it needs one. Do not ask the person for a UUID; this is where it comes from.
 
+## Seeing the apps on a company
+
+`get_company_info` with `view` `connected_apps` lists the apps authorized on the company, for
+"which assistants and integrations can act on my company". It reads; it does not authorize
+or revoke one — that is the dashboard. It names the company like any other call.
+
 ## Naming the company on a call
 
 Every tool that touches a company's documents takes `company_id` or `company_tax_id`.
 **One of them, never both** — they name the same company two ways, and both at once is
 refused before anything is sent. The lookups — `lookup_fiscal_code`, `search_fiscal_codes`,
-`list_fiscal_kinds`, `search_cities` and `lookup_taxpayer` — read published tables, not a company's data, and
+`list_fiscal_kinds`, `search_cities`, `lookup_taxpayer` and `get_reference_data` — read published tables, not a company's data, and
 take neither.
 
 `company_tax_id` is **the company using Stackin**, never the recipient and never a taxpayer

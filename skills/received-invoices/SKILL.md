@@ -32,6 +32,20 @@ a manifestation (`210210` or `210200`), on a later read (the scheduled one, or
 `sync_received_invoices`). Offer that path; never file a manifestation just to get the XML
 without the person choosing the position.
 
+## Stats, one document, its PDF
+
+`get_received_invoice` is read-only and takes a `view`:
+
+- `stats` — counts, amount, suppliers and the answers still pending, over `days` (30 if
+  unset, up to 365). Use it for "how much came in this month", not paging the list.
+- `detail` — one document, with its XML data and events, by the `received_id` that
+  `list_received_invoices` returns (not the access key). It works on a summary too; a long
+  list inside it is cut to 20 rows, so say when it was.
+- `pdf` — the DANFE, base64, by `received_id`. It needs the full document: before it arrives
+  the answer is a 404, and a 402 means the account has nothing left to pay for it, which
+  `get_usage` explains. Above 2 MB it is not inlined: the answer says to download it with the
+  SDK or the API.
+
 ## The four positions, and what each one claims
 
 | Code | Meaning | Weight |

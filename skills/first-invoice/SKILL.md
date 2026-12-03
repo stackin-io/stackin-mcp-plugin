@@ -66,6 +66,27 @@ if they would rather not, give them `fix_url` to fill the address in the dashboa
 does not help, and neither does another readiness call; wait for them to say they did one of
 the two.
 
+### Reading before writing
+
+Three read-only tools answer questions that come up while completing the company. None of
+them changes anything.
+
+- `get_company_info` with `view` `nfse_profile` — the NFS-e fields and settings the company
+  may fill. `service_code` (`1.07`, `01.07.02` or `010702`) and `competence_date`
+  (`YYYY-MM-DD`) narrow it; without them it is the company's own code and today. Read it
+  before asking the person for an NFS-e field, so only what applies is asked.
+- `get_company_info` with `view` `document_counters` — the next number per document type and
+  series. Use it for "what is my next number", never to pick a number: numbering belongs to
+  the issuance.
+- `get_reference_data` — published tables, not the company's: `countries`; `subdivisions`
+  and `fiscal_fields` of a country code (`BR`); `item_fields` of `nfe` or `nfse`; and
+  `postal_code` for a CEP, which answers the street and city. A CEP answer is something to
+  show the person and confirm, like the registry's address: the IBGE code still comes from
+  `search_cities` or `municipality_name`.
+
+When the connection covers several companies, the `get_company_info` calls name one — see
+`select-company`; `get_reference_data` takes none.
+
 ## 3. A test in homologation
 
 Every connection is authorized for one environment, chosen on the consent screen;
