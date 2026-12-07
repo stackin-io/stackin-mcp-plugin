@@ -139,6 +139,26 @@ which — never pick the first.
   offset; defaults to the emission moment and may not be later than it) and
   `contingency_reason` (why, 15 to 256 characters; the API has a default reason) may be sent.
   Both are refused without `contingency`, and only when the person gave them.
+- **The reform fields** — NF-e only, each only when the person gave the value; nothing is
+  inferred and a field the person did not mention stays out of the call:
+  - On the order: `supply_place_indicator` (cIndOp, six digits; `010104` and `010105` are
+    refused), `advance_payment_keys` (1 to 99 keys of the model 55 NF-es that billed advance
+    payments), `issuer_ibs_cbs_regime` (`"1"` to `"4"`: `"1"` only for CRT 1 or 2, the others
+    only for CRT 3), `issuer_suframa_registration` (8 or 9 digits) and `payment_links` (1 to 99
+    of `transaction_id`, `method`, `receiver_tax_id`, `psp_tax_id_root`).
+  - On a line: `simples_activity` (`01`, `02`, `03`, `04` or `90`), `net_unit_price` with
+    `net_amount` (always both), `referenced_document` (`access_key` and `item_number`, not
+    together with `referenced_keys`) and `ibs_cbs.simples_national` (`cbs_rate`, and
+    `ibs_rate` where the issuer's regime asks for it).
+  - In production, `issuer_ibs_cbs_regime`, `payment_links`, `simples_activity`, the net
+    values and `simples_national` are refused before 2026-12-14 (Brasília); homologation takes
+    them now. The other four reach production now.
+- **The NFS-e fields of NT 009** — homologation only, production refuses them, and only when
+  the person gave them: `nfse.foreign_trade` documents (`invoice_number`, `invoice_amount`,
+  `import_duimp`, `export_due`, `exchange_contract`), `nfse.deductions.foreign_trade_adjustment`
+  (an exported service only) and `ibs_cbs.condominium` on the line (service code 99.05 only).
+  Their full shape is the `stackin://schemas/nfse` and `stackin://schemas/invoice-item`
+  resources. `validate_invoice_payload` takes the same fields and runs the API's checks first.
 
 ## Order
 
