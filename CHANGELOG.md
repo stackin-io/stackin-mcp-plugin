@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.11.0 — 2026-12-07
+
+### Docs
+- **skills:** name the new optional NF-e and NFS-e fields in issue-invoice (#32)
+
 ## v1.10.0 — 2026-12-03
 
 ### Docs
