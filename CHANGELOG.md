@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.12.1 — 2026-12-08
+
+### Bug Fixes
+- **skills:** name the real NFS-e line field discount (#39) (#40)
+
 ## v1.12.0 — 2026-12-08
 
 ### Features
