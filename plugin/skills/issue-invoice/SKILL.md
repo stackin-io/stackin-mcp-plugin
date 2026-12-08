@@ -21,7 +21,7 @@ any field.
   taxpayer ID are enough, and the recipient's address is optional. Each item also carries a
   **service_code** (LC 116/2003 `item.subitem`); leaving it out falls back to the company's
   fiscal profile, so send it only when this service differs from what that profile issues.
-  Two more are NFS-e only: `service_discount` for an unconditional discount, and
+  Two more are NFS-e only: `discount` for an unconditional discount (on NFS-e lines only), and
   `tax_retained` when the ISSQN is withheld by the buyer.
 
 An NFS-e carries **one line**: more is refused with `NFSE_SINGLE_ITEM`. Beyond that it
