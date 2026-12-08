@@ -94,18 +94,18 @@ O mesmo pedido em três clientes: o modelo lê a última nota, mostra os dados, 
 então emite.
 
 <p align="center">
-  <img src="assets/screens/claude.svg" width="900" alt="Conversa no Claude: o usuário pede uma nova nota como a última, a Stackin lista as notas, mostra um cartão com os dados (NFS-e, Empresa Exemplo Ltda, R$ 5.000,00) e, depois do sim do usuário, emite e oferece o PDF da DANFSe">
-  <br><sub>Claude. Os dados são inventados.</sub>
+  <img src="assets/screens/claude.svg" width="900" alt="Mock de conversa no Claude: o usuário pede uma nova nota como a última, a Stackin lista as notas, mostra um cartão com os dados (NFS-e, Empresa Exemplo Ltda, R$ 5.000,00) e, depois do sim do usuário, emite e oferece o PDF da DANFSe">
+  <br><sub>Claude (mock ilustrativo). Os dados são inventados.</sub>
 </p>
 
 <p align="center">
-  <img src="assets/screens/chatgpt.svg" width="900" alt="Conversa no ChatGPT: o mesmo fluxo de NFS-e com a Stackin, cartão de confirmação, status de emitida e o PDF da DANFSe">
-  <br><sub>ChatGPT. Os dados são inventados.</sub>
+  <img src="assets/screens/chatgpt.svg" width="900" alt="Mock de conversa no ChatGPT: o mesmo fluxo de NFS-e com a Stackin, cartão de confirmação, status de emitida e o PDF da DANFSe">
+  <br><sub>ChatGPT (mock ilustrativo). Os dados são inventados.</sub>
 </p>
 
 <p align="center">
-  <img src="assets/screens/gemini.svg" width="900" alt="Conversa no Gemini: o mesmo fluxo de NFS-e com a Stackin, cartão de confirmação, status de emitida e o PDF da DANFSe">
-  <br><sub>Gemini. Os dados são inventados.</sub>
+  <img src="assets/screens/gemini.svg" width="900" alt="Mock de conversa no Gemini: o mesmo fluxo de NFS-e com a Stackin, cartão de confirmação, status de emitida e o PDF da DANFSe">
+  <br><sub>Gemini (mock ilustrativo). Os dados são inventados.</sub>
 </p>
 
 <details>
@@ -194,8 +194,8 @@ Desktop.
 
 ### ChatGPT
 
-A Stackin está publicada como app do ChatGPT. Para adicionar por conta própria no modo
-desenvolvedor: **chatgpt.com → Plugins → + → Add custom MCP server**, Server URL
+O plugin da Stackin foi enviado ao diretório do ChatGPT e está em revisão pela OpenAI, ainda não
+publicado. Enquanto isso, adicione como conector MCP personalizado, no modo desenvolvedor: **chatgpt.com → Plugins → + → Add custom MCP server**, Server URL
 `https://mcp.stackin.io/mcp`, autenticação **OAuth**, depois crie como plugin e instale. O
 ChatGPT não tem opção de cabeçalho personalizado, então o OAuth é o único caminho. O passo a
 passo, com vídeo, está em [docs.stackin.io/mcp](https://docs.stackin.io/mcp).
