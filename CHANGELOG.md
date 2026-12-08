@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.12.2 — 2026-12-08
+
+### Bug Fixes
+- **ci:** drop the LAST_VERSION floor from the manifest check (#42) (#43)
+- **skills:** name the real NFS-e line field discount (#39) (#40)
+
 ## v1.12.0 — 2026-12-08
 
 ### Features
