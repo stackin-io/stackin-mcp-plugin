@@ -14,13 +14,17 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+PLUGIN = ROOT / "plugin"
+ALLOWED_SUFFIXES = {".md", ".txt", ".json", ".yaml", ".yml", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
+ALLOWED_NAMES = {"LICENSE", "LICENSE.md", "LICENSE.txt", ".gitignore"}
+FORBIDDEN_NAMES = {"AGENTS.md", "CLAUDE.md"}
 APP_ID = re.compile(r"^asdk_app_[0-9a-f]{32}$")
 MANIFESTS = [
     ".app.json",
-    ".mcp.json",
+    "plugin/.mcp.json",
     "server.json",
     "gemini-extension.json",
-    ".claude-plugin/plugin.json",
+    "plugin/.claude-plugin/plugin.json",
     ".claude-plugin/marketplace.json",
     ".codex-plugin/plugin.json",
     ".cursor-plugin/plugin.json",
@@ -29,7 +33,7 @@ MANIFESTS = [
 VERSIONED = [
     "server.json",
     "gemini-extension.json",
-    ".claude-plugin/plugin.json",
+    "plugin/.claude-plugin/plugin.json",
     ".codex-plugin/plugin.json",
     ".cursor-plugin/plugin.json",
 ]
@@ -74,6 +78,32 @@ def check_paths(relative: str, data: dict, errors: list[str]) -> None:
             errors.append(f"{relative}: {key} points at missing path {value}")
 
 
+def check_claude_plugin(data: dict, errors: list[str]) -> None:
+    if not str(data.get("privacyPolicyUrl", "")).startswith("https://"):
+        errors.append("plugin/.claude-plugin/plugin.json: privacyPolicyUrl is missing")
+
+    icon = data.get("icon")
+    if not icon or not (PLUGIN / icon).is_file():
+        errors.append(f"plugin/.claude-plugin/plugin.json: icon points at missing file {icon}")
+
+    skills = data.get("skills")
+    if isinstance(skills, str) and not (PLUGIN / skills).is_dir():
+        errors.append(f"plugin/.claude-plugin/plugin.json: skills points at missing path {skills}")
+
+    for path in sorted(PLUGIN.rglob("*")):
+        if not path.is_file():
+            continue
+
+        relative = path.relative_to(ROOT)
+        accepted = path.name in ALLOWED_NAMES or path.suffix.lower() in ALLOWED_SUFFIXES
+
+        if path.name in FORBIDDEN_NAMES or not accepted:
+            errors.append(f"{relative}: the Claude directory does not accept this file")
+
+        if path.suffix.lower() == ".md" and re.search(r"STACKIN_API_KEY|\$\{", path.read_text()):
+            errors.append(f"{relative}: documentation must show YOUR_API_KEY, not a variable")
+
+
 def main() -> int:
     errors: list[str] = []
     loaded = {name: load(name, errors) for name in MANIFESTS}
@@ -84,6 +114,10 @@ def main() -> int:
     for name in (".codex-plugin/plugin.json", ".cursor-plugin/plugin.json"):
         if loaded[name] is not None:
             check_paths(name, loaded[name], errors)
+
+    claude = loaded["plugin/.claude-plugin/plugin.json"]
+    if claude is not None:
+        check_claude_plugin(claude, errors)
 
     gemini = loaded["gemini-extension.json"]
     if gemini is not None:

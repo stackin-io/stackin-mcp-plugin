@@ -20,7 +20,7 @@
     "cfop",
     "cnpj"
   ],
-  "skills": "./skills/",
+  "skills": "./plugin/skills/",
   "apps": "./.app.json",
   "interface": {
     "displayName": "Stackin",

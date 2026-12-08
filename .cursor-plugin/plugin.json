@@ -35,6 +35,6 @@
     "clients"
   ],
   "logo": "assets/logo.png",
-  "skills": "./skills/",
+  "skills": "./plugin/skills/",
   "mcpServers": "./mcp.json"
 }

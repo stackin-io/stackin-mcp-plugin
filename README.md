@@ -442,15 +442,16 @@ server itself lives at `https://mcp.stackin.io/mcp` and speaks the Model Context
 | `.codex-plugin/plugin.json` | Plugin identity, version, category, legal links |
 | `.app.json` | Maps the plugin to the registered MCP connection |
 | `.agents/plugins/marketplace.json` | Local marketplace, for installing before publishing |
-| `.claude-plugin/plugin.json` | Plugin identity for Claude Code |
-| `.claude-plugin/marketplace.json` | This repository as a marketplace Claude Code can add |
-| `.mcp.json` | The hosted MCP server, for Claude Code |
+| `plugin/.claude-plugin/plugin.json` | Plugin identity for Claude Code, with the icon next to it |
+| `.claude-plugin/marketplace.json` | This repository as a marketplace Claude Code can add; its plugin source is `./plugin` |
+| `plugin/.mcp.json` | The hosted MCP server, for Claude Code |
+| `plugin/` | Everything Claude Code installs, and the folder to submit to the Claude plugin directory |
 | `.cursor-plugin/plugin.json` | Plugin identity for Cursor |
 | `mcp.json` | The hosted MCP server, in Cursor's format |
 | `gemini-extension.json` | Gemini CLI extension: the hosted server and `GEMINI.md` as context |
 | `GEMINI.md` | The skills and the rules every call follows, for Gemini CLI |
 | `server.json` | The MCP Registry entry |
-| `skills/` | The seventeen workflows that need more than a tool description |
+| `plugin/skills/` | The seventeen workflows that need more than a tool description (`skills/` at the root is a symlink for Gemini CLI) |
 | `assets/` | Icon and logo |
 | `scripts/` | `check_skills.py` (skills against the live server), `check_manifests.py` (every manifest, the app id, one version) |
 
@@ -463,13 +464,13 @@ or wrong:
 |---|---|---|
 | ChatGPT / Codex | `.codex-plugin/plugin.json` + `.app.json` | the app id and the hosted MCP |
 | Codex marketplace | `.agents/plugins/marketplace.json` | this repo as a source |
-| Claude Code | `.claude-plugin/marketplace.json`, `.claude-plugin/plugin.json`, `.mcp.json` | the skills and `https://mcp.stackin.io/mcp` |
+| Claude Code | `.claude-plugin/marketplace.json`, `plugin/.claude-plugin/plugin.json`, `plugin/.mcp.json` | the skills and `https://mcp.stackin.io/mcp` |
 | Cursor | `.cursor-plugin/plugin.json`, `mcp.json` | the skills and the server, in Cursor's format |
-| Gemini CLI | `gemini-extension.json`, `GEMINI.md` | the server (`httpUrl`), the context file and `skills/` |
+| Gemini CLI | `gemini-extension.json`, `GEMINI.md` | the server (`httpUrl`), the context file and `skills/` (a symlink to `plugin/skills/`) |
 
 Adding the folder to Claude Code failed with *"No marketplace manifest found …
 (expected .cursor-plugin/marketplace.json or .claude-plugin/marketplace.json)"* until the
-Claude row existed. The skills are shared: every manifest points at `skills/`, so a skill
+Claude row existed. The skills are shared: every manifest points at `plugin/skills/`, so a skill
 written once is read by every client. `scripts/check_manifests.py` runs in CI and fails on an
 empty app id, a logo that does not exist, or manifests that disagree on the version.
 

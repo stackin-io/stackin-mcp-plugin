@@ -14,7 +14,7 @@ import sys
 import urllib.request
 
 ENDPOINT = "https://mcp.stackin.io/mcp"
-SKILLS = pathlib.Path("skills")
+SKILLS = pathlib.Path(__file__).resolve().parent.parent / "plugin" / "skills"
 
 
 def live_tools() -> set[str]:
