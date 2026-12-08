@@ -1,14 +1,33 @@
-# Stackin for Claude: issue NF-e and NFS-e from the conversation
+<p align="center">
+  <img src="https://raw.githubusercontent.com/stackin-io/stackin-mcp-plugin/master/assets/logo.png" alt="Stackin: emissão de nota fiscal eletrônica pelo Claude" width="120">
+</p>
 
-Issue, consult, correct and cancel Brazilian electronic invoices (**nota fiscal eletrônica**:
-NF-e for goods, NFS-e for services) from Claude, through the hosted Stackin MCP server at
-`https://mcp.stackin.io/mcp`. The plugin brings seventeen skills on top of fifty-two tools.
+<h1 align="center">Sua nota fiscal. Até pelo chat.</h1>
 
-## Para empresas e contadores
+<p align="center">
+  Emita, consulte, corrija e cancele NF-e e NFS-e dentro do Claude.
+  A Stackin confere os dados e só emite depois do seu sim.
+</p>
 
-Sua nota fiscal, até pelo chat. Peça em português, do jeito que você falaria com uma pessoa
-do financeiro: *"emita uma NFS-e de R$ 1.500,00 de consultoria para a Empresa Exemplo Ltda"*.
-A Stackin confere os dados, mostra o resumo e só emite depois do seu sim.
+<p align="center">
+  Plugin da Stackin para o Claude e o Claude Code: emita nota fiscal eletrônica pelo chat com MCP
+  (Model Context Protocol).
+</p>
+
+<p align="center">
+  <a href="https://github.com/stackin-io/stackin-mcp-plugin/blob/master/LICENSE"><img alt="Licença MIT" src="https://img.shields.io/badge/license-MIT-2cb556.svg?style=flat"></a>
+  <a href="https://mcp.stackin.io/mcp"><img alt="Servidor MCP" src="https://img.shields.io/badge/MCP-streamable--http-1f7a4d"></a>
+  <a href="https://docs.stackin.io/mcp"><img alt="Documentação" src="https://img.shields.io/badge/docs-docs.stackin.io-informational"></a>
+  <a href="https://app.stackin.io"><img alt="Obter uma chave de API" src="https://img.shields.io/badge/API%20key-app.stackin.io-black"></a>
+</p>
+
+---
+
+## Emita notas sem sair da conversa
+
+Peça em português, do jeito que você falaria com uma pessoa do financeiro: *"emita uma NFS-e de
+R$ 1.500,00 de consultoria para a Empresa Exemplo Ltda"*. A Stackin confere os dados, mostra o
+resumo e só emite depois do seu sim.
 
 - **Quem emite nota** (NF-e de produtos, NFS-e de serviços): emita, consulte, baixe o PDF e o XML e cancele sem sair da conversa.
 - **Escritórios de contabilidade**: uma conexão pode cobrir várias empresas, cada uma com as suas permissões. Você escolhe a empresa em cada pedido.
@@ -20,145 +39,189 @@ Comece em homologação, sem valor fiscal, e passe para produção quando estive
 certificado digital é enviado uma vez em [app.stackin.io](https://app.stackin.io) e fica no
 servidor da Stackin. Você pode conectar por login (OAuth) ou por chave de API.
 
-## Who it is for
+Para conectar, vá direto para [Instalação](#instalação). Dúvidas: [docs.stackin.io](https://docs.stackin.io).
 
-- **Companies that issue NF-e or NFS-e** and want to do it by asking, with a confirmation before anything is issued.
-- **Accounting firms (escritórios de contabilidade)** that handle several companies and need one connection to reach them all.
-- **Developers and integrators** who want Claude to read, issue and reconcile invoices.
+## O que é
 
-## What you can do
+O plugin Stackin para Claude é uma API fiscal brasileira que você usa pelo chat: ele conecta o Claude
+ao servidor MCP hospedado da Stackin, em `https://mcp.stackin.io/mcp`, com cinquenta e duas ferramentas e dezessete skills para
+documentos fiscais brasileiros. O Claude conversa com a Stackin, e a Stackin conversa com a
+SEFAZ e com os webservices municipais de NFS-e. Não há SDK para instalar, XML para assinar nem
+certificado no cliente.
 
-**Issue**
-- NF-e (goods) and NFS-e (services), checking first that the company is ready and validating the payload before it goes out.
-- Issue to a saved client and from the item catalog, so the description, price and fiscal codes come filled in.
-- First invoice from the conversation: see what blocks the company, complete its address from the registry, test in homologation, then go to production.
+## Para quem é
 
-**Consult**
-- Find a document, read its status, download the PDF and the authorized XML.
-- Settle an NFS-e whose outcome is unknown by its DPS id.
-- Stats: how many documents, how much billed, whether rejections are rising.
+- **Empresas que emitem NF-e ou NFS-e** e querem emitir pedindo, com uma confirmação antes de qualquer emissão.
+- **Escritórios de contabilidade** que atendem várias empresas e precisam de uma conexão só para alcançar todas.
+- **Desenvolvedores e integradores** que querem o Claude lendo, emitindo e conciliando notas.
 
-**Diagnose a rejection**
-- Read the tax authority's own rejection code, get it explained in plain words with the field at fault, and choose between reissue and correction.
+## O que você pode fazer
 
-**Cancel and correct**
-- Cancel with confirmation before the irreversible step.
-- File a correction letter (CC-e) against an authorized NF-e, and declare an unused NF-e numbering range as invalid. Both are NF-e only.
+**Emitir**
+- NF-e (produtos) e NFS-e (serviços), conferindo antes se a empresa está pronta e validando o payload antes de enviar.
+- Emitir para um cliente salvo e a partir do catálogo de itens, de modo que descrição, preço e códigos fiscais já vêm preenchidos.
+- Primeira nota pela conversa: ver o que bloqueia a empresa, completar o endereço pelo cadastro, testar em homologação e só então ir para produção.
 
-**Received invoices**
-- List the NF-e other companies issued against yours, read the detail and full XML, and manifest them.
+**Consultar**
+- Encontrar um documento, ler o status, baixar o PDF (DANFE / DANFSe) e o XML autorizado.
+- Resolver uma NFS-e de resultado desconhecido pelo id da DPS.
+- Estatísticas: quantos documentos, quanto foi faturado, se as rejeições estão subindo.
 
-**Clients and items**
-- Find, save, fix, deactivate and reactivate clients and catalog items.
+**Diagnosticar uma rejeição**
+- Ler o código de rejeição da própria autoridade fiscal, ter a explicação em palavras simples com o campo errado e escolher entre reemitir e corrigir.
+
+**Cancelar e corrigir**
+- Cancelar com confirmação antes do passo irreversível.
+- Enviar uma carta de correção (CC-e) contra uma NF-e autorizada e inutilizar uma faixa de numeração de NF-e não usada. As duas valem só para NF-e.
+
+**Notas recebidas**
+- Listar as NF-e que outras empresas emitiram contra a sua, ler o detalhe e o XML completo e fazer a manifestação.
+
+**Clientes e itens**
+- Buscar, salvar, corrigir, desativar e reativar clientes e itens do catálogo.
 
 **Webhooks**
-- Register, change and remove endpoints, and see whether deliveries arrive.
+- Cadastrar, alterar e remover endpoints e ver se as entregas chegam.
 
-**Fiscal lookup**
-- Resolve an NCM, CFOP or CEST instead of guessing one, get NBS candidates for a service code, simulate IBS/CBS, and confirm who a CNPJ belongs to. A code suggestion is shown to you and only used after you confirm it.
+**Consulta fiscal**
+- Resolver um NCM, CFOP ou CEST em vez de adivinhar, obter candidatos de NBS para um código de serviço, simular IBS/CBS e confirmar de quem é um CNPJ. A sugestão de um código é mostrada a você e só é usada depois da sua confirmação.
 
-**Account**
-- Read the plan, the usage, the credit ledger, notifications and the connected Nuvemshop store (read only). Buying credit stays in the dashboard.
+**Conta**
+- Ler o plano, o uso, o extrato de créditos, as notificações e a loja Nuvemshop conectada (somente leitura). A compra de créditos continua no painel.
 
-## See it work
+## Veja funcionando
 
-A conversation in Claude looks like this (invented data):
+O modelo lê a última nota, mostra os dados, espera o sim e só então emite.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/stackin-io/stackin-mcp-plugin/master/assets/screens/claude.svg" width="900" alt="Conversa no Claude: o usuário pede uma nova nota como a última, a Stackin lista as notas, mostra um cartão com os dados (NFS-e, Empresa Exemplo Ltda, R$ 5.000,00) e, depois do sim do usuário, emite e oferece o PDF da DANFSe">
+  <br><sub>Claude. Os dados são inventados.</sub>
+</p>
+
+<details>
+<summary>Versão em texto da conversa</summary>
 
 ```text
-You:      Issue an NFS-e of R$ 1.500,00 for consulting to Empresa Exemplo Ltda.
+Você:     Emita uma NFS-e de R$ 1.500,00 de consultoria para a Empresa Exemplo Ltda.
 
-Stackin:  Found the client Empresa Exemplo Ltda (CNPJ 00.000.000/0001-00) and the
-          item "Consultoria". Environment: homologation. Please confirm:
+Stackin:  Encontrei o cliente Empresa Exemplo Ltda (CNPJ 00.000.000/0001-00) e o
+          item "Consultoria". Ambiente: homologação. Confirma?
 
-            Document   NFS-e
-            Client     Empresa Exemplo Ltda
-            Service    Consultoria
-            Amount     R$ 1.500,00
+            Documento  NFS-e
+            Cliente    Empresa Exemplo Ltda
+            Serviço    Consultoria
+            Valor      R$ 1.500,00
 
-You:      Confirm.
+Você:     Confirmo.
 
-Stackin:  NFS-e issued in homologation. Number 1042, status authorized.
-          Want the PDF?
+Stackin:  NFS-e emitida em homologação. Número 1042, status autorizada.
+          Quer o PDF?
 ```
 
-## Install
+</details>
 
-**Claude Code.** The repository is its own marketplace:
+Ir para: [Instalação](#instalação) · [Autenticação](#autenticação) · [Skills](#skills) · [FAQ](#faq) · [Suporte e links](#suporte-e-links)
+
+## Instalação
+
+| Propriedade | Valor |
+|---|---|
+| Endpoint | `https://mcp.stackin.io/mcp` |
+| Transporte | `streamable-http` |
+| Autenticação | OAuth 2.1 com PKCE e registro dinâmico de cliente, ou chave Bearer estática |
+| Ambientes | Homologação e produção, fixados na chave ou na conexão autorizada |
+
+### Claude Code
+
+O repositório é o seu próprio marketplace:
 
 ```text
 /plugin marketplace add stackin-io/stackin-mcp-plugin
 /plugin install stackin@stackin
 ```
 
-From a terminal, the same two steps are `claude plugin marketplace add stackin-io/stackin-mcp-plugin`
-and `claude plugin install stackin@stackin`.
+Pelo terminal, os mesmos dois passos são `claude plugin marketplace add stackin-io/stackin-mcp-plugin`
+e `claude plugin install stackin@stackin`.
 
-**Claude app.** Open the plugin in the
-[Claude plugin directory](https://claude.ai/customize/plugins/id/27280d27-28d7-429d-b714-bbb3745ebc67%40anthropic-plugin-directory?via=directory)
-and install it from there.
+O plugin traz as dezessete skills e aponta o Claude Code para `https://mcp.stackin.io/mcp`.
+**Não há nada para configurar**: a primeira chamada responde 401 com `WWW-Authenticate` e o
+Claude Code segue o fluxo. Rode `/mcp` na sessão, autorize no navegador que abrir e o token fica
+guardado para você.
 
-There is nothing to configure. The first call asks you to sign in: run `/mcp` in a Claude Code
-session, authorize in the browser that opens, and the token is stored for you.
+### Claude.ai e Claude Desktop
 
-## Authentication
+Abra o plugin no
+[diretório de plugins do Claude](https://claude.ai/customize/plugins/id/27280d27-28d7-429d-b714-bbb3745ebc67%40anthropic-plugin-directory?via=directory)
+e instale por lá.
 
-**OAuth, with no key at all.** The default. The plugin sends no credential: Claude opens the
-Stackin login and keeps the token. The environment (homologation or production) is the one
-of the connection you authorized.
+Se preferir um conector, vá em **Customize → Connectors → + Add → Add custom connector**. Nome
+`Stackin`, URL `https://mcp.stackin.io/mcp`, e entre quando for pedido: o conector se registra
+sozinho, então os campos de cliente OAuth ficam vazios. Em Team e Enterprise, um Owner adiciona
+em **Organization settings → Connectors**. Um conector adicionado no claude.ai também fica
+disponível no Claude Desktop.
 
-**An API key.** Create a key at [app.stackin.io](https://app.stackin.io); it already carries
-the environment. Add the server by hand, without the skills:
+## Autenticação
+
+**OAuth, sem chave nenhuma.** É o padrão. O plugin não envia credencial: o Claude abre o login
+da Stackin e guarda o token. O ambiente (homologação ou produção) é o da conexão que você
+autorizou.
+
+**Uma chave de API.** Crie uma chave em [app.stackin.io](https://app.stackin.io); ela já carrega
+o ambiente. Adicione o servidor à mão, sem as skills:
 
 ```bash
 claude mcp add --transport http stackin https://mcp.stackin.io/mcp \
-  --header "Authorization: Bearer YOUR_API_KEY"
+  --header "Authorization: Bearer SUA_CHAVE_DE_API"
 ```
 
-Replace `YOUR_API_KEY` with your own key and never commit a real one. `get_account`,
-`get_billing` and `notifications` read a person, not a company, so they need the OAuth
-connection: an API key is refused for them.
+Troque `SUA_CHAVE_DE_API` pela sua chave e nunca versione uma chave real. `get_account`,
+`get_billing` e `notifications` leem uma pessoa, não uma empresa, então exigem a conexão OAuth:
+uma chave de API é recusada nelas.
 
 ## Skills
 
-| Skill | What it does |
+Uma skill só existe onde a ordem das operações, ou uma regra fiscal, acrescenta algo que a
+descrição de uma ferramenta não carrega sozinha.
+
+| Skill | O que faz |
 |---|---|
-| `issue-invoice` | Picks the right document, checks the company is ready, looks up the client and each item, validates and issues after your confirmation |
-| `first-invoice` | Takes a company from "not ready" to its first document: readiness, company data, a test in homologation, then production |
-| `consult-invoice` | Finds a document, reads its status, PDF and XML, settles an NFS-e with unknown outcome, counts documents |
-| `cancel-invoice` | Cancels an authorized document after confirming, and says when a correction letter is the right tool |
-| `diagnose-invoice` | Reads the rejection code, explains it and chooses between reissue and correction |
-| `correct-invoice` | Files a correction letter (CC-e) against an authorized NF-e |
-| `invalidate-numbering` | Declares an NF-e numbering range that was reserved and never used |
-| `received-invoices` | Reads NF-e other companies issued against yours, downloads the XML and answers them |
-| `fiscal-lookup` | Resolves an NCM, CFOP or CEST before issuing and simulates IBS/CBS |
-| `taxpayer-lookup` | Confirms who a CNPJ belongs to |
-| `manage-clients` | Finds, saves and fixes the saved clients |
-| `manage-items` | Finds, saves and fixes the catalog of products and services |
-| `select-company` | Chooses which company a call acts for when one connection covers several |
-| `account-billing` | Reads the plan, usage, credit ledger and packs for sale; never buys credit or changes a plan |
-| `notifications` | Reads the inbox, unread first, and marks read only when asked |
-| `integrations` | Reads the connected Nuvemshop store's orders and data requests, read only |
-| `manage-webhooks` | Registers, changes, removes and checks endpoints that receive document events |
+| `issue-invoice` | Escolhe o documento certo, confere se a empresa está pronta, busca o cliente e cada item, valida e emite depois da sua confirmação |
+| `first-invoice` | Leva uma empresa de "não pronta" ao primeiro documento: prontidão, dados da empresa, um teste em homologação e depois produção |
+| `consult-invoice` | Encontra um documento, lê status, PDF e XML, resolve uma NFS-e de resultado desconhecido e conta documentos |
+| `cancel-invoice` | Cancela um documento autorizado depois de confirmar e avisa quando a carta de correção é a ferramenta certa |
+| `diagnose-invoice` | Lê o código de rejeição, explica e escolhe entre reemitir e corrigir |
+| `correct-invoice` | Envia uma carta de correção (CC-e) contra uma NF-e autorizada |
+| `invalidate-numbering` | Inutiliza uma faixa de numeração de NF-e que foi reservada e nunca usada |
+| `received-invoices` | Lê as NF-e que outras empresas emitiram contra a sua, baixa o XML e responde a elas |
+| `fiscal-lookup` | Resolve um NCM, CFOP ou CEST antes de emitir e simula IBS/CBS |
+| `taxpayer-lookup` | Confirma de quem é um CNPJ |
+| `manage-clients` | Busca, salva e corrige os clientes salvos |
+| `manage-items` | Busca, salva e corrige o catálogo de produtos e serviços |
+| `select-company` | Escolhe para qual empresa uma chamada age quando uma conexão cobre várias |
+| `account-billing` | Lê o plano, o uso, o extrato de créditos e os pacotes à venda; nunca compra créditos nem muda de plano |
+| `notifications` | Lê a caixa de entrada, não lidas primeiro, e marca como lida só quando pedido |
+| `integrations` | Lê os pedidos e as solicitações de dados da loja Nuvemshop conectada, somente leitura |
+| `manage-webhooks` | Cadastra, altera, remove e confere endpoints que recebem eventos de documentos |
 
 ## FAQ
 
-**Do I need a digital certificate in Claude?** No. The certificate is uploaded once at
-[app.stackin.io](https://app.stackin.io) and stays on the Stackin server.
+**Preciso de certificado digital (A1/A3) no Claude?** Não. O certificado é enviado uma vez em
+[app.stackin.io](https://app.stackin.io) e fica no servidor da Stackin.
 
-**Does it work in production, or only homologation?** Both. The environment is fixed on the
-connection you authorized or on the API key; there is nothing to pick per call.
+**Funciona em produção ou só em homologação?** Os dois. O ambiente é fixado na conexão que você
+autorizou ou na chave de API; não há nada para escolher a cada chamada.
 
-**Can I use the server without this plugin?** Yes, it is a plain MCP server. The plugin adds
-the skills and saves you the manual configuration.
+**Posso usar o servidor sem este plugin?** Sim, é um servidor MCP comum. O plugin acrescenta as
+skills e poupa a configuração manual.
 
-## Support and links
+## Suporte e links
 
-- Support: support@stackin.io or https://app.stackin.io/support
-- Documentation: https://docs.stackin.io/mcp
-- Privacy policy: https://app.stackin.io/privacy
-- Terms of service: https://app.stackin.io/terms
-- Source and issues: https://github.com/stackin-io/stackin-mcp-plugin
+- Suporte: support@stackin.io ou https://app.stackin.io/support
+- Documentação: https://docs.stackin.io/mcp
+- Política de privacidade: https://app.stackin.io/privacy
+- Termos de serviço: https://app.stackin.io/terms
+- Código e issues: https://github.com/stackin-io/stackin-mcp-plugin
 
-## License
+## Licença
 
 MIT.
