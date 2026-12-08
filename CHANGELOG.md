@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.12.0 — 2026-12-08
+
+### Features
+- **plugin:** fill the Claude directory listing fields (#37)
+
+### Refactoring
+- **plugin:** move the Claude plugin into plugin/ for the directory (#35)
+
 ## v1.11.0 — 2026-12-07
 
 ### Docs
