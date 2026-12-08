@@ -2,15 +2,19 @@
   <img src="assets/logo.png" alt="Stackin" width="120">
 </p>
 
-<h1 align="center">Stackin MCP plugin — issue NF-e and NFS-e from the conversation</h1>
+<h1 align="center">Sua nota fiscal. Até pelo chat.</h1>
 
 <p align="center">
-  Issue, consult, correct and cancel Brazilian electronic invoices (<strong>nota fiscal eletrônica</strong>)
-  from Claude, ChatGPT, Gemini CLI, Codex, Cursor and any client that speaks the Model Context Protocol.
+  Emita, consulte, corrija e cancele NF-e e NFS-e dentro do Claude, ChatGPT ou Gemini.
+  A Stackin confere os dados e só emite depois do seu sim.
 </p>
 
 <p align="center">
-  <a href="https://github.com/stackin-io/stackin-mcp-plugin/blob/master/LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2cb556"></a>
+  <em>Stackin MCP plugin: Brazilian NF-e and NFS-e for Claude, ChatGPT, Gemini CLI, Codex, Cursor and any MCP client.</em>
+</p>
+
+<p align="center">
+  <a href="https://github.com/stackin-io/stackin-mcp-plugin/blob/master/LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2cb556.svg?style=flat"></a>
   <a href="https://mcp.stackin.io/mcp"><img alt="MCP server" src="https://img.shields.io/badge/MCP-streamable--http-1f7a4d"></a>
   <a href="https://docs.stackin.io/mcp"><img alt="Documentation" src="https://img.shields.io/badge/docs-docs.stackin.io-informational"></a>
   <a href="https://app.stackin.io"><img alt="Get an API key" src="https://img.shields.io/badge/API%20key-app.stackin.io-black"></a>
@@ -20,7 +24,7 @@
 
 ## Para empresas e contadores
 
-Sua nota fiscal, até pelo chat. Peça em português, do jeito que você falaria com uma pessoa
+Peça em português, do jeito que você falaria com uma pessoa
 do financeiro: *"emita uma NFS-e de R$ 1.500,00 de consultoria para a Empresa Exemplo Ltda"*.
 A Stackin confere os dados, mostra o resumo e só emite depois do seu sim.
 
@@ -84,24 +88,48 @@ webservices. No SDK to install, no XML to sign, no certificate in the client.
 
 ## See it work
 
-A conversation in Claude, ChatGPT or Gemini looks like this (invented data):
+The same request in three clients: the model reads the last invoice, shows the data, waits for a
+yes and only then issues.
+
+<p align="center">
+  <img src="assets/screens/claude.svg" width="900" alt="Claude conversation: the user asks for a new invoice like the last one, Stackin lists the invoices, shows an invoice data card (NFS-e, Empresa Exemplo Ltda, R$ 5,000.00) and, after the user says yes, issues it and offers the DANFSe PDF">
+  <br><sub>Claude. Data is invented.</sub>
+</p>
+
+<p align="center">
+  <img src="assets/screens/chatgpt.svg" width="900" alt="ChatGPT conversation: the same NFS-e flow with Stackin, confirmation card, issued status and the DANFSe PDF">
+  <br><sub>ChatGPT. Data is invented.</sub>
+</p>
+
+<p align="center">
+  <img src="assets/screens/gemini.svg" width="900" alt="Gemini conversation: the same NFS-e flow with Stackin, confirmation card, issued status and the DANFSe PDF">
+  <br><sub>Gemini. Data is invented.</sub>
+</p>
+
+<details>
+<summary>Text version of the conversation</summary>
 
 ```text
-You:      Issue an NFS-e of R$ 1.500,00 for consulting to Empresa Exemplo Ltda.
+You:      Issue a new invoice with the same data as the last one that succeeded
 
-Stackin:  Found the client Empresa Exemplo Ltda (CNPJ 00.000.000/0001-00) and the
-          item "Consultoria". Environment: homologation. Please confirm:
+Stackin:  [list_invoices] I'll prepare the NFS-e with the same data as the last
+          invoice. Confirm the details below?
 
-            Document   NFS-e
-            Client     Empresa Exemplo Ltda
-            Service    Consultoria
-            Amount     R$ 1.500,00
+            Type         NFS-e
+            Client       Empresa Exemplo Ltda
+            Tax id       00.000.000/0001-00
+            Service      Software development
+            Amount       R$ 5,000.00
+            Environment  Production
 
-You:      Confirm.
+You:      Yes, go ahead
 
-Stackin:  NFS-e issued in homologation. Number 1042, status authorized.
-          Want the PDF?
+Stackin:  [issue_invoice] The invoice was issued.
+          NFS-e issued: the tax authority authorized the document.
+          DANFSe-000081.pdf
 ```
+
+</details>
 
 Jump to: [Install](#install) · [Authentication](#authentication-oauth-or-api-key) · [Skills](#skills) · [Repository layout](#what-is-in-this-repository) · [FAQ](#faq)
 
@@ -585,6 +613,11 @@ the last few weeks is not in it yet. It is not a validity check, and nothing sho
 invoice over it.
 
 ## Maintainer notes
+
+**README screens.** `assets/screens/*.svg` and `mocks/*.html` are generated: edit
+`mocks/build_mock_svgs.py` and run `python3 mocks/build_mock_svgs.py`. It checks that each SVG
+parses, carries no script or external reference, stays under 60 KB and fits its thread above
+the composer.
 
 The `claude-plugin` branch is generated from `plugin/` on every push to master and is what the
 Claude directory tracks. Never edit it by hand.
