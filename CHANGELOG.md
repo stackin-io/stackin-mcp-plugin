@@ -126,7 +126,7 @@
 - **manifests:** version 1.4.0 (stackin-mcp#45)
 
 ### Chores
-- **gitignore:** block certificate, key and .env files (stackin-io/devops#47)
+- **gitignore:** block certificate, key and .env files
 - **assets:** add a 400x400 logo for marketplace listings
 
 ## v1.3.0 — 2026-11-20
