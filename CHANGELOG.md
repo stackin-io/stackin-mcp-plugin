@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.12.3 — 2026-12-08
+
+### Features
+- **chatgpt:** add the MCP config with OAuth and DCR for the ChatGPT package (#45) (#46)
+
 ## v1.12.2 — 2026-12-08
 
 ### Bug Fixes
