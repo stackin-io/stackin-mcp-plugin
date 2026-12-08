@@ -12,6 +12,12 @@ import json
 import pathlib
 import re
 import sys
+import tempfile
+import zipfile
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+
+import build_chatgpt_zip
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PLUGIN = ROOT / "plugin"
@@ -19,6 +25,9 @@ ALLOWED_SUFFIXES = {".md", ".txt", ".json", ".yaml", ".yml", ".png", ".jpg", ".j
 ALLOWED_NAMES = {"LICENSE", "LICENSE.md", "LICENSE.txt", ".gitignore"}
 FORBIDDEN_NAMES = {"AGENTS.md", "CLAUDE.md"}
 MAX_DESCRIPTION = 120
+MAX_NAME = 64
+SEMVER = re.compile(r"^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$")
+ZIP_MAX_DESCRIPTION = 1024
 LISTING_URLS = ("documentationUrl", "supportUrl", "privacyPolicyUrl", "termsOfServiceUrl")
 APP_ID = re.compile(r"^asdk_app_[0-9a-f]{32}$")
 MANIFESTS = [
@@ -126,6 +135,60 @@ def check_claude_plugin(data: dict, errors: list[str]) -> None:
             errors.append(f"{relative}: documentation must show YOUR_API_KEY, not a variable")
 
 
+def check_chatgpt_zip(errors: list[str]) -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            output = build_chatgpt_zip.build(pathlib.Path(tmp) / "stackin-chatgpt-plugin.zip")
+        except OSError as error:
+            errors.append(f"chatgpt zip: build failed ({error})")
+            return
+
+        with zipfile.ZipFile(output) as archive:
+            names = set(archive.namelist())
+            manifest = json.loads(archive.read(".codex-plugin/plugin.json"))
+            mcp = json.loads(archive.read(".mcp.json")) if ".mcp.json" in names else None
+
+    if "apps" in manifest:
+        errors.append("chatgpt zip: manifest must not declare `apps`")
+
+    if ".app.json" in names:
+        errors.append("chatgpt zip: .app.json must not be inside the ZIP")
+
+    name = str(manifest.get("name", ""))
+    if not re.match(r"^[a-z0-9][a-z0-9-]*$", name) or len(name) > MAX_NAME:
+        errors.append(f"chatgpt zip: name {name!r} must be lowercase kebab-case up to {MAX_NAME} characters")
+
+    if not SEMVER.match(str(manifest.get("version", ""))):
+        errors.append(f"chatgpt zip: version {manifest.get('version')!r} is not semver")
+
+    description = str(manifest.get("description", ""))
+    if not description or len(description) > ZIP_MAX_DESCRIPTION:
+        errors.append(f"chatgpt zip: description must be 1 to {ZIP_MAX_DESCRIPTION} characters")
+
+    interface = manifest.get("interface", {})
+    for key in ("composerIcon", "logo", "logoDark"):
+        value = interface.get(key)
+
+        if value and value.removeprefix("./") not in names:
+            errors.append(f"chatgpt zip: {key} {value} is not inside the ZIP")
+
+    if not str(interface.get("supportURL", "")).startswith("https://"):
+        errors.append("chatgpt zip: interface.supportURL is missing or not https")
+
+    mcp_path = manifest.get("mcpServers")
+    if not isinstance(mcp_path, str) or mcp_path.removeprefix("./") not in names:
+        errors.append(f"chatgpt zip: mcpServers {mcp_path!r} is not inside the ZIP")
+
+    skills = str(manifest.get("skills", "")).removeprefix("./")
+    if not skills or not any(item.startswith(skills) for item in names):
+        errors.append(f"chatgpt zip: skills {manifest.get('skills')!r} has no files inside the ZIP")
+
+    server = ((mcp or {}).get("mcpServers") or {}).get("stackin") or {}
+    auth = ((server.get("extensions") or {}).get("com.openai") or {}).get("auth") or {}
+    if not str(server.get("url", "")).startswith("https://") or auth.get("type") != "oauth":
+        errors.append("chatgpt zip: .mcp.json needs an https url and com.openai oauth auth")
+
+
 def main() -> int:
     errors: list[str] = []
     loaded = {name: load(name, errors) for name in MANIFESTS}
@@ -152,6 +215,8 @@ def main() -> int:
     }
     if len(set(versions.values())) > 1:
         errors.append(f"versions disagree: {versions}")
+
+    check_chatgpt_zip(errors)
 
     for error in errors:
         print(error)
