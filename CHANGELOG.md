@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.12.4 — 2026-12-08
+
+### Bug Fixes
+- **manifests:** keep every manifest version equal to LAST_VERSION (#54) (#56)
+
+### Docs
+- **plugin:** align plugin README with the commercial root README (#52) (#53)
+- **readme:** fix license badge and pitch the product to businesses and accountants (#49)
+
+### CI
+- **publish:** generate the claude-plugin branch from plugin/ (#51)
+
 ## v1.12.3 — 2026-12-08
 
 ### Features
