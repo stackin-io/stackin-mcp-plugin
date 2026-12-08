@@ -1,6 +1,6 @@
 {
   "name": "stackin",
-  "version": "1.12.3",
+  "version": "1.12.4",
   "description": "Issue and manage Brazilian fiscal documents (NF-e and NFS-e) over the hosted Stackin MCP server.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
