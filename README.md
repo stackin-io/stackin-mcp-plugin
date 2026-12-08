@@ -208,9 +208,20 @@ python3 scripts/build_chatgpt_zip.py
 ```
 
 O ZIP fica em `dist/stackin-chatgpt-plugin.zip` (ou no caminho que você passar). Ele leva o
-manifesto, o `.mcp.json` (o servidor hospedado com OAuth), os assets e as skills, e não leva o
-`.app.json`, que a OpenAI recusa. O `scripts/check_manifests.py` gera e valida o pacote em todo
-pull request.
+manifesto, o `.mcp.json`, os assets e as skills, e não leva o `.app.json`, que a OpenAI recusa.
+O `scripts/check_manifests.py` gera e valida o pacote em todo pull request.
+
+O console da OpenAI aceita apenas esta forma, definida em `scripts/chatgpt_zip.json`:
+
+- o `name` do manifesto é o id do plugin que a OpenAI já criou (`app-…`), e não `stackin`;
+- sem a chave `apps`;
+- o `.mcp.json` só leva a URL do servidor, sem o bloco de OAuth: o console reaproveita a
+  conexão que já existe;
+- `extensions.com.openai.review.test_cases` com 5 casos positivos (`description`, `prompt`,
+  `tools_triggered` como texto, `expected_behavior`) e 3 negativos (`description`, `prompt`).
+
+A versão vem do `LAST_VERSION` e os horários dentro do ZIP são fixos, então o mesmo
+commit gera sempre o mesmo arquivo.
 
 ### Codex
 
@@ -535,7 +546,7 @@ em si fica em `https://mcp.stackin.io/mcp` e fala o Model Context Protocol.
 | Caminho | O que é |
 |---|---|
 | `.codex-plugin/plugin.json` | Identidade do plugin, versão, categoria, links legais |
-| `.mcp.chatgpt.json` | O servidor MCP hospedado com OAuth, enviado dentro do ZIP do ChatGPT como `.mcp.json` |
+| `.mcp.chatgpt.json` | O servidor MCP hospedado com OAuth, referenciado pelo `.codex-plugin/plugin.json` do repositório (o ZIP gera o próprio `.mcp.json`) |
 | `.app.json` | Liga o plugin à conexão MCP registrada |
 | `.agents/plugins/marketplace.json` | Marketplace local, para instalar antes de publicar |
 | `plugin/.claude-plugin/plugin.json` | Identidade do plugin para o Claude Code, com o ícone ao lado |
@@ -549,7 +560,7 @@ em si fica em `https://mcp.stackin.io/mcp` e fala o Model Context Protocol.
 | `server.json` | A entrada do MCP Registry |
 | `plugin/skills/` | Os dezessete fluxos que precisam de mais do que a descrição de uma ferramenta (`skills/` na raiz é um link simbólico para o Gemini CLI) |
 | `assets/` | Ícone e logo |
-| `scripts/` | `check_skills.py` (skills contra o servidor ao vivo), `check_manifests.py` (todos os manifestos, o id do app, uma versão só, o ZIP do ChatGPT), `build_chatgpt_zip.py` (o ZIP de submissão ao ChatGPT) |
+| `scripts/` | `check_skills.py` (skills contra o servidor ao vivo), `check_manifests.py` (todos os manifestos, o id do app, uma versão só, o ZIP do ChatGPT), `build_chatgpt_zip.py` e `chatgpt_zip.json` (o ZIP de submissão ao ChatGPT e sua configuração) |
 
 ## Um plugin, cinco clientes
 

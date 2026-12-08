@@ -17,11 +17,21 @@ import sync_versions
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DEFAULT_OUTPUT = ROOT / "dist" / "stackin-chatgpt-plugin.zip"
 MANIFEST = ".codex-plugin/plugin.json"
-MCP_SOURCE = ".mcp.chatgpt.json"
+CONFIG = ROOT / "scripts" / "chatgpt_zip.json"
 MCP_TARGET = ".mcp.json"
 ASSETS = ("composer-icon.png", "logo.png", "logo-dark.png")
 EXCLUDED_KEYS = ("apps",)
 FIXED_TIME = (2020, 1, 1, 0, 0, 0)
+
+
+def config() -> dict:
+    return json.loads(CONFIG.read_text())
+
+
+def mcp_bytes() -> bytes:
+    data = {"mcpServers": config()["mcpServers"]}
+
+    return (json.dumps(data, indent=2, ensure_ascii=False) + "\n").encode()
 
 
 def manifest_bytes() -> bytes:
@@ -30,9 +40,11 @@ def manifest_bytes() -> bytes:
     for key in EXCLUDED_KEYS:
         data.pop(key, None)
 
+    data["name"] = config()["name"]
     data["version"] = sync_versions.last_version()
     data["skills"] = "./skills/"
     data["mcpServers"] = f"./{MCP_TARGET}"
+    data["extensions"] = {"com.openai": {"review": {"test_cases": config()["test_cases"]}}}
 
     return (json.dumps(data, indent=2, ensure_ascii=False) + "\n").encode()
 
@@ -40,7 +52,7 @@ def manifest_bytes() -> bytes:
 def entries() -> list[tuple[str, bytes]]:
     files = [
         (MANIFEST, manifest_bytes()),
-        (MCP_TARGET, (ROOT / MCP_SOURCE).read_bytes()),
+        (MCP_TARGET, mcp_bytes()),
         ("LICENSE", (ROOT / "LICENSE").read_bytes()),
     ]
 

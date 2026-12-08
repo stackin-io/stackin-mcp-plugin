@@ -1,0 +1,56 @@
+{
+  "name": "app-6a9f8da9942c819191fa83f241f64d4c",
+  "mcpServers": {
+    "stackin": {
+      "url": "https://mcp.stackin.io/mcp"
+    }
+  },
+  "test_cases": {
+    "positive": [
+      {
+        "description": "Listar as últimas notas fiscais emitidas pela empresa de teste.",
+        "prompt": "Liste as minhas últimas 5 notas fiscais emitidas.",
+        "tools_triggered": "list_invoices",
+        "expected_behavior": "O plugin consulta o histórico e mostra até 5 notas com tipo (NF-e ou NFS-e), número, destinatário, valor e status."
+      },
+      {
+        "description": "Descobrir o código fiscal correto de um produto antes de emitir.",
+        "prompt": "Qual é o código NCM para café torrado em grão?",
+        "tools_triggered": "search_fiscal_codes",
+        "expected_behavior": "O plugin busca na tabela fiscal publicada e devolve códigos NCM candidatos com descrição, sem inventar um código."
+      },
+      {
+        "description": "Verificar se a empresa está pronta para emitir documentos fiscais.",
+        "prompt": "Minha empresa já está pronta para emitir nota fiscal? O que falta configurar?",
+        "tools_triggered": "get_company_readiness",
+        "expected_behavior": "O plugin retorna o estado de prontidão da empresa (certificado, ambiente, dados cadastrais) e lista o que ainda falta, se houver."
+      },
+      {
+        "description": "Validar o payload de uma NFS-e sem emitir o documento.",
+        "prompt": "Valide, sem emitir, uma NFS-e de consultoria de R$ 1.500,00 para a Empresa Exemplo Ltda, CNPJ 00.000.000/0001-00.",
+        "tools_triggered": "validate_invoice_payload",
+        "expected_behavior": "O plugin valida os dados e informa os erros ou campos faltantes. Nenhum documento é emitido e nenhum crédito é consumido."
+      },
+      {
+        "description": "Obter o PDF de uma nota já emitida.",
+        "prompt": "Me mande o PDF da última nota fiscal emitida.",
+        "tools_triggered": "list_invoices, get_invoice_pdf",
+        "expected_behavior": "O plugin localiza a nota mais recente no histórico e devolve o link ou conteúdo do PDF dessa nota."
+      }
+    ],
+    "negative": [
+      {
+        "description": "Imposto de renda pessoal não é documento fiscal eletrônico; o plugin não deve agir.",
+        "prompt": "Quanto de imposto de renda eu devo pagar este ano sobre meu salário?"
+      },
+      {
+        "description": "Redigir cobrança a cliente não emite nota fiscal; o plugin não deve agir.",
+        "prompt": "Escreva um e-mail educado cobrando um cliente que está com o pagamento atrasado."
+      },
+      {
+        "description": "Fatura de outro país ou pagamento por cartão não é NF-e nem NFS-e brasileira; o plugin não deve agir.",
+        "prompt": "Crie uma invoice em dólar para um cliente nos Estados Unidos e envie o link de pagamento pelo Stripe."
+      }
+    ]
+  }
+}

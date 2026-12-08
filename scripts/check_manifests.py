@@ -202,9 +202,25 @@ def check_chatgpt_zip(errors: list[str]) -> None:
         errors.append(f"chatgpt zip: skills {manifest.get('skills')!r} has no files inside the ZIP")
 
     server = ((mcp or {}).get("mcpServers") or {}).get("stackin") or {}
-    auth = ((server.get("extensions") or {}).get("com.openai") or {}).get("auth") or {}
-    if not str(server.get("url", "")).startswith("https://") or auth.get("type") != "oauth":
-        errors.append("chatgpt zip: .mcp.json needs an https url and com.openai oauth auth")
+    if not str(server.get("url", "")).startswith("https://") or "extensions" in server:
+        errors.append("chatgpt zip: .mcp.json needs an https url and no auth extension")
+
+    cases = (((manifest.get("extensions") or {}).get("com.openai") or {}).get("review") or {}).get("test_cases") or {}
+    positive = cases.get("positive") or []
+    negative = cases.get("negative") or []
+
+    if len(positive) != 5 or len(negative) != 3:
+        errors.append("chatgpt zip: review test_cases need 5 positive and 3 negative cases")
+
+    for case in positive:
+        if set(case) != {"description", "prompt", "tools_triggered", "expected_behavior"} or not isinstance(
+            case.get("tools_triggered"), str
+        ):
+            errors.append(f"chatgpt zip: malformed positive test case {case.get('prompt')!r}")
+
+    for case in negative:
+        if set(case) != {"description", "prompt"}:
+            errors.append(f"chatgpt zip: malformed negative test case {case.get('prompt')!r}")
 
 
 def main() -> int:
