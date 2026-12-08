@@ -1,16 +1,16 @@
 <p align="center">
-  <img src="assets/logo.png" alt="Stackin — Brazilian fiscal documents over MCP" width="120">
+  <img src="assets/logo.png" alt="Stackin" width="120">
 </p>
 
-<h1 align="center">Stackin MCP plugin — NF-e and NFS-e for ChatGPT, Claude, Codex, Cursor, Gemini CLI and any MCP client</h1>
+<h1 align="center">Stackin MCP plugin — issue NF-e and NFS-e from the conversation</h1>
 
 <p align="center">
   Issue, consult, correct and cancel Brazilian electronic invoices (<strong>nota fiscal eletrônica</strong>)
-  from any AI client that speaks the Model Context Protocol.
+  from Claude, ChatGPT, Gemini CLI, Codex, Cursor and any client that speaks the Model Context Protocol.
 </p>
 
 <p align="center">
-  <a href="https://github.com/stackin-io/stackin-mcp-plugin/blob/master/LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/stackin-io/stackin-mcp-plugin"></a>
+  <a href="https://github.com/stackin-io/stackin-mcp-plugin/blob/master/LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2cb556"></a>
   <a href="https://mcp.stackin.io/mcp"><img alt="MCP server" src="https://img.shields.io/badge/MCP-streamable--http-1f7a4d"></a>
   <a href="https://docs.stackin.io/mcp"><img alt="Documentation" src="https://img.shields.io/badge/docs-docs.stackin.io-informational"></a>
   <a href="https://app.stackin.io"><img alt="Get an API key" src="https://img.shields.io/badge/API%20key-app.stackin.io-black"></a>
@@ -18,40 +18,92 @@
 
 ---
 
-Ask in plain language — *"issue an NFS-e for this service"*, *"why was my last NF-e rejected?"*,
-*"cancel invoice 1042 and tell me the reason code"* — and the model does it through Stackin,
-against SEFAZ and the municipal NFS-e webservices.
+## Para empresas e contadores
 
-**Fifty-two tools, seventeen skills, one hosted server.** No SDK to install, no XML to sign, no
-certificate to juggle in the client.
+Sua nota fiscal, até pelo chat. Peça em português, do jeito que você falaria com uma pessoa
+do financeiro: *"emita uma NFS-e de R$ 1.500,00 de consultoria para a Empresa Exemplo Ltda"*.
+A Stackin confere os dados, mostra o resumo e só emite depois do seu sim.
 
-- 🧾 **NF-e** (goods) and **NFS-e** (services) — issue, consult, cancel
-- 🔎 **Diagnose a rejection** by the tax authority's own code, and choose reissue vs. correction
-- ✉️ **Correction letter (CC-e)** against an authorized NF-e
-- 📥 **Received invoices** — read and manifest documents other companies issued against yours
-- 🔢 **Numbering invalidation** for a reserved, never-used NF-e range
-- 📄 **DANFE / DANFSe PDF** straight out of the conversation
-- 🔎 **Fiscal code lookup** — resolve an NCM, CFOP or CEST instead of guessing one, and confirm who a CNPJ belongs to
-- 👥 **Client registry** — save a recipient once and issue to it by id, instead of retyping it every month
-- 🏢 **Several companies on one connection** — list what the connection covers and pick the company per call
-- 🚀 **First invoice from the conversation** — see what blocks the company, complete its address from the registry, test in homologation, then go to production
-- 🧭 **Rejection explained** in plain words, with the field at fault, and **item classification** suggested from a description, always confirmed before use
-- 📊 **Stats** — how many documents, how much billed, whether rejections are rising
-- 💳 **Account and credit** — read the plan, the usage, the credit ledger and the packs for sale; buying stays in the dashboard
-- 📬 **Notifications** — read the inbox and mark what you have seen
-- 🛍️ **Connected store** — read the Nuvemshop orders and data requests, read only
-- 🔔 **Webhooks** — register, list and remove endpoints, and see whether deliveries arrive
+- **Quem emite nota** (NF-e de produtos, NFS-e de serviços): emita, consulte, baixe o PDF e o XML e cancele sem sair da conversa.
+- **Escritórios de contabilidade**: uma conexão pode cobrir várias empresas, cada uma com as suas permissões. Você escolhe a empresa em cada pedido.
+- **Rejeição da SEFAZ**: a Stackin lê o código de rejeição, explica em palavras simples qual campo está errado e indica se o caminho é reemitir ou corrigir com carta de correção.
+- **Notas recebidas**: veja o que outras empresas emitiram contra o seu CNPJ e faça a manifestação do destinatário.
+- **Clientes e itens**: cadastre uma vez, emita pelo cadastro nos meses seguintes.
 
-## Table of contents
+Comece em homologação, sem valor fiscal, e passe para produção quando estiver tranquilo. O
+certificado digital é enviado uma vez em [app.stackin.io](https://app.stackin.io) e fica no
+servidor da Stackin. Você pode conectar por login (OAuth) ou por chave de API.
 
-- [Install](#install)
-- [Authentication: OAuth or API key](#authentication-oauth-or-api-key)
-- [Skills](#skills)
-- [What is in this repository](#what-is-in-this-repository)
-- [One plugin, five clients](#one-plugin-five-clients)
-- [MCP Registry](#mcp-registry)
-- [FAQ](#faq)
-- [Maintainer notes](#maintainer-notes)
+Para conectar, vá direto para [Install](#install). Dúvidas: [docs.stackin.io](https://docs.stackin.io).
+
+## What it is
+
+Stackin is a hosted MCP server with fifty-two tools and seventeen skills for Brazilian fiscal
+documents. The model talks to Stackin, and Stackin talks to SEFAZ and to the municipal NFS-e
+webservices. No SDK to install, no XML to sign, no certificate in the client.
+
+## Who it is for
+
+- **Companies that issue NF-e or NFS-e** and want to do it by asking, with a confirmation before anything is issued.
+- **Accounting firms (escritórios de contabilidade)** that handle several companies and need one connection to reach them all.
+- **Developers and integrators** who want an agent to read, issue and reconcile invoices through a standard protocol.
+
+## What you can do
+
+**Issue**
+- NF-e (goods) and NFS-e (services), checking first that the company is ready and validating the payload before it goes out.
+- Issue to a saved client and from the item catalog, so the description, price and fiscal codes come filled in.
+- First invoice from the conversation: see what blocks the company, complete its address from the registry, test in homologation, then go to production.
+
+**Consult**
+- Find a document, read its status, download the DANFE / DANFSe PDF and the authorized XML.
+- Settle an NFS-e whose outcome is unknown by its DPS id.
+- Stats: how many documents, how much billed, whether rejections are rising.
+
+**Diagnose a rejection**
+- Read the tax authority's own rejection code, get it explained in plain words with the field at fault, and choose between reissue and correction.
+
+**Cancel and correct**
+- Cancel with confirmation before the irreversible step.
+- File a correction letter (CC-e) against an authorized NF-e, and declare an unused NF-e numbering range as invalid. Both are NF-e only.
+
+**Received invoices**
+- List the NF-e other companies issued against yours, read the detail and full XML, and manifest them.
+
+**Clients and items**
+- Find, save, fix, deactivate and reactivate clients and catalog items.
+
+**Webhooks**
+- Register, change and remove endpoints, and see whether deliveries arrive.
+
+**Fiscal lookup**
+- Resolve an NCM, CFOP or CEST instead of guessing one, get NBS candidates for a service code, simulate IBS/CBS, and confirm who a CNPJ belongs to. A code suggestion is shown to you and only used after you confirm it.
+
+**Account**
+- Read the plan, the usage, the credit ledger, notifications and the connected Nuvemshop store (read only). Buying credit stays in the dashboard.
+
+## See it work
+
+A conversation in Claude, ChatGPT or Gemini looks like this (invented data):
+
+```text
+You:      Issue an NFS-e of R$ 1.500,00 for consulting to Empresa Exemplo Ltda.
+
+Stackin:  Found the client Empresa Exemplo Ltda (CNPJ 00.000.000/0001-00) and the
+          item "Consultoria". Environment: homologation. Please confirm:
+
+            Document   NFS-e
+            Client     Empresa Exemplo Ltda
+            Service    Consultoria
+            Amount     R$ 1.500,00
+
+You:      Confirm.
+
+Stackin:  NFS-e issued in homologation. Number 1042, status authorized.
+          Want the PDF?
+```
+
+Jump to: [Install](#install) · [Authentication](#authentication-oauth-or-api-key) · [Skills](#skills) · [Repository layout](#what-is-in-this-repository) · [FAQ](#faq)
 
 ## Install
 
