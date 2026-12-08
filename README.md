@@ -117,6 +117,18 @@ Plugins → + → Add custom MCP server**, Server URL `https://mcp.stackin.io/mc
 OAuth is the only way in. The walkthrough, with video, is at
 [docs.stackin.io/mcp](https://docs.stackin.io/mcp).
 
+To submit the plugin to OpenAI, build the package and upload it at
+[platform.openai.com/plugins](https://platform.openai.com/plugins):
+
+```bash
+python3 scripts/build_chatgpt_zip.py
+```
+
+The ZIP lands in `dist/stackin-chatgpt-plugin.zip` (or in the path you pass). It carries the
+manifest, `.mcp.json` (the hosted server with OAuth), the assets and the skills, and no
+`.app.json`, which OpenAI refuses. `scripts/check_manifests.py` builds and validates it on every
+pull request.
+
 ### Codex
 
 ```bash
@@ -440,6 +452,7 @@ server itself lives at `https://mcp.stackin.io/mcp` and speaks the Model Context
 | Path | What it is |
 |---|---|
 | `.codex-plugin/plugin.json` | Plugin identity, version, category, legal links |
+| `.mcp.chatgpt.json` | The hosted MCP server with OAuth, shipped inside the ChatGPT ZIP as `.mcp.json` |
 | `.app.json` | Maps the plugin to the registered MCP connection |
 | `.agents/plugins/marketplace.json` | Local marketplace, for installing before publishing |
 | `plugin/.claude-plugin/plugin.json` | Plugin identity for Claude Code, with the icon next to it |
@@ -453,7 +466,7 @@ server itself lives at `https://mcp.stackin.io/mcp` and speaks the Model Context
 | `server.json` | The MCP Registry entry |
 | `plugin/skills/` | The seventeen workflows that need more than a tool description (`skills/` at the root is a symlink for Gemini CLI) |
 | `assets/` | Icon and logo |
-| `scripts/` | `check_skills.py` (skills against the live server), `check_manifests.py` (every manifest, the app id, one version) |
+| `scripts/` | `check_skills.py` (skills against the live server), `check_manifests.py` (every manifest, the app id, one version, the ChatGPT ZIP), `build_chatgpt_zip.py` (the ChatGPT submission ZIP) |
 
 ## One plugin, five clients
 
