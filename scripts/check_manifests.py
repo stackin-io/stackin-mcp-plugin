@@ -10,7 +10,9 @@ from __future__ import annotations
 
 import json
 import pathlib
+import os
 import re
+import subprocess
 import sys
 import tempfile
 import zipfile
@@ -18,6 +20,7 @@ import zipfile
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 import build_chatgpt_zip
+import sync_versions
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PLUGIN = ROOT / "plugin"
@@ -41,18 +44,28 @@ MANIFESTS = [
     ".cursor-plugin/plugin.json",
     ".agents/plugins/marketplace.json",
 ]
-VERSIONED = [
-    "server.json",
-    "gemini-extension.json",
-    "plugin/.claude-plugin/plugin.json",
-    ".codex-plugin/plugin.json",
-    ".cursor-plugin/plugin.json",
-]
+VERSIONED = sync_versions.VERSIONED
+RELEASE_BRANCH = "release/"
+RELEASE_COMMIT = "chore(release): "
 
 
 def parse_version(text: str) -> tuple[int, ...] | None:
     match = re.match(r"^(\d+)\.(\d+)\.(\d+)", text.strip())
     return tuple(int(part) for part in match.groups()) if match else None
+
+
+def releasing() -> bool:
+    if os.environ.get("GITHUB_HEAD_REF", "").startswith(RELEASE_BRANCH):
+        return True
+
+    subject = subprocess.run(
+        ["git", "log", "-1", "--format=%s"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    ).stdout
+
+    return subject.startswith(RELEASE_COMMIT)
 
 
 def load(relative: str, errors: list[str]) -> dict | None:
@@ -220,6 +233,14 @@ def main() -> int:
     }
     if len(set(versions.values())) > 1:
         errors.append(f"versions disagree: {versions}")
+
+    last = sync_versions.last_version()
+
+    if not releasing() and set(versions.values()) != {last}:
+        errors.append(
+            f"manifest versions {sorted(set(versions.values()))} differ from LAST_VERSION {last}; "
+            "run python3 scripts/sync_versions.py"
+        )
 
     check_chatgpt_zip(errors)
 

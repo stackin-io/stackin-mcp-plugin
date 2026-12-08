@@ -5,6 +5,8 @@ on:
     branches: ["master"]
     paths:
       - "plugin/**"
+      - "LAST_VERSION"
+      - "scripts/sync_versions.py"
       - "scripts/check_plugin_tree.py"
       - "scripts/check_manifests.py"
       - ".github/workflows/publish-claude-branch.yml"
@@ -33,6 +35,21 @@ jobs:
 
       - name: ✂️ Split plugin/ into its own history
         run: git subtree split --prefix=plugin -b claude-plugin-tmp
+
+      - name: 🏷️ Stamp the version from LAST_VERSION
+        run: |
+          VERSION="$(tr -d '[:space:]' < LAST_VERSION)"
+          git worktree add /tmp/claude-plugin claude-plugin-tmp
+          cd /tmp/claude-plugin
+          jq --arg v "$VERSION" '.version = $v' .claude-plugin/plugin.json > plugin.tmp
+          mv plugin.tmp .claude-plugin/plugin.json
+
+          if ! git diff --quiet; then
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -qam "chore(plugin): version $VERSION"
+          fi
+
+          echo "plugin.json version $(jq -r .version .claude-plugin/plugin.json)"
 
       - name: 🔍 Validate the generated tree
         run: python3 scripts/check_plugin_tree.py claude-plugin-tmp
