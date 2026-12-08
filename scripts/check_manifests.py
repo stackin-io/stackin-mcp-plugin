@@ -18,6 +18,8 @@ PLUGIN = ROOT / "plugin"
 ALLOWED_SUFFIXES = {".md", ".txt", ".json", ".yaml", ".yml", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
 ALLOWED_NAMES = {"LICENSE", "LICENSE.md", "LICENSE.txt", ".gitignore"}
 FORBIDDEN_NAMES = {"AGENTS.md", "CLAUDE.md"}
+MAX_DESCRIPTION = 120
+LISTING_URLS = ("documentationUrl", "supportUrl", "privacyPolicyUrl", "termsOfServiceUrl")
 APP_ID = re.compile(r"^asdk_app_[0-9a-f]{32}$")
 MANIFESTS = [
     ".app.json",
@@ -79,8 +81,23 @@ def check_paths(relative: str, data: dict, errors: list[str]) -> None:
 
 
 def check_claude_plugin(data: dict, errors: list[str]) -> None:
-    if not str(data.get("privacyPolicyUrl", "")).startswith("https://"):
-        errors.append("plugin/.claude-plugin/plugin.json: privacyPolicyUrl is missing")
+    for key in LISTING_URLS:
+        if not str(data.get(key, "")).startswith("https://"):
+            errors.append(f"plugin/.claude-plugin/plugin.json: {key} is missing or not https")
+
+    description = str(data.get("description", ""))
+    if not description or len(description) > MAX_DESCRIPTION:
+        errors.append(
+            f"plugin/.claude-plugin/plugin.json: description must be 1 to {MAX_DESCRIPTION} characters"
+        )
+
+    for key in ("homepage", "repository", "license"):
+        if not data.get(key):
+            errors.append(f"plugin/.claude-plugin/plugin.json: {key} is missing")
+
+    keywords = data.get("keywords")
+    if not isinstance(keywords, list) or not keywords or not all(isinstance(k, str) and k for k in keywords):
+        errors.append("plugin/.claude-plugin/plugin.json: keywords must be a non-empty list of strings")
 
     icon = data.get("icon")
     if not icon or not (PLUGIN / icon).is_file():
