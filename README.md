@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.png" alt="Stackin" width="120">
+  <img src="assets/logo.png" alt="Stackin: emissão de nota fiscal eletrônica pelo chat" width="120">
 </p>
 
 <h1 align="center">Sua nota fiscal. Até pelo chat.</h1>
@@ -10,23 +10,24 @@
 </p>
 
 <p align="center">
-  <em>Stackin MCP plugin: Brazilian NF-e and NFS-e for Claude, ChatGPT, Gemini CLI, Codex, Cursor and any MCP client.</em>
+  Plugin MCP (Model Context Protocol) da Stackin para emitir nota fiscal eletrônica pelo chat,
+  também no Codex, no Cursor e em qualquer cliente MCP.
 </p>
 
 <p align="center">
-  <a href="https://github.com/stackin-io/stackin-mcp-plugin/blob/master/LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2cb556.svg?style=flat"></a>
-  <a href="https://mcp.stackin.io/mcp"><img alt="MCP server" src="https://img.shields.io/badge/MCP-streamable--http-1f7a4d"></a>
-  <a href="https://docs.stackin.io/mcp"><img alt="Documentation" src="https://img.shields.io/badge/docs-docs.stackin.io-informational"></a>
-  <a href="https://app.stackin.io"><img alt="Get an API key" src="https://img.shields.io/badge/API%20key-app.stackin.io-black"></a>
+  <a href="https://github.com/stackin-io/stackin-mcp-plugin/blob/master/LICENSE"><img alt="Licença MIT" src="https://img.shields.io/badge/license-MIT-2cb556.svg?style=flat"></a>
+  <a href="https://mcp.stackin.io/mcp"><img alt="Servidor MCP" src="https://img.shields.io/badge/MCP-streamable--http-1f7a4d"></a>
+  <a href="https://docs.stackin.io/mcp"><img alt="Documentação" src="https://img.shields.io/badge/docs-docs.stackin.io-informational"></a>
+  <a href="https://app.stackin.io"><img alt="Obter uma chave de API" src="https://img.shields.io/badge/API%20key-app.stackin.io-black"></a>
 </p>
 
 ---
 
-## Para empresas e contadores
+## Emita notas sem sair da conversa
 
-Peça em português, do jeito que você falaria com uma pessoa
-do financeiro: *"emita uma NFS-e de R$ 1.500,00 de consultoria para a Empresa Exemplo Ltda"*.
-A Stackin confere os dados, mostra o resumo e só emite depois do seu sim.
+Peça em português, do jeito que você falaria com uma pessoa do financeiro: *"emita uma NFS-e de
+R$ 1.500,00 de consultoria para a Empresa Exemplo Ltda"*. A Stackin confere os dados, mostra o
+resumo e só emite depois do seu sim.
 
 - **Quem emite nota** (NF-e de produtos, NFS-e de serviços): emita, consulte, baixe o PDF e o XML e cancele sem sair da conversa.
 - **Escritórios de contabilidade**: uma conexão pode cobrir várias empresas, cada uma com as suas permissões. Você escolhe a empresa em cada pedido.
@@ -38,117 +39,118 @@ Comece em homologação, sem valor fiscal, e passe para produção quando estive
 certificado digital é enviado uma vez em [app.stackin.io](https://app.stackin.io) e fica no
 servidor da Stackin. Você pode conectar por login (OAuth) ou por chave de API.
 
-Para conectar, vá direto para [Install](#install). Dúvidas: [docs.stackin.io](https://docs.stackin.io).
+Para conectar, vá direto para [Instalação](#instalação). Dúvidas: [docs.stackin.io](https://docs.stackin.io).
 
-## What it is
+## O que é
 
-Stackin is a hosted MCP server with fifty-two tools and seventeen skills for Brazilian fiscal
-documents. The model talks to Stackin, and Stackin talks to SEFAZ and to the municipal NFS-e
-webservices. No SDK to install, no XML to sign, no certificate in the client.
+A Stackin é uma API fiscal brasileira que você usa pelo chat: um servidor MCP hospedado com cinquenta e duas ferramentas e dezessete skills para
+documentos fiscais brasileiros. O modelo conversa com a Stackin, e a Stackin conversa com a
+SEFAZ e com os webservices municipais de NFS-e. Não há SDK para instalar, XML para assinar nem
+certificado no cliente.
 
-## Who it is for
+## Para quem é
 
-- **Companies that issue NF-e or NFS-e** and want to do it by asking, with a confirmation before anything is issued.
-- **Accounting firms (escritórios de contabilidade)** that handle several companies and need one connection to reach them all.
-- **Developers and integrators** who want an agent to read, issue and reconcile invoices through a standard protocol.
+- **Empresas que emitem NF-e ou NFS-e** e querem emitir pedindo, com uma confirmação antes de qualquer emissão.
+- **Escritórios de contabilidade** que atendem várias empresas e precisam de uma conexão só para alcançar todas.
+- **Desenvolvedores e integradores** que querem um agente lendo, emitindo e conciliando notas por um protocolo padrão.
 
-## What you can do
+## O que você pode fazer
 
-**Issue**
-- NF-e (goods) and NFS-e (services), checking first that the company is ready and validating the payload before it goes out.
-- Issue to a saved client and from the item catalog, so the description, price and fiscal codes come filled in.
-- First invoice from the conversation: see what blocks the company, complete its address from the registry, test in homologation, then go to production.
+**Emitir**
+- NF-e (produtos) e NFS-e (serviços), conferindo antes se a empresa está pronta e validando o payload antes de enviar.
+- Emitir para um cliente salvo e a partir do catálogo de itens, de modo que descrição, preço e códigos fiscais já vêm preenchidos.
+- Primeira nota pela conversa: ver o que bloqueia a empresa, completar o endereço pelo cadastro, testar em homologação e só então ir para produção.
 
-**Consult**
-- Find a document, read its status, download the DANFE / DANFSe PDF and the authorized XML.
-- Settle an NFS-e whose outcome is unknown by its DPS id.
-- Stats: how many documents, how much billed, whether rejections are rising.
+**Consultar**
+- Encontrar um documento, ler o status, baixar o PDF (DANFE / DANFSe) e o XML autorizado.
+- Resolver uma NFS-e de resultado desconhecido pelo id da DPS.
+- Estatísticas: quantos documentos, quanto foi faturado, se as rejeições estão subindo.
 
-**Diagnose a rejection**
-- Read the tax authority's own rejection code, get it explained in plain words with the field at fault, and choose between reissue and correction.
+**Diagnosticar uma rejeição**
+- Ler o código de rejeição da própria autoridade fiscal, ter a explicação em palavras simples com o campo errado e escolher entre reemitir e corrigir.
 
-**Cancel and correct**
-- Cancel with confirmation before the irreversible step.
-- File a correction letter (CC-e) against an authorized NF-e, and declare an unused NF-e numbering range as invalid. Both are NF-e only.
+**Cancelar e corrigir**
+- Cancelar com confirmação antes do passo irreversível.
+- Enviar uma carta de correção (CC-e) contra uma NF-e autorizada e inutilizar uma faixa de numeração de NF-e não usada. As duas valem só para NF-e.
 
-**Received invoices**
-- List the NF-e other companies issued against yours, read the detail and full XML, and manifest them.
+**Notas recebidas**
+- Listar as NF-e que outras empresas emitiram contra a sua, ler o detalhe e o XML completo e fazer a manifestação.
 
-**Clients and items**
-- Find, save, fix, deactivate and reactivate clients and catalog items.
+**Clientes e itens**
+- Buscar, salvar, corrigir, desativar e reativar clientes e itens do catálogo.
 
 **Webhooks**
-- Register, change and remove endpoints, and see whether deliveries arrive.
+- Cadastrar, alterar e remover endpoints e ver se as entregas chegam.
 
-**Fiscal lookup**
-- Resolve an NCM, CFOP or CEST instead of guessing one, get NBS candidates for a service code, simulate IBS/CBS, and confirm who a CNPJ belongs to. A code suggestion is shown to you and only used after you confirm it.
+**Consulta fiscal**
+- Resolver um NCM, CFOP ou CEST em vez de adivinhar, obter candidatos de NBS para um código de serviço, simular IBS/CBS e confirmar de quem é um CNPJ. A sugestão de um código é mostrada a você e só é usada depois da sua confirmação.
 
-**Account**
-- Read the plan, the usage, the credit ledger, notifications and the connected Nuvemshop store (read only). Buying credit stays in the dashboard.
+**Conta**
+- Ler o plano, o uso, o extrato de créditos, as notificações e a loja Nuvemshop conectada (somente leitura). A compra de créditos continua no painel.
 
-## See it work
+## Veja funcionando
 
-The same request in three clients: the model reads the last invoice, shows the data, waits for a
-yes and only then issues.
+O mesmo pedido em três clientes: o modelo lê a última nota, mostra os dados, espera o sim e só
+então emite.
 
 <p align="center">
-  <img src="assets/screens/claude.svg" width="900" alt="Claude conversation: the user asks for a new invoice like the last one, Stackin lists the invoices, shows an invoice data card (NFS-e, Empresa Exemplo Ltda, R$ 5,000.00) and, after the user says yes, issues it and offers the DANFSe PDF">
-  <br><sub>Claude. Data is invented.</sub>
+  <img src="assets/screens/claude.svg" width="900" alt="Conversa no Claude: o usuário pede uma nova nota como a última, a Stackin lista as notas, mostra um cartão com os dados (NFS-e, Empresa Exemplo Ltda, R$ 5.000,00) e, depois do sim do usuário, emite e oferece o PDF da DANFSe">
+  <br><sub>Claude. Os dados são inventados.</sub>
 </p>
 
 <p align="center">
-  <img src="assets/screens/chatgpt.svg" width="900" alt="ChatGPT conversation: the same NFS-e flow with Stackin, confirmation card, issued status and the DANFSe PDF">
-  <br><sub>ChatGPT. Data is invented.</sub>
+  <img src="assets/screens/chatgpt.svg" width="900" alt="Conversa no ChatGPT: o mesmo fluxo de NFS-e com a Stackin, cartão de confirmação, status de emitida e o PDF da DANFSe">
+  <br><sub>ChatGPT. Os dados são inventados.</sub>
 </p>
 
 <p align="center">
-  <img src="assets/screens/gemini.svg" width="900" alt="Gemini conversation: the same NFS-e flow with Stackin, confirmation card, issued status and the DANFSe PDF">
-  <br><sub>Gemini. Data is invented.</sub>
+  <img src="assets/screens/gemini.svg" width="900" alt="Conversa no Gemini: o mesmo fluxo de NFS-e com a Stackin, cartão de confirmação, status de emitida e o PDF da DANFSe">
+  <br><sub>Gemini. Os dados são inventados.</sub>
 </p>
 
 <details>
-<summary>Text version of the conversation</summary>
+<summary>Versão em texto da conversa</summary>
 
 ```text
-You:      Issue a new invoice with the same data as the last one that succeeded
+Você:     Emita uma nova nota com os mesmos dados da última que deu certo
 
-Stackin:  [list_invoices] I'll prepare the NFS-e with the same data as the last
-          invoice. Confirm the details below?
+Stackin:  [list_invoices] Vou preparar a NFS-e com os mesmos dados da última
+          nota. Confirma os detalhes abaixo?
 
-            Type         NFS-e
-            Client       Empresa Exemplo Ltda
-            Tax id       00.000.000/0001-00
-            Service      Software development
-            Amount       R$ 5,000.00
-            Environment  Production
+            Tipo         NFS-e
+            Cliente      Empresa Exemplo Ltda
+            CNPJ         00.000.000/0001-00
+            Serviço      Desenvolvimento de software
+            Valor        R$ 5.000,00
+            Ambiente     Produção
 
-You:      Yes, go ahead
+Você:     Sim, pode emitir
 
-Stackin:  [issue_invoice] The invoice was issued.
-          NFS-e issued: the tax authority authorized the document.
+Stackin:  [issue_invoice] A nota foi emitida.
+          NFS-e emitida: a autoridade fiscal autorizou o documento.
           DANFSe-000081.pdf
 ```
 
 </details>
 
-Jump to: [Install](#install) · [Authentication](#authentication-oauth-or-api-key) · [Skills](#skills) · [Repository layout](#what-is-in-this-repository) · [FAQ](#faq)
+Ir para: [Instalação](#instalação) · [Autenticação](#autenticação-oauth-ou-chave-de-api) · [Skills](#skills) · [Estrutura do repositório](#o-que-há-neste-repositório) · [FAQ](#faq)
 
-## Install
+## Instalação
 
-| Property | Value |
+| Propriedade | Valor |
 |---|---|
 | Endpoint | `https://mcp.stackin.io/mcp` |
-| Transport | `streamable-http` |
-| Auth | OAuth 2.1 with PKCE and dynamic client registration, or a static Bearer key |
-| Environments | Homologation and production, fixed on the key or on the authorized connection |
+| Transporte | `streamable-http` |
+| Autenticação | OAuth 2.1 com PKCE e registro dinâmico de cliente, ou chave Bearer estática |
+| Ambientes | Homologação e produção, fixados na chave ou na conexão autorizada |
 
-Every snippet below takes the same URL. Where a snippet sends a header, the key comes from an
-environment variable called `STACKIN_API_KEY`; leave the header out and a client that speaks
-MCP OAuth logs you in instead (see [Authentication](#authentication-oauth-or-api-key)). Each
-client spells environment interpolation its own way, so copy the snippet for yours.
+Todos os trechos abaixo usam a mesma URL. Onde um trecho envia um cabeçalho, a chave vem de uma
+variável de ambiente chamada `STACKIN_API_KEY`; sem o cabeçalho, um cliente que fala OAuth do MCP
+faz o login para você (veja [Autenticação](#autenticação-oauth-ou-chave-de-api)). Cada cliente
+escreve a interpolação de variáveis do seu jeito, então copie o trecho do seu.
 
 - [Claude Code](#claude-code)
-- [Claude.ai and Claude Desktop](#claudeai-and-claude-desktop)
+- [Claude.ai e Claude Desktop](#claudeai-e-claude-desktop)
 - [ChatGPT](#chatgpt)
 - [Codex](#codex)
 - [Cursor](#cursor)
@@ -157,56 +159,57 @@ client spells environment interpolation its own way, so copy the snippet for you
 - [Zed](#zed)
 - [Gemini CLI](#gemini-cli)
 - [Goose](#goose)
-- [From an API: xAI, OpenAI, Anthropic](#from-an-api-xai-openai-anthropic)
-- [Local clients: Open WebUI, LM Studio, LibreChat, AnythingLLM, Jan](#local-clients)
-- [Any stdio-only client: mcp-remote](#any-stdio-only-client-mcp-remote)
+- [Por API: xAI, OpenAI, Anthropic](#por-api-xai-openai-anthropic)
+- [Clientes locais: Open WebUI, LM Studio, LibreChat, AnythingLLM, Jan](#clientes-locais)
+- [Qualquer cliente só stdio: mcp-remote](#qualquer-cliente-só-stdio-mcp-remote)
 
 ### Claude Code
 
-The repository is its own marketplace, so the plugin installs straight from GitHub:
+O repositório é o seu próprio marketplace, então o plugin instala direto do GitHub:
 
 ```bash
 claude plugin marketplace add stackin-io/stackin-mcp-plugin
 claude plugin install stackin@stackin
 ```
 
-The plugin brings the seventeen skills and points Claude Code at `https://mcp.stackin.io/mcp`.
-**There is nothing to configure**: the first tool call answers 401 with `WWW-Authenticate`,
-and Claude Code follows it — run `/mcp` in the session, authorize in the browser that opens,
-and the token is stored for you.
+O plugin traz as dezessete skills e aponta o Claude Code para `https://mcp.stackin.io/mcp`.
+**Não há nada para configurar**: a primeira chamada de ferramenta responde 401 com
+`WWW-Authenticate` e o Claude Code segue o fluxo. Rode `/mcp` na sessão, autorize no navegador
+que abrir e o token fica guardado para você.
 
-Prefer a static key? Add the server by hand instead of installing the plugin (no skills then):
+Prefere uma chave estática? Adicione o servidor à mão em vez de instalar o plugin (sem as skills):
 
 ```bash
 claude mcp add --transport http stackin https://mcp.stackin.io/mcp \
   --header "Authorization: Bearer ${STACKIN_API_KEY}"
 ```
 
-### Claude.ai and Claude Desktop
+### Claude.ai e Claude Desktop
 
-**Customize → Connectors → + Add → Add custom connector**. Name `Stackin`, URL
-`https://mcp.stackin.io/mcp`, then sign in when asked: the connector registers itself, so the
-OAuth client fields stay empty. On Team and Enterprise, an Owner adds it under **Organization
-settings → Connectors**. A connector added on claude.ai is available in Claude Desktop too.
+**Customize → Connectors → + Add → Add custom connector**. Nome `Stackin`, URL
+`https://mcp.stackin.io/mcp`, e entre quando for pedido: o conector se registra sozinho, então os
+campos de cliente OAuth ficam vazios. Em Team e Enterprise, um Owner adiciona em **Organization
+settings → Connectors**. Um conector adicionado no claude.ai também fica disponível no Claude
+Desktop.
 
 ### ChatGPT
 
-Stackin is published as a ChatGPT app. To add it yourself in developer mode: **chatgpt.com →
-Plugins → + → Add custom MCP server**, Server URL `https://mcp.stackin.io/mcp`, authentication
-**OAuth**, then create it as a plugin and install it. ChatGPT has no custom-header option, so
-OAuth is the only way in. The walkthrough, with video, is at
-[docs.stackin.io/mcp](https://docs.stackin.io/mcp).
+A Stackin está publicada como app do ChatGPT. Para adicionar por conta própria no modo
+desenvolvedor: **chatgpt.com → Plugins → + → Add custom MCP server**, Server URL
+`https://mcp.stackin.io/mcp`, autenticação **OAuth**, depois crie como plugin e instale. O
+ChatGPT não tem opção de cabeçalho personalizado, então o OAuth é o único caminho. O passo a
+passo, com vídeo, está em [docs.stackin.io/mcp](https://docs.stackin.io/mcp).
 
-To submit the plugin to OpenAI, build the package and upload it at
+Para submeter o plugin à OpenAI, gere o pacote e envie em
 [platform.openai.com/plugins](https://platform.openai.com/plugins):
 
 ```bash
 python3 scripts/build_chatgpt_zip.py
 ```
 
-The ZIP lands in `dist/stackin-chatgpt-plugin.zip` (or in the path you pass). It carries the
-manifest, `.mcp.json` (the hosted server with OAuth), the assets and the skills, and no
-`.app.json`, which OpenAI refuses. `scripts/check_manifests.py` builds and validates it on every
+O ZIP fica em `dist/stackin-chatgpt-plugin.zip` (ou no caminho que você passar). Ele leva o
+manifesto, o `.mcp.json` (o servidor hospedado com OAuth), os assets e as skills, e não leva o
+`.app.json`, que a OpenAI recusa. O `scripts/check_manifests.py` gera e valida o pacote em todo
 pull request.
 
 ### Codex
@@ -215,7 +218,7 @@ pull request.
 codex mcp add stackin --url https://mcp.stackin.io/mcp
 ```
 
-Codex runs the OAuth login when the server asks for it. With an API key instead, in
+O Codex faz o login OAuth quando o servidor pedir. Com uma chave de API, em
 `~/.codex/config.toml`:
 
 ```toml
@@ -224,20 +227,20 @@ url = "https://mcp.stackin.io/mcp"
 bearer_token_env_var = "STACKIN_API_KEY"
 ```
 
-The plugin (`.codex-plugin/` + `.app.json`) also installs in Codex from
-`.agents/plugins/marketplace.json`, with the skills.
+O plugin (`.codex-plugin/` + `.app.json`) também instala no Codex a partir de
+`.agents/plugins/marketplace.json`, com as skills.
 
 ### Cursor
 
-Install link (GitHub does not render custom-scheme links as clickable, so paste it in a
-browser or put it behind a button on your own page):
+Link de instalação (o GitHub não renderiza links de esquema personalizado como clicáveis, então
+cole no navegador ou ponha atrás de um botão na sua própria página):
 
 ```
 cursor://anysphere.cursor-deeplink/mcp/install?name=stackin&config=eyJ1cmwiOiJodHRwczovL21jcC5zdGFja2luLmlvL21jcCJ9
 ```
 
-`config` is the base64 of `{"url":"https://mcp.stackin.io/mcp"}`. By hand, in
-`.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global) — Cursor wants `${env:VAR}`:
+`config` é o base64 de `{"url":"https://mcp.stackin.io/mcp"}`. À mão, em `.cursor/mcp.json`
+(projeto) ou `~/.cursor/mcp.json` (global): o Cursor quer `${env:VAR}`:
 
 ```json
 {
@@ -250,23 +253,23 @@ cursor://anysphere.cursor-deeplink/mcp/install?name=stackin&config=eyJ1cmwiOiJod
 }
 ```
 
-The repository is also a Cursor plugin (`.cursor-plugin/plugin.json`), with the skills.
+O repositório também é um plugin do Cursor (`.cursor-plugin/plugin.json`), com as skills.
 
 ### VS Code
 
-Install link (Insiders: replace `vscode:` with `vscode-insiders:`):
+Link de instalação (Insiders: troque `vscode:` por `vscode-insiders:`):
 
 ```
 vscode:mcp/install?%7B%22name%22%3A%22stackin%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.stackin.io%2Fmcp%22%7D
 ```
 
-From a terminal:
+Pelo terminal:
 
 ```bash
 code --add-mcp '{"name":"stackin","type":"http","url":"https://mcp.stackin.io/mcp"}'
 ```
 
-With an API key, in `.vscode/mcp.json` — VS Code prompts for it and keeps it out of the file:
+Com uma chave de API, em `.vscode/mcp.json`: o VS Code pergunta a chave e a mantém fora do arquivo:
 
 ```json
 {
@@ -285,8 +288,8 @@ With an API key, in `.vscode/mcp.json` — VS Code prompts for it and keeps it o
 
 ### Windsurf
 
-In Windsurf's `mcp_config.json` (open it from **Cascade → MCP servers → View raw config**).
-The key is `serverUrl`, not `url`:
+No `mcp_config.json` do Windsurf (abra em **Cascade → MCP servers → View raw config**). A chave
+é `serverUrl`, não `url`:
 
 ```json
 {
@@ -301,7 +304,7 @@ The key is `serverUrl`, not `url`:
 
 ### Zed
 
-In `settings.json`. Leave `headers` out and Zed runs the OAuth flow:
+No `settings.json`. Sem `headers`, o Zed faz o fluxo OAuth:
 
 ```json
 {
@@ -316,19 +319,19 @@ In `settings.json`. Leave `headers` out and Zed runs the OAuth flow:
 
 ### Gemini CLI
 
-The repository is a Gemini CLI extension (`gemini-extension.json`), with the skills:
+O repositório é uma extensão do Gemini CLI (`gemini-extension.json`), com as skills:
 
 ```bash
 gemini extensions install https://github.com/stackin-io/stackin-mcp-plugin
 ```
 
-Or only the server:
+Ou só o servidor:
 
 ```bash
 gemini mcp add --transport http stackin https://mcp.stackin.io/mcp
 ```
 
-In `settings.json`, `httpUrl` is streamable HTTP (`url` would mean SSE):
+No `settings.json`, `httpUrl` é HTTP streamable (`url` significaria SSE):
 
 ```json
 {
@@ -343,20 +346,20 @@ In `settings.json`, `httpUrl` is streamable HTTP (`url` would mean SSE):
 
 ### Goose
 
-Install link:
+Link de instalação:
 
 ```
 goose://extension?url=https%3A%2F%2Fmcp.stackin.io%2Fmcp&type=streamable_http&id=stackin&name=Stackin&description=Brazilian%20fiscal%20documents%20%28NF-e%20and%20NFS-e%29
 ```
 
-Or `goose configure` → **Add Extension** → **Remote Extension (Streamable HTTP)** → URL
+Ou `goose configure` → **Add Extension** → **Remote Extension (Streamable HTTP)** → URL
 `https://mcp.stackin.io/mcp`.
 
-### From an API: xAI, OpenAI, Anthropic
+### Por API: xAI, OpenAI, Anthropic
 
-These APIs call a remote MCP server on your behalf; send the key as a bearer token.
+Essas APIs chamam um servidor MCP remoto em seu nome; envie a chave como token Bearer.
 
-**xAI** (`POST https://api.x.ai/v1/responses`), in `tools`:
+**xAI** (`POST https://api.x.ai/v1/responses`), em `tools`:
 
 ```json
 {
@@ -367,7 +370,7 @@ These APIs call a remote MCP server on your behalf; send the key as a bearer tok
 }
 ```
 
-**OpenAI Responses API**, in `tools` (`authorization` is not stored; send it every request):
+**OpenAI Responses API**, em `tools` (`authorization` não é guardada; envie a cada requisição):
 
 ```json
 {
@@ -379,7 +382,7 @@ These APIs call a remote MCP server on your behalf; send the key as a bearer tok
 }
 ```
 
-**Anthropic Messages API** (MCP connector), with the header
+**Anthropic Messages API** (conector MCP), com o cabeçalho
 `anthropic-beta: mcp-client-2025-11-20`:
 
 ```json
@@ -396,16 +399,16 @@ These APIs call a remote MCP server on your behalf; send the key as a bearer tok
 }
 ```
 
-Issuing is irreversible and legally binding: keep a human approval step in front of
-`issue_invoice` and `cancel_invoice` when an API drives the calls.
+Emitir é irreversível e tem efeito legal: mantenha uma aprovação humana na frente de
+`issue_invoice` e `cancel_invoice` quando uma API conduz as chamadas.
 
-### Local clients
+### Clientes locais
 
-**Open WebUI** (0.6.31 or later): **Admin Settings → Integrations → External Tool Servers →
-+ Add Connection**, type **MCP (Streamable HTTP)**, URL `https://mcp.stackin.io/mcp`, auth
-**Bearer** with your key.
+**Open WebUI** (0.6.31 ou superior): **Admin Settings → Integrations → External Tool Servers →
++ Add Connection**, tipo **MCP (Streamable HTTP)**, URL `https://mcp.stackin.io/mcp`, auth
+**Bearer** com a sua chave.
 
-**LM Studio**, in `mcp.json`:
+**LM Studio**, em `mcp.json`:
 
 ```json
 {
@@ -418,7 +421,7 @@ Issuing is irreversible and legally binding: keep a human approval step in front
 }
 ```
 
-**LibreChat**, in `librechat.yaml` — `{{STACKIN_API_KEY}}` is asked of each user:
+**LibreChat**, em `librechat.yaml`: `{{STACKIN_API_KEY}}` é pedida a cada usuário:
 
 ```yaml
 mcpServers:
@@ -434,8 +437,8 @@ mcpServers:
         sensitive: true
 ```
 
-**AnythingLLM**, in `<storage>/plugins/anythingllm_mcp_servers.json`. `type` is required:
-without it AnythingLLM assumes SSE.
+**AnythingLLM**, em `<storage>/plugins/anythingllm_mcp_servers.json`. O `type` é obrigatório:
+sem ele o AnythingLLM assume SSE.
 
 ```json
 {
@@ -449,14 +452,14 @@ without it AnythingLLM assumes SSE.
 }
 ```
 
-**Jan** documents only local (command) servers: use the `mcp-remote` bridge below as the
-command.
+**Jan** documenta apenas servidores locais (por comando): use a ponte `mcp-remote` abaixo como
+comando.
 
-### Any stdio-only client: mcp-remote
+### Qualquer cliente só stdio: mcp-remote
 
-A client that only launches local servers reaches the hosted one through
-[`mcp-remote`](https://github.com/geelen/mcp-remote). Keep the header argument free of spaces
-— some clients split arguments on them — and put the space inside the variable:
+Um cliente que só abre servidores locais alcança o hospedado por meio do
+[`mcp-remote`](https://github.com/geelen/mcp-remote). Mantenha o argumento do cabeçalho sem
+espaços, porque alguns clientes dividem os argumentos neles, e ponha o espaço dentro da variável:
 
 ```json
 {
@@ -470,259 +473,266 @@ A client that only launches local servers reaches the hosted one through
 }
 ```
 
-Without `--header`, `mcp-remote` runs the OAuth flow in a browser itself.
+Sem `--header`, o `mcp-remote` faz o fluxo OAuth sozinho em um navegador.
 
-## Authentication: OAuth or API key
+## Autenticação: OAuth ou chave de API
 
-Two ways in, and they behave differently.
+Dois caminhos, e eles se comportam de forma diferente.
 
-**An API key.** Generate one at [app.stackin.io](https://app.stackin.io); it already carries
-the environment, so there is nothing to choose in the client. Send it as
+**Uma chave de API.** Gere uma em [app.stackin.io](https://app.stackin.io); ela já carrega o
+ambiente, então não há nada para escolher no cliente. Envie como
 `Authorization: Bearer <key>`.
 
-**OAuth, with no key at all.** Leave the header out: a tool call answers 401 with
-`WWW-Authenticate` pointing at `/.well-known/oauth-protected-resource`, which is what makes
-Claude Code offer to log in when you run `/mcp`. The server supports dynamic client
-registration (`/oauth/register`), so a client that registers itself gets a `client_id` without
-anyone being asked. Cursor can also hold static client credentials under an `auth` key instead
-of registering dynamically.
+**OAuth, sem chave nenhuma.** Deixe o cabeçalho de fora: uma chamada de ferramenta responde 401
+com `WWW-Authenticate` apontando para `/.well-known/oauth-protected-resource`, que é o que faz o
+Claude Code oferecer o login quando você roda `/mcp`. O servidor aceita registro dinâmico de
+cliente (`/oauth/register`), então um cliente que se registra sozinho recebe um `client_id` sem
+que ninguém precise responder nada. O Cursor também pode guardar credenciais de cliente estáticas
+sob uma chave `auth` em vez de se registrar dinamicamente.
 
-**What a connection is asked to allow.** The consent screen lists the scopes. Four of them
-cover the account and the store: `account:read`, `billing:read`, `notifications` and
-`integration:read`. `get_account`, `get_billing` and `notifications` read a person, not a
-company, so they need the OAuth connection: an API key is refused with `user_required`.
-`get_integrations` needs `integration:read`. A connection made before these scopes existed is
-asked to reconnect the first time one of the tools is used.
+**O que uma conexão pede para permitir.** A tela de consentimento lista os escopos. Quatro deles
+cobrem a conta e a loja: `account:read`, `billing:read`, `notifications` e `integration:read`.
+`get_account`, `get_billing` e `notifications` leem uma pessoa, não uma empresa, então exigem a
+conexão OAuth: uma chave de API é recusada com `user_required`. `get_integrations` exige
+`integration:read`. Uma conexão feita antes desses escopos existirem é convidada a reconectar na
+primeira vez que uma dessas ferramentas for usada.
 
-The browser leg has been completed from ChatGPT and from Claude Code (the plugin's
-`.mcp.json` carries no header, so every call it makes runs on an OAuth token). If a client
-stops midway, look at the `redirect_uri` it uses: `/oauth/authorize` only accepts a URI the
-client registered.
+O fluxo no navegador foi concluído a partir do ChatGPT e do Claude Code (o `.mcp.json` do plugin
+não leva cabeçalho, então toda chamada que ele faz roda com um token OAuth). Se um cliente parar
+no meio, olhe o `redirect_uri` que ele usa: o `/oauth/authorize` só aceita uma URI que o cliente
+registrou.
 
 ## Skills
 
-A skill exists only where the order of operations, or a fiscal rule, adds something a tool
-description cannot carry on its own.
+Uma skill só existe onde a ordem das operações, ou uma regra fiscal, acrescenta algo que a
+descrição de uma ferramenta não carrega sozinha.
 
-| Skill | What it carries |
+| Skill | O que carrega |
 |---|---|
-| `issue-invoice` | Which document the situation needs, checking the company is ready, looking the recipient up in the client registry and each line in the catalog, and validating before issuing |
-| `first-invoice` | From "not ready" to the first real document: readiness once, completing the company with `update_company`, reading the NFS-e profile, the document counters, the reference tables and a CEP first, a test in homologation, then production |
-| `consult-invoice` | Finding a document, which identifier each operation takes, settling an `OUTCOME_UNKNOWN` NFS-e by its DPS id, reading the authorized XML with `get_invoice_xml`, and counting with `invoice_stats` |
-| `cancel-invoice` | Confirming before an irreversible act, and when a correction letter is the right tool instead |
-| `diagnose-invoice` | Reading the tax authority's own rejection code, `explain_rejection`, and choosing between reissue and correction |
-| `correct-invoice` | Filing a correction letter against an authorized NF-e, and what a CC-e may not change |
-| `invalidate-numbering` | Checking what was already declared, then declaring an NF-e range reserved and never used |
-| `received-invoices` | Reading documents other companies issued against this one, downloading their full XML, reading their stats, detail and PDF with `get_received_invoice`, and answering them |
-| `fiscal-lookup` | Resolving an NCM, CFOP or CEST before issuing, and treating a `classify_item` suggestion as one, and simulating IBS/CBS with `calculate_ibs_cbs` |
-| `taxpayer-lookup` | Confirming who a tax id belongs to, and why a 404 is not an invalid CNPJ |
-| `manage-clients` | Finding, saving and fixing the company's saved clients, and why a duplicate is refused |
-| `manage-items` | Finding, saving and fixing the company's catalog of products and services, and issuing from it with `item_id` |
-| `select-company` | Choosing which company a call acts for when one connection covers several, and seeing the apps connected to it |
-| `account-billing` | Reading the person's profile, the account's plan and usage, the credit ledger and the packs for sale; never buying credit or changing a plan |
-| `notifications` | Reading the inbox, unread first, and marking read only when asked |
-| `integrations` | Reading the connected Nuvemshop store's orders by status and its data requests, read only |
-| `manage-webhooks` | Registering an endpoint once, never echoing its secret, changing its events in place with `update_webhook`, removing one, and reading its deliveries |
+| `issue-invoice` | Qual documento a situação pede, conferir se a empresa está pronta, buscar o destinatário no cadastro de clientes e cada linha no catálogo, e validar antes de emitir |
+| `first-invoice` | De "não pronta" ao primeiro documento real: prontidão uma vez, completar a empresa com `update_company`, ler o perfil de NFS-e, os contadores de documentos, as tabelas de referência e um CEP primeiro, um teste em homologação e depois produção |
+| `consult-invoice` | Encontrar um documento, qual identificador cada operação recebe, resolver uma NFS-e `OUTCOME_UNKNOWN` pelo id da DPS, ler o XML autorizado com `get_invoice_xml` e contar com `invoice_stats` |
+| `cancel-invoice` | Confirmar antes de um ato irreversível e quando uma carta de correção é a ferramenta certa |
+| `diagnose-invoice` | Ler o código de rejeição da própria autoridade fiscal, `explain_rejection`, e escolher entre reemitir e corrigir |
+| `correct-invoice` | Enviar uma carta de correção contra uma NF-e autorizada e o que uma CC-e não pode alterar |
+| `invalidate-numbering` | Conferir o que já foi declarado e depois inutilizar uma faixa de NF-e reservada e nunca usada |
+| `received-invoices` | Ler documentos que outras empresas emitiram contra esta, baixar o XML completo, ler estatísticas, detalhe e PDF com `get_received_invoice` e responder a eles |
+| `fiscal-lookup` | Resolver um NCM, CFOP ou CEST antes de emitir, tratar uma sugestão de `classify_item` como sugestão e simular IBS/CBS com `calculate_ibs_cbs` |
+| `taxpayer-lookup` | Confirmar de quem é um CNPJ e por que um 404 não significa CNPJ inválido |
+| `manage-clients` | Buscar, salvar e corrigir os clientes salvos da empresa e por que um duplicado é recusado |
+| `manage-items` | Buscar, salvar e corrigir o catálogo de produtos e serviços da empresa e emitir a partir dele com `item_id` |
+| `select-company` | Escolher para qual empresa uma chamada age quando uma conexão cobre várias e ver os apps conectados a ela |
+| `account-billing` | Ler o perfil da pessoa, o plano e o uso da conta, o extrato de créditos e os pacotes à venda; nunca comprar créditos nem mudar de plano |
+| `notifications` | Ler a caixa de entrada, não lidas primeiro, e marcar como lida só quando pedido |
+| `integrations` | Ler os pedidos da loja Nuvemshop conectada por status e as suas solicitações de dados, somente leitura |
+| `manage-webhooks` | Cadastrar um endpoint uma vez, nunca repetir o seu segredo, alterar os eventos no lugar com `update_webhook`, remover um e ler as suas entregas |
 
-## What is in this repository
+## O que há neste repositório
 
-This repository is the **distribution layer**: the manifests, the skills and the assets. The
-server itself lives at `https://mcp.stackin.io/mcp` and speaks the Model Context Protocol.
+Este repositório é a **camada de distribuição**: os manifestos, as skills e os assets. O servidor
+em si fica em `https://mcp.stackin.io/mcp` e fala o Model Context Protocol.
 
-| Path | What it is |
+| Caminho | O que é |
 |---|---|
-| `.codex-plugin/plugin.json` | Plugin identity, version, category, legal links |
-| `.mcp.chatgpt.json` | The hosted MCP server with OAuth, shipped inside the ChatGPT ZIP as `.mcp.json` |
-| `.app.json` | Maps the plugin to the registered MCP connection |
-| `.agents/plugins/marketplace.json` | Local marketplace, for installing before publishing |
-| `plugin/.claude-plugin/plugin.json` | Plugin identity for Claude Code, with the icon next to it |
-| `.claude-plugin/marketplace.json` | This repository as a marketplace Claude Code can add; its plugin source is `./plugin` |
-| `plugin/.mcp.json` | The hosted MCP server, for Claude Code |
-| `plugin/` | Everything Claude Code installs, and the folder to submit to the Claude plugin directory |
-| `.cursor-plugin/plugin.json` | Plugin identity for Cursor |
-| `mcp.json` | The hosted MCP server, in Cursor's format |
-| `gemini-extension.json` | Gemini CLI extension: the hosted server and `GEMINI.md` as context |
-| `GEMINI.md` | The skills and the rules every call follows, for Gemini CLI |
-| `server.json` | The MCP Registry entry |
-| `plugin/skills/` | The seventeen workflows that need more than a tool description (`skills/` at the root is a symlink for Gemini CLI) |
-| `assets/` | Icon and logo |
-| `scripts/` | `check_skills.py` (skills against the live server), `check_manifests.py` (every manifest, the app id, one version, the ChatGPT ZIP), `build_chatgpt_zip.py` (the ChatGPT submission ZIP) |
+| `.codex-plugin/plugin.json` | Identidade do plugin, versão, categoria, links legais |
+| `.mcp.chatgpt.json` | O servidor MCP hospedado com OAuth, enviado dentro do ZIP do ChatGPT como `.mcp.json` |
+| `.app.json` | Liga o plugin à conexão MCP registrada |
+| `.agents/plugins/marketplace.json` | Marketplace local, para instalar antes de publicar |
+| `plugin/.claude-plugin/plugin.json` | Identidade do plugin para o Claude Code, com o ícone ao lado |
+| `.claude-plugin/marketplace.json` | Este repositório como marketplace que o Claude Code pode adicionar; a origem do plugin é `./plugin` |
+| `plugin/.mcp.json` | O servidor MCP hospedado, para o Claude Code |
+| `plugin/` | Tudo o que o Claude Code instala e a pasta a submeter ao diretório de plugins do Claude |
+| `.cursor-plugin/plugin.json` | Identidade do plugin para o Cursor |
+| `mcp.json` | O servidor MCP hospedado, no formato do Cursor |
+| `gemini-extension.json` | Extensão do Gemini CLI: o servidor hospedado e o `GEMINI.md` como contexto |
+| `GEMINI.md` | As skills e as regras que toda chamada segue, para o Gemini CLI |
+| `server.json` | A entrada do MCP Registry |
+| `plugin/skills/` | Os dezessete fluxos que precisam de mais do que a descrição de uma ferramenta (`skills/` na raiz é um link simbólico para o Gemini CLI) |
+| `assets/` | Ícone e logo |
+| `scripts/` | `check_skills.py` (skills contra o servidor ao vivo), `check_manifests.py` (todos os manifestos, o id do app, uma versão só, o ZIP do ChatGPT), `build_chatgpt_zip.py` (o ZIP de submissão ao ChatGPT) |
 
-## One plugin, five clients
+## Um plugin, cinco clientes
 
-Each ecosystem looks in its own place, and each one fails silently when its file is missing
-or wrong:
+Cada ecossistema procura no seu próprio lugar, e cada um falha em silêncio quando o arquivo falta
+ou está errado:
 
-| Client | Looks for | What it reads |
+| Cliente | Procura | O que lê |
 |---|---|---|
-| ChatGPT / Codex | `.codex-plugin/plugin.json` + `.app.json` | the app id and the hosted MCP |
-| Codex marketplace | `.agents/plugins/marketplace.json` | this repo as a source |
-| Claude Code | `.claude-plugin/marketplace.json`, `plugin/.claude-plugin/plugin.json`, `plugin/.mcp.json` | the skills and `https://mcp.stackin.io/mcp` |
-| Cursor | `.cursor-plugin/plugin.json`, `mcp.json` | the skills and the server, in Cursor's format |
-| Gemini CLI | `gemini-extension.json`, `GEMINI.md` | the server (`httpUrl`), the context file and `skills/` (a symlink to `plugin/skills/`) |
+| ChatGPT / Codex | `.codex-plugin/plugin.json` + `.app.json` | o id do app e o MCP hospedado |
+| Marketplace do Codex | `.agents/plugins/marketplace.json` | este repositório como origem |
+| Claude Code | `.claude-plugin/marketplace.json`, `plugin/.claude-plugin/plugin.json`, `plugin/.mcp.json` | as skills e `https://mcp.stackin.io/mcp` |
+| Cursor | `.cursor-plugin/plugin.json`, `mcp.json` | as skills e o servidor, no formato do Cursor |
+| Gemini CLI | `gemini-extension.json`, `GEMINI.md` | o servidor (`httpUrl`), o arquivo de contexto e `skills/` (um link simbólico para `plugin/skills/`) |
 
-Adding the folder to Claude Code failed with *"No marketplace manifest found …
-(expected .cursor-plugin/marketplace.json or .claude-plugin/marketplace.json)"* until the
-Claude row existed. The skills are shared: every manifest points at `plugin/skills/`, so a skill
-written once is read by every client. `scripts/check_manifests.py` runs in CI and fails on an
-empty app id, a logo that does not exist, or manifests that disagree on the version.
+Adicionar a pasta ao Claude Code falhava com *"No marketplace manifest found …
+(expected .cursor-plugin/marketplace.json or .claude-plugin/marketplace.json)"* até a linha do
+Claude existir. As skills são compartilhadas: todo manifesto aponta para `plugin/skills/`, então
+uma skill escrita uma vez é lida por todos os clientes. O `scripts/check_manifests.py` roda no CI
+e falha com um id de app vazio, um logo que não existe ou manifestos que discordam na versão.
 
 ## MCP Registry
 
-`server.json` describes the hosted server for the
-[official MCP Registry](https://registry.modelcontextprotocol.io) as a remote entry —
-`io.github.stackin-io/stackin`, `streamable-http`, no package to install.
+O `server.json` descreve o servidor hospedado para o
+[MCP Registry oficial](https://registry.modelcontextprotocol.io) como uma entrada remota:
+`io.github.stackin-io/stackin`, `streamable-http`, sem pacote para instalar.
 
-Publishing is automated: pushing a `v*` tag runs `.github/workflows/publish-mcp.yml`, which
-stamps the version from the tag, authenticates with **GitHub OIDC** (no stored token — the
-workflow's own identity is what grants the `io.github.stackin-io/*` namespace) and publishes.
+A publicação é automática: empurrar uma tag `v*` roda `.github/workflows/publish-mcp.yml`, que
+carimba a versão a partir da tag, autentica com **GitHub OIDC** (sem token guardado: a identidade
+do próprio workflow é o que concede o namespace `io.github.stackin-io/*`) e publica.
 
 ```bash
 git tag v1.0.0 && git push origin v1.0.0
 ```
 
-The registry lists the *public* repository, which is why the entry lives here and not beside
-the server's own source.
+O registry lista o repositório *público*, e é por isso que a entrada fica aqui e não junto do
+código do próprio servidor.
 
 ## FAQ
 
-**Do I need a digital certificate (A1/A3) in the client?** No. The certificate is uploaded
-once at [app.stackin.io](https://app.stackin.io) and stays server-side.
+**Como emitir nota fiscal pelo Claude, ChatGPT ou Gemini?** Conecte a Stackin ao cliente pelos
+passos de [Instalação](#instalação) e peça em português. A Stackin mostra o resumo e só emite
+depois do seu sim.
 
-**Does it work in production, or only homologation?** Both. The environment is fixed on the
-API key, or on the connection you authorized over OAuth — there is nothing to pick per call.
+**Preciso de certificado digital (A1/A3) no cliente?** Não. O certificado é enviado uma vez em
+[app.stackin.io](https://app.stackin.io) e fica no servidor.
 
-**Which municipalities are supported for NFS-e?** The ones Stackin covers; consult
-[docs.stackin.io](https://docs.stackin.io). NF-e is nationwide through SEFAZ.
+**Funciona em produção ou só em homologação?** Os dois. O ambiente é fixado na chave de API, ou
+na conexão que você autorizou por OAuth: não há nada para escolher a cada chamada.
 
-**Can I use the server without this plugin?** Yes — it is a plain MCP server. The plugin only
-adds the skills and saves you the manual configuration.
+**Quais municípios são atendidos para NFS-e?** Os que a Stackin cobre; consulte
+[docs.stackin.io](https://docs.stackin.io). A NF-e é nacional, pela SEFAZ.
 
-**Is it free?** Issuing consumes credits from your Stackin account. Consulting and cancelling
-do not. Received NF-e are included up to 50 a month; past that, each new one costs R$ 0,05
-of credit (`get_usage` shows where the account stands).
+**Posso usar o servidor sem este plugin?** Sim, é um servidor MCP comum. O plugin só acrescenta
+as skills e poupa a configuração manual.
 
-**The code lookups answered 403 and now they do not. What changed?** Until 2026-09-10
-those four routes carried no OAuth scope, so an authorized app was refused whatever it had
-been granted. They now need `invoice:read`, which every connection already holds — a
-connection made before that date works without being remade.
+**É grátis?** Emitir consome créditos da sua conta Stackin. Consultar e cancelar não consomem.
+As NF-e recebidas estão incluídas até 50 por mês; acima disso, cada nova custa R$ 0,05 de
+crédito (`get_usage` mostra em que ponto a conta está).
 
-**A CNPJ I know is valid comes back 404 from `lookup_taxpayer`. Is it wrong?** Probably not.
-That registry reloads monthly from the Receita Federal's dump, so a company registered in
-the last few weeks is not in it yet. It is not a validity check, and nothing should block an
-invoice over it.
+**As consultas de códigos respondiam 403 e agora não. O que mudou?** Até 2026-09-10 essas quatro
+rotas não carregavam escopo OAuth, então um app autorizado era recusado fosse qual fosse a
+permissão concedida. Agora elas exigem `invoice:read`, que toda conexão já tem: uma conexão feita
+antes dessa data funciona sem ser refeita.
 
-## Maintainer notes
+**Um CNPJ que sei ser válido volta 404 em `lookup_taxpayer`. Está errado?** Provavelmente não.
+Esse cadastro é recarregado todo mês a partir do arquivo da Receita Federal, então uma empresa
+aberta nas últimas semanas ainda não está nele. Não é uma checagem de validade, e nada deve
+bloquear uma nota por causa disso.
 
-**README screens.** `assets/screens/*.svg` and `mocks/*.html` are generated: edit
-`mocks/build_mock_svgs.py` and run `python3 mocks/build_mock_svgs.py`. It checks that each SVG
-parses, carries no script or external reference, stays under 60 KB and fits its thread above
-the composer.
+## Notas de manutenção
 
-The `claude-plugin` branch is generated from `plugin/` on every push to master and is what the
-Claude directory tracks. Never edit it by hand.
+**Telas do README.** `assets/screens/*.svg` e `mocks/*.html` são gerados: edite
+`mocks/build_mock_svgs.py` e rode `python3 mocks/build_mock_svgs.py`. Ele confere que cada SVG
+é válido, não tem script nem referência externa, fica abaixo de 60 KB e cabe na sua conversa
+acima do campo de texto.
 
-The app id in `.app.json` was filled on 2026-09-06, once `mcp.stackin.io` was registered in
-OpenAI Developer Mode and a real connector completed the OAuth authorisation.
+A branch `claude-plugin` é gerada a partir de `plugin/` a cada push na master e é o que o
+diretório do Claude acompanha. Nunca a edite à mão. O `plugin/README.md` não pode ter imagens
+nem binários dentro de `plugin/`: ele aponta para os arquivos de `assets/` pela URL absoluta da
+master.
 
-**The id was empty from 2026-09-08 to 2026-11-20.** Reshaping `apps` from a list into the
-object Codex reads (`{"apps": {"stackin": {"id": "asdk_app_…", "category": "…"}}}`, parsed by
-`codex-rs/connectors/src/plugin_config.rs`) left `id` as `""`, and Codex drops an app with an
-empty id with only a log warning. `check_manifests.py` now fails the build on it.
+O id do app em `.app.json` foi preenchido em 2026-09-06, quando o `mcp.stackin.io` foi registrado
+no Developer Mode da OpenAI e um conector real concluiu a autorização OAuth.
 
-**A stale tool list was fixed by creating a new app, not by rescanning.** The first app
-(`asdk_app_6a9d458d…`) had been scanned before the NFS-e restriction and kept advertising the
-old surface. `.app.json` names the second one; if a third is ever created, this file is
-the thing to update, and nothing warns you when it is wrong.
+**O id ficou vazio de 2026-09-08 a 2026-11-20.** Remodelar `apps` de uma lista para o objeto que o
+Codex lê (`{"apps": {"stackin": {"id": "asdk_app_…", "category": "…"}}}`, lido em
+`codex-rs/connectors/src/plugin_config.rs`) deixou o `id` como `""`, e o Codex descarta um app com
+id vazio com apenas um aviso no log. O `check_manifests.py` agora quebra o build nesse caso.
 
-**NF-e came back on 2026-09-07, in two steps.** First `document_type` widened to accept `nfe`
-on the existing eight tools — a change the count could not reveal. Then the four NF-e-only
-operations came back: `correct_invoice`, `invalidate_numbering`, `list_received_invoices` and
-`manifest_received_invoice`. **Twelve tools then**, seven skills.
+**Uma lista de ferramentas desatualizada foi corrigida criando um app novo, não reescaneando.** O
+primeiro app (`asdk_app_6a9d458d…`) tinha sido escaneado antes da restrição de NFS-e e continuou
+anunciando a superfície antiga. O `.app.json` aponta o segundo; se um terceiro for criado, este
+arquivo é o que deve ser atualizado, e nada avisa quando ele está errado.
 
-**The four lookup tools landed on 2026-09-10**: `lookup_fiscal_code`,
-`search_fiscal_codes`, `list_fiscal_kinds` and `lookup_taxpayer`, with the
-`fiscal-lookup` and `taxpayer-lookup` skills. **Sixteen tools then**, nine skills. They shipped refusing every OAuth
-token, because their routes carried no scope at all; `invoice:read` was granted to them on
-the same day, so nothing has to be reconnected.
+**A NF-e voltou em 2026-09-07, em dois passos.** Primeiro o `document_type` passou a aceitar
+`nfe` nas oito ferramentas existentes, uma mudança que a contagem não revelaria. Depois voltaram
+as quatro operações só de NF-e: `correct_invoice`, `invalidate_numbering`,
+`list_received_invoices` e `manifest_received_invoice`. **Doze ferramentas então**, sete skills.
 
-**Several companies on one connection, 2026-11-16** (server v0.3.0). A connection authorized through the
-consent screen may cover more than one company. `list_authorized_companies` lists them with
-their permissions, and every tool that touches a company's documents takes `company_id` or
-`company_tax_id`; a connection with a single company needs neither. The plugin only caught up
-with it a day later, with the `select-company` skill.
+**As quatro ferramentas de consulta chegaram em 2026-09-10**: `lookup_fiscal_code`,
+`search_fiscal_codes`, `list_fiscal_kinds` e `lookup_taxpayer`, com as skills `fiscal-lookup` e
+`taxpayer-lookup`. **Dezesseis ferramentas então**, nove skills. Elas saíram recusando todo token
+OAuth, porque suas rotas não carregavam escopo nenhum; o `invoice:read` foi concedido a elas no
+mesmo dia, então nada precisa ser reconectado.
 
-**The client registry landed on 2026-11-17** (server v0.6.0): `list_clients`, `get_client`
-and `save_client`, and `issue_invoice` taking `client_id` and `update_client`. A new
-recipient is saved as a client after a successful issuance. **Twenty tools now**, eleven
-skills — `manage-clients` and `select-company` are the two new ones, and `issue-invoice` now
-looks the recipient up before typing it.
+**Várias empresas em uma conexão, 2026-11-16** (servidor v0.3.0). Uma conexão autorizada pela
+tela de consentimento pode cobrir mais de uma empresa. `list_authorized_companies` lista as
+empresas com suas permissões, e toda ferramenta que toca nos documentos de uma empresa recebe
+`company_id` ou `company_tax_id`; uma conexão com uma empresa só não precisa de nenhum dos dois.
+O plugin só acompanhou isso um dia depois, com a skill `select-company`.
 
-**Usage, received sync and client lifecycle landed on 2026-11-18** (server v0.8.0):
-`get_usage` (plan, invoices and received NF-e used, credit left), `sync_received_invoices`
-(asks the SEFAZ now; one-hour wait after catching up), `deactivate_client` and
-`reactivate_client`, and `list_invoices` filtering by `external_reference`.
-`list_clients` takes `inactive` instead of `include_inactive`. **Twenty-four tools now.**
+**O cadastro de clientes chegou em 2026-11-17** (servidor v0.6.0): `list_clients`, `get_client` e
+`save_client`, e `issue_invoice` recebendo `client_id` e `update_client`. Um novo destinatário é
+salvo como cliente depois de uma emissão bem-sucedida. **Vinte ferramentas agora**, onze skills:
+`manage-clients` e `select-company` são as duas novas, e `issue-invoice` agora busca o
+destinatário antes de digitá-lo.
 
-**Ten more on 2026-11-20** (server v0.9.0): `explain_rejection`, `classify_item`,
-`get_company_readiness`, `invoice_stats`, `search_cities`, `list_invalidations`,
-`list_webhooks`, `create_webhook`, `delete_webhook` and `list_webhook_deliveries`, and
-`issue_invoice` taking `discount`, `issued_at` and `contingency`. The webhook tools need
-`webhook:manage`, a step-up scope the client asks for on first use rather than at connect.
-**Thirty-four tools now**, twelve skills — `manage-webhooks` is the new one.
+**Uso, sincronização de recebidas e ciclo de vida de clientes chegaram em 2026-11-18** (servidor
+v0.8.0): `get_usage` (plano, notas e NF-e recebidas usadas, crédito restante),
+`sync_received_invoices` (consulta a SEFAZ agora; espera de uma hora depois de se atualizar),
+`deactivate_client` e `reactivate_client`, e `list_invoices` filtrando por
+`external_reference`. `list_clients` recebe `inactive` em vez de `include_inactive`. **Vinte e
+quatro ferramentas agora.**
 
-**`update_company`, stackin-mcp#45.** A user who works only in the conversation could not
-finish the company setup: readiness said `address` was missing, nothing could write it, and
-the model asked again nine times in twelve minutes. `update_company` writes the company's own
-address (read from `lookup_taxpayer` and confirmed by the person first) and, when the person
-states them, its fiscal fields, under the new `company:write` scope — a connection made before
-it is told to reconnect Stackin to allow company settings. `get_company_readiness` now names
-the fields per document type and the dashboard `fix_url`. **Thirty-five tools now**, thirteen
-skills — `first-invoice` is the new one.
+**Mais dez em 2026-11-20** (servidor v0.9.0): `explain_rejection`, `classify_item`,
+`get_company_readiness`, `invoice_stats`, `search_cities`, `list_invalidations`, `list_webhooks`,
+`create_webhook`, `delete_webhook` e `list_webhook_deliveries`, e `issue_invoice` recebendo
+`discount`, `issued_at` e `contingency`. As ferramentas de webhook exigem `webhook:manage`, um
+escopo extra que o cliente pede no primeiro uso e não na conexão. **Trinta e quatro ferramentas
+agora**, doze skills: `manage-webhooks` é a nova.
 
-**The items catalog, stackin-api#642** (live). `list_items`, `get_item`,
-`save_item`, `deactivate_item` and `reactivate_item`, and `issue_invoice` taking `item_id` on
-each line: the catalog fills the description, the price and the fiscal codes the line leaves
-out. Saving without an id is an upsert by `external_reference`, else `code`. **Forty tools
-now**, fourteen skills — `manage-items` is the new one.
+**`update_company`, stackin-mcp#45.** Quem trabalha só na conversa não conseguia terminar o
+cadastro da empresa: a prontidão dizia que faltava o `address`, nada podia gravá-lo, e o modelo
+perguntou de novo nove vezes em doze minutos. `update_company` grava o endereço da própria empresa
+(lido de `lookup_taxpayer` e confirmado antes pela pessoa) e, quando a pessoa os informa, os
+campos fiscais, sob o novo escopo `company:write`: uma conexão feita antes dele é avisada para
+reconectar a Stackin e permitir as configurações da empresa. `get_company_readiness` agora nomeia
+os campos por tipo de documento e o `fix_url` do painel. **Trinta e cinco ferramentas agora**,
+treze skills: `first-invoice` é a nova.
 
-**The IBS/CBS simulation, stackin-mcp v0.12.0.** `calculate_ibs_cbs` simulates IBS/CBS per
-item and in total, read-only, under `invoice:read`, and is covered by `fiscal-lookup`.
-**Forty-one tools now**, fourteen skills.
+**O catálogo de itens, stackin-api#642** (no ar). `list_items`, `get_item`, `save_item`,
+`deactivate_item` e `reactivate_item`, e `issue_invoice` recebendo `item_id` em cada linha: o
+catálogo preenche a descrição, o preço e os códigos fiscais que a linha deixa de fora. Salvar sem
+id é um upsert por `external_reference`, senão por `code`. **Quarenta ferramentas agora**,
+catorze skills: `manage-items` é a nova.
 
-**Received XML, DPS consult and the real validation, stackin-api v0.46.0.**
-`get_received_invoice_xml` downloads a received NF-e's `procNFe` once the full document has
-arrived; `consult_invoice` takes a `dps_id` to settle an NFS-e `OUTCOME_UNKNOWN`;
-`validate_invoice_payload` runs the API's own pre-authority rules; `create_webhook` takes
-`received_invoice.stored` and `received_invoice.full_document`. **Forty-two tools now**,
-fourteen skills.
+**A simulação de IBS/CBS, stackin-mcp v0.12.0.** `calculate_ibs_cbs` simula IBS/CBS por item e no
+total, somente leitura, sob `invoice:read`, e é coberta por `fiscal-lookup`. **Quarenta e uma
+ferramentas agora**, catorze skills.
 
-**The NFS-e DPS fields, stackin-api v0.55.0 and stackin-mcp v0.18.0.** `issue_invoice` and
-`validate_invoice_payload` take the `nfse` group, the line's `nbs`, `conditional_discount`,
-`municipal_service_code` and `internal_code`, the recipient's municipal registration,
-complement and abroad fields; an NFS-e carries one line and an MEI cannot send the fields the
-API refuses with `*_NOT_FOR_MEI`. `suggest_nbs` lists the NBS candidates for a service code,
-covered by `fiscal-lookup`. **Forty-three tools now**, fourteen skills.
+**XML recebido, consulta por DPS e a validação real, stackin-api v0.46.0.**
+`get_received_invoice_xml` baixa o `procNFe` de uma NF-e recebida quando o documento completo
+chegou; `consult_invoice` recebe um `dps_id` para resolver uma NFS-e `OUTCOME_UNKNOWN`;
+`validate_invoice_payload` roda as regras de pré-autoridade da própria API; `create_webhook`
+recebe `received_invoice.stored` e `received_invoice.full_document`. **Quarenta e duas
+ferramentas agora**, catorze skills.
 
-**The dashboard reads, stackin-mcp v0.23.0.** `get_invoice_xml`, `get_received_invoice`,
-`get_company_info`, `get_reference_data`, `get_integrations`, `get_account`, `get_billing` and
-`notifications`, with the `account:read`, `billing:read`, `notifications` and `integration:read`
-scopes. The skills `account-billing`, `notifications` and `integrations` are new; `consult-invoice`,
-`received-invoices`, `first-invoice` and `select-company` grew. **Fifty-two tools now**,
-seventeen skills.
+**Os campos da DPS na NFS-e, stackin-api v0.55.0 e stackin-mcp v0.18.0.** `issue_invoice` e
+`validate_invoice_payload` recebem o grupo `nfse`, o `nbs` da linha, `conditional_discount`,
+`municipal_service_code` e `internal_code`, a inscrição municipal do destinatário, o complemento
+e os campos de exterior; uma NFS-e leva uma linha só e um MEI não pode enviar os campos que a API
+recusa com `*_NOT_FOR_MEI`. `suggest_nbs` lista os candidatos de NBS para um código de serviço,
+coberta por `fiscal-lookup`. **Quarenta e três ferramentas agora**, catorze skills.
 
-**The connector caches the tool list from the moment it was scanned.** The app was authorized
-at 10:48 on 2026-09-06 and the NFS-e restriction went live at 12:00, so ChatGPT kept
-advertising eleven tools — including three the server no longer has. Publishing a new plugin
-version and running **Scan Tools** is what refreshes it; the fix is not on the server, which
-was already correct. Check the count before testing anything: the server is the truth, and
-`scripts/check_skills.py` reads it live.
+**As leituras do painel, stackin-mcp v0.23.0.** `get_invoice_xml`, `get_received_invoice`,
+`get_company_info`, `get_reference_data`, `get_integrations`, `get_account`, `get_billing` e
+`notifications`, com os escopos `account:read`, `billing:read`, `notifications` e
+`integration:read`. As skills `account-billing`, `notifications` e `integrations` são novas;
+`consult-invoice`, `received-invoices`, `first-invoice` e `select-company` cresceram. **Cinquenta
+e duas ferramentas agora**, dezessete skills.
 
-**Read the identifier off the connector page, not out of the URL.** The address is
-`chatgpt.com/plugins/plugin_asdk_app_…`, and `plugin_` there is part of the route, not of the
-id. The page's own "App ID" field is the value that belongs here — `asdk_app_…`. Getting that
-wrong is silent: nothing validates it until a submission fails.
+**O conector guarda a lista de ferramentas do momento em que foi escaneado.** O app foi
+autorizado às 10:48 de 2026-09-06 e a restrição de NFS-e entrou no ar às 12:00, então o ChatGPT
+continuou anunciando onze ferramentas, incluindo três que o servidor já não tem. Publicar uma nova
+versão do plugin e rodar **Scan Tools** é o que atualiza; a correção não está no servidor, que já
+estava certo. Confira a contagem antes de testar qualquer coisa: o servidor é a verdade, e o
+`scripts/check_skills.py` o lê ao vivo.
 
-## License
+**Leia o identificador na página do conector, não na URL.** O endereço é
+`chatgpt.com/plugins/plugin_asdk_app_…`, e o `plugin_` ali faz parte da rota, não do id. O campo
+"App ID" da própria página é o valor que pertence aqui: `asdk_app_…`. Errar isso é silencioso:
+nada valida até uma submissão falhar.
 
-MIT — see [LICENSE](LICENSE).
+## Licença
+
+MIT, veja [LICENSE](LICENSE).
