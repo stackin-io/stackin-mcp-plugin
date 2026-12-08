@@ -1,0 +1,46 @@
+name: 🌿 Publish claude-plugin branch
+
+on:
+  push:
+    branches: ["master"]
+    paths:
+      - "plugin/**"
+      - "scripts/check_plugin_tree.py"
+      - "scripts/check_manifests.py"
+      - ".github/workflows/publish-claude-branch.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: publish-claude-branch
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Split plugin/ into claude-plugin
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: 📥 Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: ✂️ Split plugin/ into its own history
+        run: git subtree split --prefix=plugin -b claude-plugin-tmp
+
+      - name: 🔍 Validate the generated tree
+        run: python3 scripts/check_plugin_tree.py claude-plugin-tmp
+
+      - name: 🚀 Push claude-plugin
+        run: git push --force origin claude-plugin-tmp:refs/heads/claude-plugin
+
+      - name: 📋 Summary
+        run: |
+          echo "### claude-plugin updated" >> "$GITHUB_STEP_SUMMARY"
+          echo "commit $(git rev-parse --short claude-plugin-tmp)" >> "$GITHUB_STEP_SUMMARY"
