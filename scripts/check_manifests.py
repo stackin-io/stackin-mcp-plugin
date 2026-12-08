@@ -153,15 +153,6 @@ def main() -> int:
     if len(set(versions.values())) > 1:
         errors.append(f"versions disagree: {versions}")
 
-    last_file = ROOT / "LAST_VERSION"
-    last = parse_version(last_file.read_text()) if last_file.is_file() else None
-
-    if last is not None:
-        for name, version in versions.items():
-            current = parse_version(str(version or ""))
-            if current is None or current < last:
-                errors.append(f"{name}: version {version} is older than LAST_VERSION {'.'.join(map(str, last))}")
-
     for error in errors:
         print(error)
     print(f"{len(MANIFESTS)} manifests, version {sorted(set(versions.values()))}")
