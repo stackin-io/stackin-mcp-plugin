@@ -10,6 +10,10 @@ import pathlib
 import sys
 import zipfile
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+
+import sync_versions
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DEFAULT_OUTPUT = ROOT / "dist" / "stackin-chatgpt-plugin.zip"
 MANIFEST = ".codex-plugin/plugin.json"
@@ -26,6 +30,7 @@ def manifest_bytes() -> bytes:
     for key in EXCLUDED_KEYS:
         data.pop(key, None)
 
+    data["version"] = sync_versions.last_version()
     data["skills"] = "./skills/"
     data["mcpServers"] = f"./{MCP_TARGET}"
 
