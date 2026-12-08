@@ -122,10 +122,15 @@ def check_claude_plugin(data: dict, errors: list[str]) -> None:
         errors.append(f"plugin/.claude-plugin/plugin.json: skills points at missing path {skills}")
 
     for path in sorted(PLUGIN.rglob("*")):
+        relative = path.relative_to(ROOT)
+
+        if path.is_symlink():
+            errors.append(f"{relative}: the Claude directory does not accept symlinks")
+            continue
+
         if not path.is_file():
             continue
 
-        relative = path.relative_to(ROOT)
         accepted = path.name in ALLOWED_NAMES or path.suffix.lower() in ALLOWED_SUFFIXES
 
         if path.name in FORBIDDEN_NAMES or not accepted:
