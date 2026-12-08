@@ -2,12 +2,12 @@
   "name": "stackin",
   "displayName": "Stackin",
   "version": "1.9.0",
-  "description": "Issue and manage Brazilian fiscal documents from your AI client — NF-e and NFS-e, DANFE PDFs, rejections and cancellations, a saved client registry and several companies per connection — over the hosted Stackin MCP server.",
+  "description": "Emita NF-e e NFS-e, consulte notas, PDFs e rejeições, e gerencie clientes pelo Claude.",
   "author": {
     "name": "Stackin",
     "url": "https://app.stackin.io"
   },
-  "homepage": "https://app.stackin.io",
+  "homepage": "https://docs.stackin.io/mcp",
   "repository": "https://github.com/stackin-io/stackin-mcp-plugin",
   "license": "MIT",
   "keywords": [
@@ -34,7 +34,10 @@
     "e-invoicing",
     "clients"
   ],
+  "documentationUrl": "https://docs.stackin.io/mcp",
+  "supportUrl": "https://app.stackin.io/support",
   "privacyPolicyUrl": "https://app.stackin.io/privacy",
+  "termsOfServiceUrl": "https://app.stackin.io/terms",
   "icon": "./.claude-plugin/icon.png",
   "skills": "./skills/"
 }
