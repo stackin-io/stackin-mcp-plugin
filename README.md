@@ -586,6 +586,9 @@ invoice over it.
 
 ## Maintainer notes
 
+The `claude-plugin` branch is generated from `plugin/` on every push to master and is what the
+Claude directory tracks. Never edit it by hand.
+
 The app id in `.app.json` was filled on 2026-09-06, once `mcp.stackin.io` was registered in
 OpenAI Developer Mode and a real connector completed the OAuth authorisation.
 
