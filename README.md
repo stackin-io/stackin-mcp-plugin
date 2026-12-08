@@ -200,29 +200,6 @@ publicado. Enquanto isso, adicione como conector MCP personalizado, no modo dese
 ChatGPT não tem opção de cabeçalho personalizado, então o OAuth é o único caminho. O passo a
 passo, com vídeo, está em [docs.stackin.io/mcp](https://docs.stackin.io/mcp).
 
-Para submeter o plugin à OpenAI, gere o pacote e envie em
-[platform.openai.com/plugins](https://platform.openai.com/plugins):
-
-```bash
-python3 scripts/build_chatgpt_zip.py
-```
-
-O ZIP fica em `dist/stackin-chatgpt-plugin.zip` (ou no caminho que você passar). Ele leva o
-manifesto, o `.mcp.json`, os assets e as skills, e não leva o `.app.json`, que a OpenAI recusa.
-O `scripts/check_manifests.py` gera e valida o pacote em todo pull request.
-
-O console da OpenAI aceita apenas esta forma, definida em `scripts/chatgpt_zip.json`:
-
-- o `name` do manifesto é o id do plugin que a OpenAI já criou (`app-…`), e não `stackin`;
-- sem a chave `apps`;
-- o `.mcp.json` só leva a URL do servidor, sem o bloco de OAuth: o console reaproveita a
-  conexão que já existe;
-- `extensions.com.openai.review.test_cases` com 5 casos positivos (`description`, `prompt`,
-  `tools_triggered` como texto, `expected_behavior`) e 3 negativos (`description`, `prompt`).
-
-A versão vem do `LAST_VERSION` e os horários dentro do ZIP são fixos, então o mesmo
-commit gera sempre o mesmo arquivo.
-
 ### Codex
 
 ```bash
@@ -548,11 +525,11 @@ em si fica em `https://mcp.stackin.io/mcp` e fala o Model Context Protocol.
 | `.codex-plugin/plugin.json` | Identidade do plugin, versão, categoria, links legais |
 | `.mcp.chatgpt.json` | O servidor MCP hospedado com OAuth, referenciado pelo `.codex-plugin/plugin.json` do repositório (o ZIP gera o próprio `.mcp.json`) |
 | `.app.json` | Liga o plugin à conexão MCP registrada |
-| `.agents/plugins/marketplace.json` | Marketplace local, para instalar antes de publicar |
+| `.agents/plugins/marketplace.json` | Marketplace local, para instalar o plugin |
 | `plugin/.claude-plugin/plugin.json` | Identidade do plugin para o Claude Code, com o ícone ao lado |
 | `.claude-plugin/marketplace.json` | Este repositório como marketplace que o Claude Code pode adicionar; a origem do plugin é `./plugin` |
 | `plugin/.mcp.json` | O servidor MCP hospedado, para o Claude Code |
-| `plugin/` | Tudo o que o Claude Code instala e a pasta a submeter ao diretório de plugins do Claude |
+| `plugin/` | Tudo o que o Claude Code instala e a pasta do plugin do Claude |
 | `.cursor-plugin/plugin.json` | Identidade do plugin para o Cursor |
 | `mcp.json` | O servidor MCP hospedado, no formato do Cursor |
 | `gemini-extension.json` | Extensão do Gemini CLI: o servidor hospedado e o `GEMINI.md` como contexto |
@@ -560,7 +537,7 @@ em si fica em `https://mcp.stackin.io/mcp` e fala o Model Context Protocol.
 | `server.json` | A entrada do MCP Registry |
 | `plugin/skills/` | Os dezessete fluxos que precisam de mais do que a descrição de uma ferramenta (`skills/` na raiz é um link simbólico para o Gemini CLI) |
 | `assets/` | Ícone e logo |
-| `scripts/` | `check_skills.py` (skills contra o servidor ao vivo), `check_manifests.py` (todos os manifestos, o id do app, uma versão só, o ZIP do ChatGPT), `build_chatgpt_zip.py` e `chatgpt_zip.json` (o ZIP de submissão ao ChatGPT e sua configuração) |
+| `scripts/` | `check_skills.py` (skills contra o servidor ao vivo), `check_manifests.py` (todos os manifestos, o id do app, uma versão só, o ZIP do ChatGPT), `build_chatgpt_zip.py` e `chatgpt_zip.json` (o pacote do plugin para o ChatGPT) |
 
 ## Um plugin, cinco clientes
 
@@ -586,17 +563,6 @@ e falha com um id de app vazio, um logo que não existe ou manifestos que discor
 O `server.json` descreve o servidor hospedado para o
 [MCP Registry oficial](https://registry.modelcontextprotocol.io) como uma entrada remota:
 `io.github.stackin-io/stackin`, `streamable-http`, sem pacote para instalar.
-
-A publicação é automática: empurrar uma tag `v*` roda `.github/workflows/publish-mcp.yml`, que
-carimba a versão a partir da tag, autentica com **GitHub OIDC** (sem token guardado: a identidade
-do próprio workflow é o que concede o namespace `io.github.stackin-io/*`) e publica.
-
-```bash
-git tag v1.0.0 && git push origin v1.0.0
-```
-
-O registry lista o repositório *público*, e é por isso que a entrada fica aqui e não junto do
-código do próprio servidor.
 
 ## FAQ
 
@@ -629,120 +595,6 @@ antes dessa data funciona sem ser refeita.
 Esse cadastro é recarregado todo mês a partir do arquivo da Receita Federal, então uma empresa
 aberta nas últimas semanas ainda não está nele. Não é uma checagem de validade, e nada deve
 bloquear uma nota por causa disso.
-
-## Notas de manutenção
-
-**Telas do README.** `assets/screens/*.svg` e `mocks/*.html` são gerados: edite
-`mocks/build_mock_svgs.py` e rode `python3 mocks/build_mock_svgs.py`. Ele confere que cada SVG
-é válido, não tem script nem referência externa, fica abaixo de 60 KB e cabe na sua conversa
-acima do campo de texto.
-
-A branch `claude-plugin` é gerada a partir de `plugin/` a cada push na master e é o que o
-diretório do Claude acompanha. Nunca a edite à mão. O `plugin/README.md` não pode ter imagens
-nem binários dentro de `plugin/`: ele aponta para os arquivos de `assets/` pela URL absoluta da
-master.
-
-O id do app em `.app.json` foi preenchido em 2026-09-06, quando o `mcp.stackin.io` foi registrado
-no Developer Mode da OpenAI e um conector real concluiu a autorização OAuth.
-
-**O id ficou vazio de 2026-09-08 a 2026-11-20.** Remodelar `apps` de uma lista para o objeto que o
-Codex lê (`{"apps": {"stackin": {"id": "asdk_app_…", "category": "…"}}}`, lido em
-`codex-rs/connectors/src/plugin_config.rs`) deixou o `id` como `""`, e o Codex descarta um app com
-id vazio com apenas um aviso no log. O `check_manifests.py` agora quebra o build nesse caso.
-
-**Uma lista de ferramentas desatualizada foi corrigida criando um app novo, não reescaneando.** O
-primeiro app (`asdk_app_6a9d458d…`) tinha sido escaneado antes da restrição de NFS-e e continuou
-anunciando a superfície antiga. O `.app.json` aponta o segundo; se um terceiro for criado, este
-arquivo é o que deve ser atualizado, e nada avisa quando ele está errado.
-
-**A NF-e voltou em 2026-09-07, em dois passos.** Primeiro o `document_type` passou a aceitar
-`nfe` nas oito ferramentas existentes, uma mudança que a contagem não revelaria. Depois voltaram
-as quatro operações só de NF-e: `correct_invoice`, `invalidate_numbering`,
-`list_received_invoices` e `manifest_received_invoice`. **Doze ferramentas então**, sete skills.
-
-**As quatro ferramentas de consulta chegaram em 2026-09-10**: `lookup_fiscal_code`,
-`search_fiscal_codes`, `list_fiscal_kinds` e `lookup_taxpayer`, com as skills `fiscal-lookup` e
-`taxpayer-lookup`. **Dezesseis ferramentas então**, nove skills. Elas saíram recusando todo token
-OAuth, porque suas rotas não carregavam escopo nenhum; o `invoice:read` foi concedido a elas no
-mesmo dia, então nada precisa ser reconectado.
-
-**Várias empresas em uma conexão, 2026-11-16** (servidor v0.3.0). Uma conexão autorizada pela
-tela de consentimento pode cobrir mais de uma empresa. `list_authorized_companies` lista as
-empresas com suas permissões, e toda ferramenta que toca nos documentos de uma empresa recebe
-`company_id` ou `company_tax_id`; uma conexão com uma empresa só não precisa de nenhum dos dois.
-O plugin só acompanhou isso um dia depois, com a skill `select-company`.
-
-**O cadastro de clientes chegou em 2026-11-17** (servidor v0.6.0): `list_clients`, `get_client` e
-`save_client`, e `issue_invoice` recebendo `client_id` e `update_client`. Um novo destinatário é
-salvo como cliente depois de uma emissão bem-sucedida. **Vinte ferramentas agora**, onze skills:
-`manage-clients` e `select-company` são as duas novas, e `issue-invoice` agora busca o
-destinatário antes de digitá-lo.
-
-**Uso, sincronização de recebidas e ciclo de vida de clientes chegaram em 2026-11-18** (servidor
-v0.8.0): `get_usage` (plano, notas e NF-e recebidas usadas, crédito restante),
-`sync_received_invoices` (consulta a SEFAZ agora; espera de uma hora depois de se atualizar),
-`deactivate_client` e `reactivate_client`, e `list_invoices` filtrando por
-`external_reference`. `list_clients` recebe `inactive` em vez de `include_inactive`. **Vinte e
-quatro ferramentas agora.**
-
-**Mais dez em 2026-11-20** (servidor v0.9.0): `explain_rejection`, `classify_item`,
-`get_company_readiness`, `invoice_stats`, `search_cities`, `list_invalidations`, `list_webhooks`,
-`create_webhook`, `delete_webhook` e `list_webhook_deliveries`, e `issue_invoice` recebendo
-`discount`, `issued_at` e `contingency`. As ferramentas de webhook exigem `webhook:manage`, um
-escopo extra que o cliente pede no primeiro uso e não na conexão. **Trinta e quatro ferramentas
-agora**, doze skills: `manage-webhooks` é a nova.
-
-**`update_company`, stackin-mcp#45.** Quem trabalha só na conversa não conseguia terminar o
-cadastro da empresa: a prontidão dizia que faltava o `address`, nada podia gravá-lo, e o modelo
-perguntou de novo nove vezes em doze minutos. `update_company` grava o endereço da própria empresa
-(lido de `lookup_taxpayer` e confirmado antes pela pessoa) e, quando a pessoa os informa, os
-campos fiscais, sob o novo escopo `company:write`: uma conexão feita antes dele é avisada para
-reconectar a Stackin e permitir as configurações da empresa. `get_company_readiness` agora nomeia
-os campos por tipo de documento e o `fix_url` do painel. **Trinta e cinco ferramentas agora**,
-treze skills: `first-invoice` é a nova.
-
-**O catálogo de itens, stackin-api#642** (no ar). `list_items`, `get_item`, `save_item`,
-`deactivate_item` e `reactivate_item`, e `issue_invoice` recebendo `item_id` em cada linha: o
-catálogo preenche a descrição, o preço e os códigos fiscais que a linha deixa de fora. Salvar sem
-id é um upsert por `external_reference`, senão por `code`. **Quarenta ferramentas agora**,
-catorze skills: `manage-items` é a nova.
-
-**A simulação de IBS/CBS, stackin-mcp v0.12.0.** `calculate_ibs_cbs` simula IBS/CBS por item e no
-total, somente leitura, sob `invoice:read`, e é coberta por `fiscal-lookup`. **Quarenta e uma
-ferramentas agora**, catorze skills.
-
-**XML recebido, consulta por DPS e a validação real, stackin-api v0.46.0.**
-`get_received_invoice_xml` baixa o `procNFe` de uma NF-e recebida quando o documento completo
-chegou; `consult_invoice` recebe um `dps_id` para resolver uma NFS-e `OUTCOME_UNKNOWN`;
-`validate_invoice_payload` roda as regras de pré-autoridade da própria API; `create_webhook`
-recebe `received_invoice.stored` e `received_invoice.full_document`. **Quarenta e duas
-ferramentas agora**, catorze skills.
-
-**Os campos da DPS na NFS-e, stackin-api v0.55.0 e stackin-mcp v0.18.0.** `issue_invoice` e
-`validate_invoice_payload` recebem o grupo `nfse`, o `nbs` da linha, `conditional_discount`,
-`municipal_service_code` e `internal_code`, a inscrição municipal do destinatário, o complemento
-e os campos de exterior; uma NFS-e leva uma linha só e um MEI não pode enviar os campos que a API
-recusa com `*_NOT_FOR_MEI`. `suggest_nbs` lista os candidatos de NBS para um código de serviço,
-coberta por `fiscal-lookup`. **Quarenta e três ferramentas agora**, catorze skills.
-
-**As leituras do painel, stackin-mcp v0.23.0.** `get_invoice_xml`, `get_received_invoice`,
-`get_company_info`, `get_reference_data`, `get_integrations`, `get_account`, `get_billing` e
-`notifications`, com os escopos `account:read`, `billing:read`, `notifications` e
-`integration:read`. As skills `account-billing`, `notifications` e `integrations` são novas;
-`consult-invoice`, `received-invoices`, `first-invoice` e `select-company` cresceram. **Cinquenta
-e duas ferramentas agora**, dezessete skills.
-
-**O conector guarda a lista de ferramentas do momento em que foi escaneado.** O app foi
-autorizado às 10:48 de 2026-09-06 e a restrição de NFS-e entrou no ar às 12:00, então o ChatGPT
-continuou anunciando onze ferramentas, incluindo três que o servidor já não tem. Publicar uma nova
-versão do plugin e rodar **Scan Tools** é o que atualiza; a correção não está no servidor, que já
-estava certo. Confira a contagem antes de testar qualquer coisa: o servidor é a verdade, e o
-`scripts/check_skills.py` o lê ao vivo.
-
-**Leia o identificador na página do conector, não na URL.** O endereço é
-`chatgpt.com/plugins/plugin_asdk_app_…`, e o `plugin_` ali faz parte da rota, não do id. O campo
-"App ID" da própria página é o valor que pertence aqui: `asdk_app_…`. Errar isso é silencioso:
-nada valida até uma submissão falhar.
 
 ## Licença
 
