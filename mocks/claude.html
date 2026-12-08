@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stackin in Claude — mock (invented data)</title>
+<style>
+:root { --canvas: #262624; --sidebar: #1f1e1d; --card: #30302e; --line: #3d3d3a; --ink: #faf9f5; --muted: #b0aea5; --accent: #16a34a; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; background: #000; font-family: Georgia, 'Times New Roman', serif; }
+.app { display: grid; grid-template-columns: 260px minmax(0, 1fr); max-width: 1200px; min-height: 760px; margin: 0 auto; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--canvas); color: var(--ink); font-size: 14px; }
+aside { display: flex; flex-direction: column; gap: 4px; padding: 16px; background: var(--sidebar); border-right: 1px solid var(--line); }
+.head { display: flex; align-items: center; gap: 8px; padding: 4px 8px 16px; color: var(--muted); }
+.mark { width: 20px; height: 20px; border: 2px solid var(--ink); border-radius: 50%; }
+.head strong { flex: 1; color: var(--ink); }
+ul { list-style: none; margin: 0; padding: 0; }
+nav li { display: flex; align-items: center; gap: 8px; padding: 7px 8px; }
+.label { padding: 16px 8px 4px; font-size: 12px; color: var(--muted); }
+.history li { padding: 7px 8px; border-radius: 6px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.history li.active { background: rgba(255, 255, 255, 0.06); color: var(--ink); }
+.user { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 16px; }
+.avatar { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; }
+.user small { display: block; color: var(--muted); }
+main { display: flex; flex-direction: column; min-width: 0; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.connected { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border: 1px solid rgba(22, 163, 74, 0.4); border-radius: 999px; color: var(--accent); font-size: 12px; }
+.connected::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.thread { flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 24px; }
+.ask { align-self: flex-end; max-width: 60%; margin: 0; padding: 8px 16px; border-radius: 14px; background: rgba(255, 255, 255, 0.08); line-height: 1.5; }
+.bot { display: flex; gap: 12px; }
+.bot-mark { width: 22px; height: 22px; flex-shrink: 0; border: 2px solid var(--muted); border-radius: 50%; }
+.bot > div { flex: 1; max-width: 520px; }
+.bot p { margin: 0 0 10px; line-height: 1.55; }
+.tool { display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--muted); font-size: 12px; }
+.card, .success, .file { border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+.card-head { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-bottom: 1px solid var(--line); color: var(--muted); }
+.card-head strong { flex: 1; color: var(--ink); }
+.card-head span { padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; }
+dl { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px; margin: 0; padding: 12px 16px; }
+dt { color: var(--muted); }
+dd { margin: 0; }
+.success { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; padding: 16px; border-color: rgba(22, 163, 74, 0.45); }
+.check { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: #fff; }
+.success small, .file small { display: block; color: var(--muted); }
+.file { display: flex; align-items: center; gap: 12px; margin-top: 8px; padding: 10px 16px; }
+.pdf { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 6px; background: #b91c1c; color: #fff; font-size: 9px; font-weight: 700; }
+.file > svg { margin-left: auto; color: var(--muted); }
+.composer { display: flex; align-items: center; gap: 10px; margin: 0 24px 24px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+.composer .field { flex: 1; }
+.send { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(255, 255, 255, 0.14); color: var(--ink); }
+@media (max-width: 760px) { .app { grid-template-columns: minmax(0, 1fr); } aside { display: none; } }
+</style>
+</head>
+<body>
+<div class="app" role="img" aria-label="Stackin in Claude: issuing an NFS-e from the chat (invented data)">
+<aside>
+<div class="head"><span class="mark"></span><strong>Claude</strong><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg></div>
+<nav><ul><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.4 2.6a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>New chat</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Search</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.2 10H20a2 2 0 0 1 1.9 2.5l-1.5 6A2 2 0 0 1 18.5 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.7.9l.8 1.2a2 2 0 0 0 1.7.9H18a2 2 0 0 1 2 2v2"/></svg>Projects</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>Artifacts</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>Plugins</li></ul></nav>
+<span class="label">Recents</span>
+<ul class="history"><li class="active">Issue an NFS-e with Stackin</li><li class="">List the latest invoices</li><li class="">Cancel an invoice</li><li class="">Get the invoice PDF</li></ul>
+<div class="user"><span class="avatar">EU</span><span>Example user<small>Pro</small></span></div>
+</aside>
+<main>
+<header><span>Claude › With Stackin</span><span class="connected">Stackin connected</span></header>
+<div class="thread">
+<p class="ask">Issue a new invoice with the same data as the last one that succeeded</p>
+<div class="bot"><span class="bot-mark"></span><div>
+<p class="tool"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9Z"/></svg><code>Stackin · list_invoices</code></p>
+<p>I&#x27;ll prepare the NFS-e with the same data as the last invoice. Confirm the details below?</p>
+<div class="card"><div class="card-head"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg><strong>Invoice data</strong><span>Edit</span></div><dl><dt>Type</dt><dd>NFS-e</dd><dt>Client</dt><dd>Empresa Exemplo Ltda</dd><dt>Tax id</dt><dd>00.000.000/0001-00</dd><dt>Service</dt><dd>Software development</dd><dt>Amount</dt><dd>R$ 5,000.00</dd><dt>Environment</dt><dd>Production</dd></dl></div>
+</div></div>
+<p class="ask">Yes, go ahead</p>
+<div class="bot"><span class="bot-mark"></span><div>
+<p class="tool"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9Z"/></svg><code>Stackin · issue_invoice</code></p>
+<p>The invoice was issued.</p>
+<div class="success"><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>NFS-e issued</strong><small>The tax authority authorized the document.</small></span></div>
+<div class="file"><span class="pdf">PDF</span><span>DANFSe-000081.pdf<small>PDF · 248 KB</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></div>
+</div></div>
+</div>
+<div class="composer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg><span class="field">How can I help you today?</span><span>Claude Sonnet</span><span class="send"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></span></div>
+</main>
+</div>
+</body>
+</html>
