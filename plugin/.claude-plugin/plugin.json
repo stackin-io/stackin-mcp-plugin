@@ -35,5 +35,6 @@
     "clients"
   ],
   "privacyPolicyUrl": "https://app.stackin.io/privacy",
+  "icon": "./.claude-plugin/icon.png",
   "skills": "./skills/"
 }
