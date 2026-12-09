@@ -1,16 +1,17 @@
 ---
 name: taxpayer-lookup
-description: Confirm who a tax id belongs to before invoicing them, by exact match against the taxpayer registry.
+description: Confirm which company a CNPJ belongs to before invoicing it, by exact match against the taxpayer registry.
 ---
 
-# Checking who a tax id belongs to
+# Checking which company a CNPJ belongs to
 
 Read-only. One tool, `lookup_taxpayer`, and one question: *who is this CNPJ I am about
 to invoice*.
 
 ## Exact match, and nothing else
 
-Pass the id exactly. Punctuation is fine — `00.000.000/0001-91` works.
+Pass the CNPJ exactly. Punctuation is fine — `00.000.000/0001-91` works. The tool takes a
+CNPJ only: never ask for a CPF.
 
 **There is no search by name, by prefix or by state, and there will not be.** This
 registry holds the names and addresses of real people and companies. An exact lookup
