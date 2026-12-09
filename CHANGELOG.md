@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.12.5 — 2026-12-09
+
+### Features
+- **chatgpt:** build the ZIP the OpenAI console accepts (#62) (#63)
+
+### Bug Fixes
+- **skills:** never ask for a person's CPF in chat (#70) (#71)
+
+### Docs
+- remove internal references from repo files (#68) (#69)
+- **readme:** keep only user-facing content, drop submission and maintainer text (#67)
+- **readme:** say the ChatGPT plugin is in review, not published (#65)
+- **readme:** pt-BR READMEs with commercial header, screens and SEO, drop audience heading (#60) (#61)
+- **readme:** show Stackin in Claude, ChatGPT and Gemini (#58)
+
+### Build
+- **manifests:** sync every manifest to LAST_VERSION 1.12.4 (#54) (#59)
+
 ## v1.12.4 — 2026-12-08
 
 ### Bug Fixes
