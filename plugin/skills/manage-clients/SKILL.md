@@ -11,7 +11,7 @@ document and the address come from there. Nothing here issues a document or spen
 
 ## Finding one
 
-`list_clients` — `search` takes part of the name, or the CPF/CNPJ with or without
+`list_clients` — `search` takes part of the name, or the CNPJ with or without
 punctuation. `source` narrows to where the client came from (`manual`, `issued`, `issuance`
 or `import`). Most recently used first unless `sort_by` (`name`, `last_used_at`, `created_at`
 or `uses_count`) and `order_by` (`asc` or `desc`) say otherwise; `limit` defaults to 20 and stops at 100, and `offset`
@@ -30,7 +30,9 @@ with the person first.
 
 ## Saving one
 
-`save_client` with `name` and `tax_id`. The CPF/CNPJ is required except for a buyer abroad,
+`save_client` with `name` and `tax_id`, the company's CNPJ. A person is saved in the
+dashboard at https://app.stackin.io, never here: do not ask for a CPF in the chat, and a
+person's document comes back masked. The CNPJ is required except for a buyer abroad,
 whose address carries `state: "EX"` and whose document goes in `foreign_id`. The rest is
 optional: `state_registration`, `municipal_registration` (up to 15 characters),
 `email`, `phone`, `address` and `notes` (up to 500

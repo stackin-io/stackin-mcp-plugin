@@ -50,15 +50,19 @@ formatting mistake, it is the wrong fiscal document.
 ## The recipient
 
 Look the recipient up with **`list_clients`** before typing one. It searches the company's
-saved clients by part of the name or by CPF/CNPJ, most recently used first. When the client
+saved clients by part of the name or by CNPJ, most recently used first. When the client
 is there, pass its id as **`client_id`**: the registry fills the name, the document and the
 address, and `client_name` and `tax_id` become optional. A recipient retyped every month is
 typed differently every month; the saved one is the same each time.
 
 - **One match** — read the name and the document back, then use its id.
 - **Several** — ask which one. Two clients with similar names are two different taxpayers.
-- **None** — send `client_name` and `tax_id` as before. A new recipient is saved as a client
-  after a successful issuance, so the next invoice finds it.
+- **None, and the recipient is a company** — send `client_name` and `tax_id` with its CNPJ.
+  A new recipient is saved as a client after a successful issuance, so the next invoice
+  finds it.
+- **None, and the recipient is a person** — never ask for a CPF in the chat; `tax_id` takes
+  a CNPJ only. Ask the person to save the client in the dashboard at https://app.stackin.io,
+  then look it up again with `list_clients` and use its `client_id`.
 
 Anything sent alongside `client_id` overrides the saved data for this document only. Set
 **`update_client: true`** when the person says the client itself changed — a new address, a

@@ -14,7 +14,7 @@ company out and that company is used.
 `list_authorized_companies` answers from the connection itself. Each row carries:
 
 - `company_id` — the UUID, accepted as `company_id`;
-- `tax_id` — the company's CNPJ or CPF, accepted as `company_tax_id`;
+- `tax_id` — the company's CNPJ, accepted as `company_tax_id`;
 - `name`;
 - `permissions` — `invoice:read` consults and lists, `invoice:issue` issues and reissues,
   `invoice:write` corrects and manifests, `invoice:cancel` cancels and invalidates
