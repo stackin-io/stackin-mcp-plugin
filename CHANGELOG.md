@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.12.11 — 2026-12-16
+
+### Bug Fixes
+- **plugin:** name the issue-invoice field paths and resources in words (#92)
+
 ## v1.12.10 — 2026-12-16
 
 ### Bug Fixes
