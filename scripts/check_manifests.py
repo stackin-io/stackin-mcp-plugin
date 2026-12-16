@@ -28,6 +28,7 @@ ALLOWED_SUFFIXES = {".md", ".txt", ".json", ".yaml", ".yml", ".png", ".jpg", ".j
 ALLOWED_NAMES = {"LICENSE", "LICENSE.md", "LICENSE.txt", ".gitignore"}
 FORBIDDEN_NAMES = {"AGENTS.md", "CLAUDE.md"}
 MAX_DESCRIPTION = 120
+BINARY_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ico", ".woff", ".woff2", ".ttf", ".otf", ".eot"}
 MAX_NAME = 64
 SEMVER = re.compile(r"^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$")
 ZIP_MAX_DESCRIPTION = 1024
@@ -126,9 +127,12 @@ def check_claude_plugin(data: dict, errors: list[str]) -> None:
     if not isinstance(keywords, list) or not keywords or not all(isinstance(k, str) and k for k in keywords):
         errors.append("plugin/.claude-plugin/plugin.json: keywords must be a non-empty list of strings")
 
-    icon = data.get("icon")
-    if not icon or not (PLUGIN / icon).is_file():
-        errors.append(f"plugin/.claude-plugin/plugin.json: icon points at missing file {icon}")
+    if "icon" in data:
+        errors.append("plugin/.claude-plugin/plugin.json: icon is refused by the directory's image and font policy")
+
+    for path in sorted(PLUGIN.rglob("*")):
+        if path.suffix.lower() in BINARY_SUFFIXES:
+            errors.append(f"{path.relative_to(ROOT)}: images and fonts are refused by the directory's policy")
 
     skills = data.get("skills")
     if isinstance(skills, str) and not (PLUGIN / skills).is_dir():
