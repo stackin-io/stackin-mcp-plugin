@@ -1,7 +1,7 @@
 {
   "name": "stackin",
   "displayName": "Stackin",
-  "version": "1.12.6",
+  "version": "1.12.7",
   "description": "Emita NF-e e NFS-e, consulte notas, PDFs e rejeições, e gerencie clientes pelo Claude.",
   "author": {
     "name": "Stackin",
