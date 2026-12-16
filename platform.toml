@@ -10,3 +10,10 @@ repo = "stackin-io/stackin-mcp-plugin"
 [release]
 strategy = "semver"
 changelog = "conventional"
+
+[[deploy.targets]]
+name = "mcp-registry"
+kind = "mcp-registry"
+run_by = "github_actions"
+workflow = "publish-mcp.yml"
+stages = ["prod"]
