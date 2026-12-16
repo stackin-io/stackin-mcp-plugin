@@ -122,7 +122,7 @@ skills e poupa a configuração manual.
 
 ## Suporte e links
 
-- Suporte: [app.stackin.io/support](https://app.stackin.io/support) ou support@stackin.io
+- Suporte: support@stackin.io
 - [Documentação](https://docs.stackin.io/mcp)
 - [Política de privacidade](https://app.stackin.io/privacy)
 - [Termos de serviço](https://app.stackin.io/terms)
