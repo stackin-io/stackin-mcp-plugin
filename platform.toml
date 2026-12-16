@@ -11,6 +11,11 @@ repo = "stackin-io/stackin-mcp-plugin"
 strategy = "semver"
 changelog = "conventional"
 
+[[scopes]]
+name = "prod"
+kind = "library"
+criticality = "high"
+
 [[deploy.targets]]
 name = "mcp-registry"
 kind = "mcp-registry"
