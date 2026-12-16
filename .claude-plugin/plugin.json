@@ -38,6 +38,5 @@
   "supportUrl": "https://app.stackin.io/support",
   "privacyPolicyUrl": "https://app.stackin.io/privacy",
   "termsOfServiceUrl": "https://app.stackin.io/terms",
-  "icon": "./.claude-plugin/icon.png",
   "skills": "./skills/"
 }

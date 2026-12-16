@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/stackin-io/stackin-mcp-plugin/master/assets/logo.png" alt="Stackin: emissão de nota fiscal eletrônica pelo Claude" width="120">
-</p>
-
 <h1 align="center">Sua nota fiscal. Até pelo chat.</h1>
 
 <p align="center">
@@ -12,13 +8,6 @@
 <p align="center">
   Plugin da Stackin para o Claude e o Claude Code: emita nota fiscal eletrônica pelo chat com MCP
   (Model Context Protocol).
-</p>
-
-<p align="center">
-  <a href="https://github.com/stackin-io/stackin-mcp-plugin/blob/master/LICENSE"><img alt="Licença MIT" src="https://img.shields.io/badge/license-MIT-2cb556.svg?style=flat"></a>
-  <a href="https://mcp.stackin.io/mcp"><img alt="Servidor MCP" src="https://img.shields.io/badge/MCP-streamable--http-1f7a4d"></a>
-  <a href="https://docs.stackin.io/mcp"><img alt="Documentação" src="https://img.shields.io/badge/docs-docs.stackin.io-informational"></a>
-  <a href="https://app.stackin.io"><img alt="Obter uma chave de API" src="https://img.shields.io/badge/API%20key-app.stackin.io-black"></a>
 </p>
 
 ---
@@ -92,11 +81,6 @@ certificado no cliente.
 ## Veja funcionando
 
 O modelo lê a última nota, mostra os dados, espera o sim e só então emite.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/stackin-io/stackin-mcp-plugin/master/assets/screens/claude.svg" width="900" alt="Conversa no Claude: o usuário pede uma nova nota como a última, a Stackin lista as notas, mostra um cartão com os dados (NFS-e, Empresa Exemplo Ltda, R$ 5.000,00) e, depois do sim do usuário, emite e oferece o PDF da DANFSe">
-  <br><sub>Claude. Os dados são inventados.</sub>
-</p>
 
 <details>
 <summary>Versão em texto da conversa</summary>
