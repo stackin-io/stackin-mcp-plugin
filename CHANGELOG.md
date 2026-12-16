@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.12.8 — 2026-12-16
+
+### Build
+- **manifests:** version 1.12.7 (#79)
+
+### CI
+- update the plugin branch only through a platform deploy (#77)
+
 ## v1.12.6 — 2026-12-16
 
 ### CI
