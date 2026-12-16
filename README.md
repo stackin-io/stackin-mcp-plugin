@@ -22,7 +22,7 @@ Comece em homologação, sem valor fiscal, e passe para produção quando estive
 certificado digital é enviado uma vez em [app.stackin.io](https://app.stackin.io) e fica no
 servidor da Stackin. Você pode conectar por login (OAuth) ou por chave de API.
 
-Para conectar, vá direto para [Instalação](#instalação). Dúvidas: [documentação da Stackin](https://docs.stackin.io/mcp).
+Para conectar, vá direto para [Instalação](#instalação). Dúvidas: documentação da Stackin.
 
 ## O que é
 
@@ -76,13 +76,13 @@ certificado no cliente.
 
 Instale o plugin pelo diretório de plugins do Claude. Ele traz as dezessete skills e conecta o Claude ao servidor MCP da Stackin; não há nada para configurar. Na primeira chamada o Claude abre o login da Stackin no navegador e guarda a sessão para você. O servidor usa transporte streamable-http, com homologação e produção fixadas na conexão que você autorizou.
 
-O passo a passo para cada ferramenta (Claude Code, Claude.ai, Claude Desktop, Cursor, Codex, ChatGPT e Gemini) está na [documentação da Stackin](https://docs.stackin.io/mcp).
+O passo a passo para cada ferramenta (Claude Code, Claude.ai, Claude Desktop, Cursor, Codex, ChatGPT e Gemini) está na documentação da Stackin.
 
 ## Autenticação
 
 **Login pela Stackin (OAuth).** É o padrão: o Claude abre o login e a conexão fica ligada ao ambiente que você autorizou. O plugin não pede nem guarda segredo seu.
 
-**Chave de API.** Crie uma em [app.stackin.io](https://app.stackin.io); ela já carrega o ambiente. A [documentação da Stackin](https://docs.stackin.io/mcp) mostra como usá-la sem as skills. Consultas de conta, plano e notificações leem uma pessoa, não uma empresa, então exigem o login pela Stackin.
+**Chave de API.** Crie uma em [app.stackin.io](https://app.stackin.io); ela já carrega o ambiente. A documentação da Stackin mostra como usá-la sem as skills. Consultas de conta, plano e notificações leem uma pessoa, não uma empresa, então exigem o login pela Stackin.
 
 ## Skills
 
@@ -122,9 +122,6 @@ skills e poupa a configuração manual.
 
 ## Suporte e links
 
-- [Documentação](https://docs.stackin.io/mcp)
-- [Política de privacidade](https://app.stackin.io/privacy)
-- [Termos de serviço](https://app.stackin.io/terms)
 - [Código e issues](https://github.com/stackin-io/stackin-mcp-plugin)
 
 ## Licença
