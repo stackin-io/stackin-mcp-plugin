@@ -1,14 +1,8 @@
-<h1 align="center">Sua nota fiscal. Até pelo chat.</h1>
+# Sua nota fiscal. Até pelo chat.
 
-<p align="center">
-  Emita, consulte, corrija e cancele NF-e e NFS-e dentro do Claude.
-  A Stackin confere os dados e só emite depois do seu sim.
-</p>
+Emita, consulte, corrija e cancele NF-e e NFS-e dentro do Claude. A Stackin confere os dados e só emite depois do seu sim.
 
-<p align="center">
-  Plugin da Stackin para o Claude e o Claude Code: emita nota fiscal eletrônica pelo chat com MCP
-  (Model Context Protocol).
-</p>
+Plugin da Stackin para o Claude e o Claude Code: emita nota fiscal eletrônica pelo chat com MCP (Model Context Protocol).
 
 ---
 
@@ -28,12 +22,12 @@ Comece em homologação, sem valor fiscal, e passe para produção quando estive
 certificado digital é enviado uma vez em [app.stackin.io](https://app.stackin.io) e fica no
 servidor da Stackin. Você pode conectar por login (OAuth) ou por chave de API.
 
-Para conectar, vá direto para [Instalação](#instalação). Dúvidas: [docs.stackin.io](https://docs.stackin.io).
+Para conectar, vá direto para [Instalação](#instalação). Dúvidas: [documentação da Stackin](https://docs.stackin.io/mcp).
 
 ## O que é
 
 O plugin Stackin para Claude é uma API fiscal brasileira que você usa pelo chat: ele conecta o Claude
-ao servidor MCP hospedado da Stackin, em `https://mcp.stackin.io/mcp`, com cinquenta e duas ferramentas e dezessete skills para
+ao servidor MCP hospedado da Stackin, com cinquenta e duas ferramentas e dezessete skills para
 documentos fiscais brasileiros. O Claude conversa com a Stackin, e a Stackin conversa com a
 SEFAZ e com os webservices municipais de NFS-e. Não há SDK para instalar, XML para assinar nem
 certificado no cliente.
@@ -78,89 +72,17 @@ certificado no cliente.
 **Conta**
 - Ler o plano, o uso, o extrato de créditos, as notificações e a loja Nuvemshop conectada (somente leitura). A compra de créditos continua no painel.
 
-## Veja funcionando
-
-O modelo lê a última nota, mostra os dados, espera o sim e só então emite.
-
-<details>
-<summary>Versão em texto da conversa</summary>
-
-```text
-Você:     Emita uma NFS-e de R$ 1.500,00 de consultoria para a Empresa Exemplo Ltda.
-
-Stackin:  Encontrei o cliente Empresa Exemplo Ltda (CNPJ 00.000.000/0001-00) e o
-          item "Consultoria". Ambiente: homologação. Confirma?
-
-            Documento  NFS-e
-            Cliente    Empresa Exemplo Ltda
-            Serviço    Consultoria
-            Valor      R$ 1.500,00
-
-Você:     Confirmo.
-
-Stackin:  NFS-e emitida em homologação. Número 1042, status autorizada.
-          Quer o PDF?
-```
-
-</details>
-
-Ir para: [Instalação](#instalação) · [Autenticação](#autenticação) · [Skills](#skills) · [FAQ](#faq) · [Suporte e links](#suporte-e-links)
-
 ## Instalação
 
-| Propriedade | Valor |
-|---|---|
-| Endpoint | `https://mcp.stackin.io/mcp` |
-| Transporte | `streamable-http` |
-| Autenticação | OAuth 2.1 com PKCE e registro dinâmico de cliente, ou chave Bearer estática |
-| Ambientes | Homologação e produção, fixados na chave ou na conexão autorizada |
+Instale o plugin pelo diretório de plugins do Claude. Ele traz as dezessete skills e conecta o Claude ao servidor MCP da Stackin; não há nada para configurar. Na primeira chamada o Claude abre o login da Stackin no navegador e guarda a sessão para você. O servidor usa transporte streamable-http, com homologação e produção fixadas na conexão que você autorizou.
 
-### Claude Code
-
-O repositório é o seu próprio marketplace:
-
-```text
-/plugin marketplace add stackin-io/stackin-mcp-plugin
-/plugin install stackin@stackin
-```
-
-Pelo terminal, os mesmos dois passos são `claude plugin marketplace add stackin-io/stackin-mcp-plugin`
-e `claude plugin install stackin@stackin`.
-
-O plugin traz as dezessete skills e aponta o Claude Code para `https://mcp.stackin.io/mcp`.
-**Não há nada para configurar**: a primeira chamada responde 401 com `WWW-Authenticate` e o
-Claude Code segue o fluxo. Rode `/mcp` na sessão, autorize no navegador que abrir e o token fica
-guardado para você.
-
-### Claude.ai e Claude Desktop
-
-Abra o plugin no
-[diretório de plugins do Claude](https://claude.ai/customize/plugins/id/27280d27-28d7-429d-b714-bbb3745ebc67%40anthropic-plugin-directory?via=directory)
-e instale por lá.
-
-Se preferir um conector, vá em **Customize → Connectors → + Add → Add custom connector**. Nome
-`Stackin`, URL `https://mcp.stackin.io/mcp`, e entre quando for pedido: o conector se registra
-sozinho, então os campos de cliente OAuth ficam vazios. Em Team e Enterprise, um Owner adiciona
-em **Organization settings → Connectors**. Um conector adicionado no claude.ai também fica
-disponível no Claude Desktop.
+O passo a passo para cada ferramenta (Claude Code, Claude.ai, Claude Desktop, Cursor, Codex, ChatGPT e Gemini) está na [documentação da Stackin](https://docs.stackin.io/mcp).
 
 ## Autenticação
 
-**OAuth, sem chave nenhuma.** É o padrão. O plugin não envia credencial: o Claude abre o login
-da Stackin e guarda o token. O ambiente (homologação ou produção) é o da conexão que você
-autorizou.
+**Login pela Stackin (OAuth).** É o padrão: o Claude abre o login e a conexão fica ligada ao ambiente que você autorizou. O plugin não pede nem guarda segredo seu.
 
-**Uma chave de API.** Crie uma chave em [app.stackin.io](https://app.stackin.io); ela já carrega
-o ambiente. Adicione o servidor à mão, sem as skills:
-
-```bash
-claude mcp add --transport http stackin https://mcp.stackin.io/mcp \
-  --header "Authorization: Bearer SUA_CHAVE_DE_API"
-```
-
-Troque `SUA_CHAVE_DE_API` pela sua chave e nunca versione uma chave real. `get_account`,
-`get_billing` e `notifications` leem uma pessoa, não uma empresa, então exigem a conexão OAuth:
-uma chave de API é recusada nelas.
+**Chave de API.** Crie uma em [app.stackin.io](https://app.stackin.io); ela já carrega o ambiente. A [documentação da Stackin](https://docs.stackin.io/mcp) mostra como usá-la sem as skills. Consultas de conta, plano e notificações leem uma pessoa, não uma empresa, então exigem o login pela Stackin.
 
 ## Skills
 
@@ -200,11 +122,11 @@ skills e poupa a configuração manual.
 
 ## Suporte e links
 
-- Suporte: support@stackin.io ou https://app.stackin.io/support
-- Documentação: https://docs.stackin.io/mcp
-- Política de privacidade: https://app.stackin.io/privacy
-- Termos de serviço: https://app.stackin.io/terms
-- Código e issues: https://github.com/stackin-io/stackin-mcp-plugin
+- Suporte: [app.stackin.io/support](https://app.stackin.io/support) ou support@stackin.io
+- [Documentação](https://docs.stackin.io/mcp)
+- [Política de privacidade](https://app.stackin.io/privacy)
+- [Termos de serviço](https://app.stackin.io/terms)
+- [Código e issues](https://github.com/stackin-io/stackin-mcp-plugin)
 
 ## Licença
 

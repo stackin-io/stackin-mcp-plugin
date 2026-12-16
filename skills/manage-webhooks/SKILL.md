@@ -27,7 +27,7 @@ there, say so instead of registering it again.
 
 `create_webhook` only with:
 
-- **an `https://` URL the person gave** — never one you composed. Read it back and confirm
+- **an HTTPS endpoint the person gave** — never one you composed. Read it back and confirm
   it before calling: it is where their fiscal data goes. The API refuses a URL that is not
   HTTPS or points at a private network.
 - **a secret the person chose**, 16 to 255 characters; every delivery is signed with it.
