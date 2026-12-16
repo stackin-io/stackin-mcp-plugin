@@ -19,7 +19,7 @@ resumo e só emite depois do seu sim.
 - **Clientes e itens**: cadastre uma vez, emita pelo cadastro nos meses seguintes.
 
 Comece em homologação, sem valor fiscal, e passe para produção quando estiver tranquilo. O
-certificado digital é enviado uma vez em [app.stackin.io](https://app.stackin.io) e fica no
+certificado digital é enviado uma vez em painel da Stackin e fica no
 servidor da Stackin. Você pode conectar por login (OAuth) ou por chave de API.
 
 Para conectar, vá direto para [Instalação](#instalação). Dúvidas: documentação da Stackin.
@@ -82,7 +82,7 @@ O passo a passo para cada ferramenta (Claude Code, Claude.ai, Claude Desktop, Cu
 
 **Login pela Stackin (OAuth).** É o padrão: o Claude abre o login e a conexão fica ligada ao ambiente que você autorizou. O plugin não pede nem guarda segredo seu.
 
-**Chave de API.** Crie uma em [app.stackin.io](https://app.stackin.io); ela já carrega o ambiente. A documentação da Stackin mostra como usá-la sem as skills. Consultas de conta, plano e notificações leem uma pessoa, não uma empresa, então exigem o login pela Stackin.
+**Chave de API.** Crie uma em painel da Stackin; ela já carrega o ambiente. A documentação da Stackin mostra como usá-la sem as skills. Consultas de conta, plano e notificações leem uma pessoa, não uma empresa, então exigem o login pela Stackin.
 
 ## Skills
 
@@ -112,17 +112,13 @@ descrição de uma ferramenta não carrega sozinha.
 ## FAQ
 
 **Preciso de certificado digital (A1/A3) no Claude?** Não. O certificado é enviado uma vez em
-[app.stackin.io](https://app.stackin.io) e fica no servidor da Stackin.
+painel da Stackin e fica no servidor da Stackin.
 
 **Funciona em produção ou só em homologação?** Os dois. O ambiente é fixado na conexão que você
 autorizou ou na chave de API; não há nada para escolher a cada chamada.
 
 **Posso usar o servidor sem este plugin?** Sim, é um servidor MCP comum. O plugin acrescenta as
 skills e poupa a configuração manual.
-
-## Suporte e links
-
-- [Código e issues](https://github.com/stackin-io/stackin-mcp-plugin)
 
 ## Licença
 

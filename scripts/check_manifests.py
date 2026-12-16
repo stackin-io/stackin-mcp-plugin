@@ -32,7 +32,7 @@ BINARY_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ico", ".w
 MAX_NAME = 64
 SEMVER = re.compile(r"^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$")
 ZIP_MAX_DESCRIPTION = 1024
-LISTING_URLS = ()
+LISTING_URLS = ("privacyPolicyUrl",)
 APP_ID = re.compile(r"^asdk_app_[0-9a-f]{32}$")
 MANIFESTS = [
     ".app.json",
@@ -119,7 +119,7 @@ def check_claude_plugin(data: dict, errors: list[str]) -> None:
             f"plugin/.claude-plugin/plugin.json: description must be 1 to {MAX_DESCRIPTION} characters"
         )
 
-    for key in ("homepage", "repository", "license"):
+    for key in ("license",):
         if not data.get(key):
             errors.append(f"plugin/.claude-plugin/plugin.json: {key} is missing")
 
