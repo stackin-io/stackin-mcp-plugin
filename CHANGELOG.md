@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.12.13 — 2026-12-16
+
+### Bug Fixes
+- **plugin:** drop support e-mail line the directory flags as new (#98)
+
 ## v1.12.12 — 2026-12-16
 
 ### Bug Fixes
