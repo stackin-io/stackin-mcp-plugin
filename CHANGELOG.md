@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.12.6 — 2026-12-16
+
+### CI
+- publish to the MCP Registry only through a platform deploy (#74)
+
 ## v1.12.5 — 2026-12-09
 
 ### Features
