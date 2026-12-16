@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.12.9 — 2026-12-16
+
+### Bug Fixes
+- **plugin:** remove every image and font so the directory policy passes (#86)
+
+### Build
+- **manifests:** version 1.12.8 (#82)
+
+### CI
+- **platform:** declare the prod scope in platform.toml (#84)
+
 ## v1.12.8 — 2026-12-16
 
 ### Build
