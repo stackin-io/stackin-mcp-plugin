@@ -19,7 +19,7 @@ any field.
   level, and is not a shortcut for not knowing the rest.
 - **NFS-e** — services. Needs none of that: description, price, the client's name and their
   taxpayer ID are enough, and the recipient's address is optional. Each item also carries a
-  **service_code** (LC 116/2003 `item.subitem`); leaving it out falls back to the company's
+  **service_code** (the LC 116/2003 item and subitem numbers); leaving it out falls back to the company's
   fiscal profile, so send it only when this service differs from what that profile issues.
   Two more are NFS-e only: `discount` for an unconditional discount (on NFS-e lines only), and
   `tax_retained` when the ISSQN is withheld by the buyer.
@@ -30,16 +30,16 @@ takes, only when the person gave them:
 - **On the line** — `nbs` (see `fiscal-lookup`: `suggest_nbs` lists candidates, the person
   picks), `conditional_discount`, `municipal_service_code` (cTribMun, three digits) and
   `internal_code`.
-- **On the recipient** — `recipient_municipal_registration`, `recipient_address.complement`,
+- **On the recipient** — `recipient_municipal_registration`, the address `complement`,
   and for a recipient abroad `country_iso2`, `postal_code`, `province` plus `foreign_id` or
   `foreign_id_missing_reason`.
 - **The `nfse` group** — `competence_date`, `service_city_code`, `iss`, `federal`,
   `deductions`, `approximate_taxes`, `substitution`, `construction`, `event`, `references`,
   `provider` (`caepf`, `phone`, `email`), `recipient_caepf`, `intermediary`, `foreign_trade`.
-  Its full shape is the `stackin://schemas/nfse` resource.
+  Its full shape is the `nfse` schema resource.
 
-An **MEI** cannot send `federal`, `deductions`, `iss.rate`, `iss.municipal_benefit`,
-`approximate_taxes.simples_percent` or a `municipal_service_code`: the API refuses with the
+An **MEI** cannot send `federal`, `deductions`, the ISS `rate` or `municipal_benefit`,
+the approximate taxes `simples_percent` or a `municipal_service_code`: the API refuses with the
 matching `*_NOT_FOR_MEI` code. Do not drop the field to make it pass without telling the
 person. The result's `warnings` (`APPROXIMATE_TAXES_MISSING`, `IBS_CBS_RECOMMENDED` and the
 other `*_RECOMMENDED`) go back to the person as they come.
@@ -148,20 +148,20 @@ which — never pick the first.
   - On the order: `supply_place_indicator` (cIndOp, six digits; `010104` and `010105` are
     refused), `advance_payment_keys` (1 to 99 keys of the model 55 NF-es that billed advance
     payments), `issuer_ibs_cbs_regime` (`"1"` to `"4"`: `"1"` only for CRT 1 or 2, the others
-    only for CRT 3), `issuer_suframa_registration` (8 or 9 digits) and `payment_links` (1 to 99
-    of `transaction_id`, `method`, `receiver_tax_id`, `psp_tax_id_root`).
+    only for CRT 3), `issuer_suframa_registration` (8 or 9 digits) and the payment list (1 to 99
+    entries of `transaction_id`, `method`, `receiver_tax_id`, `psp_tax_id_root`).
   - On a line: `simples_activity` (`01`, `02`, `03`, `04` or `90`), `net_unit_price` with
     `net_amount` (always both), `referenced_document` (`access_key` and `item_number`, not
-    together with `referenced_keys`) and `ibs_cbs.simples_national` (`cbs_rate`, and
+    together with `referenced_keys`) and `simples_national` under `ibs_cbs` (`cbs_rate`, and
     `ibs_rate` where the issuer's regime asks for it).
-  - In production, `issuer_ibs_cbs_regime`, `payment_links`, `simples_activity`, the net
+  - In production, `issuer_ibs_cbs_regime`, the payment list, `simples_activity`, the net
     values and `simples_national` are refused before 2026-12-14 (Brasília); homologation takes
     them now. The other four reach production now.
 - **The NFS-e fields of NT 009** — homologation only, production refuses them, and only when
-  the person gave them: `nfse.foreign_trade` documents (`invoice_number`, `invoice_amount`,
-  `import_duimp`, `export_due`, `exchange_contract`), `nfse.deductions.foreign_trade_adjustment`
-  (an exported service only) and `ibs_cbs.condominium` on the line (service code 99.05 only).
-  Their full shape is the `stackin://schemas/nfse` and `stackin://schemas/invoice-item`
+  the person gave them: the `foreign_trade` documents under `nfse` (`invoice_number`, `invoice_amount`,
+  `import_duimp`, `export_due`, `exchange_contract`), `foreign_trade_adjustment` under the `nfse` deductions
+  (an exported service only) and `condominium` under `ibs_cbs` on the line (service code 99.05 only).
+  Their full shape is the the `nfse` and `invoice-item` schema
   resources. `validate_invoice_payload` takes the same fields and runs the API's checks first.
 
 ## Order
