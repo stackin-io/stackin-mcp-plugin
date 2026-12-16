@@ -1,16 +1,14 @@
 name: 🌿 Publish claude-plugin branch
 
 on:
-  push:
-    branches: ["master"]
-    paths:
-      - "plugin/**"
-      - "LAST_VERSION"
-      - "scripts/sync_versions.py"
-      - "scripts/check_plugin_tree.py"
-      - "scripts/check_manifests.py"
-      - ".github/workflows/publish-claude-branch.yml"
   workflow_dispatch:
+    inputs:
+      version:
+        description: The release to publish (without the v prefix); the workflow runs on its tag
+        required: true
+      registry:
+        description: Where it goes, the scope the platform deploys to
+        required: true
 
 concurrency:
   group: publish-claude-branch
@@ -33,12 +31,22 @@ jobs:
         with:
           python-version: "3.13"
 
+      - name: 🏷️ Check the release tag
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          if [ "$GITHUB_REF" != "refs/tags/v$VERSION" ]; then
+            echo "::error::run on the release tag v$VERSION, not $GITHUB_REF"
+            exit 1
+          fi
+
       - name: ✂️ Split plugin/ into its own history
         run: git subtree split --prefix=plugin -b claude-plugin-tmp
 
-      - name: 🏷️ Stamp the version from LAST_VERSION
+      - name: 🏷️ Stamp the release version
+        env:
+          VERSION: ${{ inputs.version }}
         run: |
-          VERSION="$(tr -d '[:space:]' < LAST_VERSION)"
           git worktree add /tmp/claude-plugin claude-plugin-tmp
           cd /tmp/claude-plugin
           jq --arg v "$VERSION" '.version = $v' .claude-plugin/plugin.json > plugin.tmp
@@ -61,3 +69,4 @@ jobs:
         run: |
           echo "### claude-plugin updated" >> "$GITHUB_STEP_SUMMARY"
           echo "commit $(git rev-parse --short claude-plugin-tmp)" >> "$GITHUB_STEP_SUMMARY"
+          echo "version ${{ inputs.version }} to ${{ inputs.registry }}" >> "$GITHUB_STEP_SUMMARY"

@@ -17,3 +17,10 @@ kind = "mcp-registry"
 run_by = "github_actions"
 workflow = "publish-mcp.yml"
 stages = ["prod"]
+
+[[deploy.targets]]
+name = "claude-plugin"
+kind = "claude-plugin"
+run_by = "github_actions"
+workflow = "publish-claude-branch.yml"
+stages = ["prod"]
