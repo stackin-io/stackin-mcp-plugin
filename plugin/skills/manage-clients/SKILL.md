@@ -31,7 +31,7 @@ with the person first.
 ## Saving one
 
 `save_client` with `name` and `tax_id`, the company's CNPJ. A person is saved in the
-dashboard at https://app.stackin.io, never here: do not ask for a CPF in the chat, and a
+Stackin dashboard, never here: do not ask for a CPF in the chat, and a
 person's document comes back masked. The CNPJ is required except for a buyer abroad,
 whose address carries `state: "EX"` and whose document goes in `foreign_id`. The rest is
 optional: `state_registration`, `municipal_registration` (up to 15 characters),

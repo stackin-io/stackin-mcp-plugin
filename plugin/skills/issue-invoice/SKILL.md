@@ -61,7 +61,7 @@ typed differently every month; the saved one is the same each time.
   A new recipient is saved as a client after a successful issuance, so the next invoice
   finds it.
 - **None, and the recipient is a person** — never ask for a CPF in the chat; `tax_id` takes
-  a CNPJ only. Ask the person to save the client in the dashboard at https://app.stackin.io,
+  a CNPJ only. Ask the person to save the client in the Stackin dashboard,
   then look it up again with `list_clients` and use its `client_id`.
 
 Anything sent alongside `client_id` overrides the saved data for this document only. Set
