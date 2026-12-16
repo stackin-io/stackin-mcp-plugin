@@ -1,9 +1,14 @@
 name: 📇 Publish to MCP Registry
 
 on:
-  push:
-    tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      version:
+        description: The release to publish (without the v prefix); the workflow runs on its tag
+        required: true
+      registry:
+        description: Where it goes, the scope the platform deploys to
+        required: true
 
 jobs:
   publish:
@@ -17,10 +22,15 @@ jobs:
       - name: 📥 Checkout code
         uses: actions/checkout@v4
 
-      - name: 🏷️ Take the version from the tag
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: 🏷️ Stamp the release version
+        env:
+          VERSION: ${{ inputs.version }}
         run: |
-          VERSION="${GITHUB_REF#refs/tags/v}"
+          if [ "$GITHUB_REF" != "refs/tags/v$VERSION" ]; then
+            echo "::error::run on the release tag v$VERSION, not $GITHUB_REF"
+            exit 1
+          fi
+
           jq --arg v "$VERSION" '.version = $v' server.json > server.tmp
           mv server.tmp server.json
           echo "Publishing version $VERSION"
@@ -43,6 +53,7 @@ jobs:
             echo "| Field | Value |"
             echo "|---|---|"
             echo "| Name | \`$(jq -r .name server.json)\` |"
+            echo "| Registry | \`${{ inputs.registry }}\` |"
             echo "| Version | \`$(jq -r .version server.json)\` |"
             echo "| Endpoint | \`$(jq -r '.remotes[0].url' server.json)\` |"
           } >> "$GITHUB_STEP_SUMMARY"
