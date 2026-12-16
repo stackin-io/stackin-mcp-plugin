@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.12.12 — 2026-12-16
+
+### Bug Fixes
+- **plugin:** drop support page address the directory flags as new (#95)
+
 ## v1.12.11 — 2026-12-16
 
 ### Bug Fixes
