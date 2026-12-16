@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.12.15 — 2026-12-16
+
+### Bug Fixes
+- **plugin:** restore privacy policy field, cut other addresses (#104)
+
 ## v1.12.14 — 2026-12-16
 
 ### Bug Fixes
