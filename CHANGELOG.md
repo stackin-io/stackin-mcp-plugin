@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.12.10 — 2026-12-16
+
+### Bug Fixes
+- **plugin:** drop the text the directory's automatic review flags (#89)
+
 ## v1.12.9 — 2026-12-16
 
 ### Bug Fixes
