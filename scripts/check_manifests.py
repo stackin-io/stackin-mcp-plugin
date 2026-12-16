@@ -32,7 +32,7 @@ BINARY_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ico", ".w
 MAX_NAME = 64
 SEMVER = re.compile(r"^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$")
 ZIP_MAX_DESCRIPTION = 1024
-LISTING_URLS = ("documentationUrl", "supportUrl", "privacyPolicyUrl", "termsOfServiceUrl")
+LISTING_URLS = ("documentationUrl", "privacyPolicyUrl", "termsOfServiceUrl")
 APP_ID = re.compile(r"^asdk_app_[0-9a-f]{32}$")
 MANIFESTS = [
     ".app.json",
