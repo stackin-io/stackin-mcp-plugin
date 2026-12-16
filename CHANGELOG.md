@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.12.14 — 2026-12-16
+
+### Bug Fixes
+- **plugin:** keep only addresses the live listing already names (#101)
+
 ## v1.12.13 — 2026-12-16
 
 ### Bug Fixes
