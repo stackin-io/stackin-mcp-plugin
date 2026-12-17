@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.12.16 — 2026-12-17
+
+### Bug Fixes
+- **plugin:** drop privacyPolicyUrl, the directory does not read it and flags it as a new address (#107)
+
 ## v1.12.15 — 2026-12-16
 
 ### Bug Fixes
