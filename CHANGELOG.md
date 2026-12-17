@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.12.17 — 2026-12-17
+
+### Bug Fixes
+- **plugin:** restore privacyPolicyUrl, the directory requires it (#110)
+
 ## v1.12.16 — 2026-12-17
 
 ### Bug Fixes
