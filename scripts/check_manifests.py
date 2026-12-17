@@ -32,6 +32,7 @@ BINARY_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ico", ".w
 MAX_NAME = 64
 SEMVER = re.compile(r"^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$")
 ZIP_MAX_DESCRIPTION = 1024
+LISTING_URLS = ("privacyPolicyUrl",)
 APP_ID = re.compile(r"^asdk_app_[0-9a-f]{32}$")
 MANIFESTS = [
     ".app.json",
@@ -108,10 +109,9 @@ def check_paths(relative: str, data: dict, errors: list[str]) -> None:
 
 
 def check_claude_plugin(data: dict, errors: list[str]) -> None:
-    if "privacyPolicyUrl" in data:
-        errors.append(
-            "plugin/.claude-plugin/plugin.json: privacyPolicyUrl is not read by the directory and names a new address"
-        )
+    for key in LISTING_URLS:
+        if not str(data.get(key, "")).startswith("https://"):
+            errors.append(f"plugin/.claude-plugin/plugin.json: {key} is missing or not https")
 
     description = str(data.get("description", ""))
     if not description or len(description) > MAX_DESCRIPTION:
