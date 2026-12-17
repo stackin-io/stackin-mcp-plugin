@@ -1,7 +1,7 @@
 {
   "name": "stackin",
   "displayName": "Stackin",
-  "version": "1.12.14",
+  "version": "1.12.15",
   "description": "Emita NF-e e NFS-e, consulte notas, PDFs e rejeições, e gerencie clientes pelo Claude.",
   "author": {
     "name": "Stackin"
@@ -31,6 +31,5 @@
     "e-invoicing",
     "clients"
   ],
-  "privacyPolicyUrl": "https://app.stackin.io/privacy",
   "skills": "./skills/"
 }
