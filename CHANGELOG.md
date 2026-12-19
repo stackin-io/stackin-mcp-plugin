@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.12.18 — 2026-12-19
+
+### Bug Fixes
+- **plugin:** drop the bare .ai domain from the plugin README (#115)
+
+### Chores
+- **manifests:** sync versions to 1.12.17 (#113)
+
 ## v1.12.17 — 2026-12-17
 
 ### Bug Fixes
