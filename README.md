@@ -76,7 +76,7 @@ certificado no cliente.
 
 Instale o plugin pelo diretório de plugins do Claude. Ele traz as dezessete skills e conecta o Claude ao servidor MCP da Stackin; não há nada para configurar. Na primeira chamada o Claude abre o login da Stackin no navegador e guarda a sessão para você. O servidor usa transporte streamable-http, com homologação e produção fixadas na conexão que você autorizou.
 
-O passo a passo para cada ferramenta (Claude Code, Claude.ai, Claude Desktop, Cursor, Codex, ChatGPT e Gemini) está na documentação da Stackin.
+O passo a passo para cada ferramenta (Claude Code, Claude na web, Claude Desktop, Cursor, Codex, ChatGPT e Gemini) está na documentação da Stackin.
 
 ## Autenticação
 
