@@ -29,7 +29,6 @@ ALLOWED_NAMES = {"LICENSE", "LICENSE.md", "LICENSE.txt", ".gitignore"}
 FORBIDDEN_NAMES = {"AGENTS.md", "CLAUDE.md"}
 MAX_DESCRIPTION = 120
 LIVE_IMAGES = {
-    ".claude-plugin/icon.png",
     "assets/composer-icon.png",
     "assets/directory-icon.png",
     "assets/icon.png",
@@ -135,11 +134,8 @@ def check_claude_plugin(data: dict, errors: list[str]) -> None:
     if not isinstance(keywords, list) or not keywords or not all(isinstance(k, str) and k for k in keywords):
         errors.append("plugin/.claude-plugin/plugin.json: keywords must be a non-empty list of strings")
 
-    if "icon" in data:
-        errors.append("plugin/.claude-plugin/plugin.json: icon field is refused, the PNG is picked up without it")
-
-    if not (PLUGIN / ".claude-plugin" / "icon.png").is_file():
-        errors.append("plugin/.claude-plugin/icon.png: missing, the directory requires it")
+    if data.get("icon") != "./assets/icon.png":
+        errors.append("plugin/.claude-plugin/plugin.json: icon must be ./assets/icon.png, a live image")
 
     for path in sorted(PLUGIN.rglob("*")):
         if path.relative_to(PLUGIN).as_posix() in LIVE_IMAGES:
