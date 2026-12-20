@@ -128,9 +128,15 @@ def check_claude_plugin(data: dict, errors: list[str]) -> None:
         errors.append("plugin/.claude-plugin/plugin.json: keywords must be a non-empty list of strings")
 
     if "icon" in data:
-        errors.append("plugin/.claude-plugin/plugin.json: icon is refused by the directory's image and font policy")
+        errors.append("plugin/.claude-plugin/plugin.json: icon field is refused, the PNG is picked up without it")
+
+    if not (PLUGIN / ".claude-plugin" / "icon.png").is_file():
+        errors.append("plugin/.claude-plugin/icon.png: missing, the directory requires it")
 
     for path in sorted(PLUGIN.rglob("*")):
+        if path == PLUGIN / ".claude-plugin" / "icon.png":
+            continue
+
         if path.suffix.lower() in BINARY_SUFFIXES:
             errors.append(f"{path.relative_to(ROOT)}: images and fonts are refused by the directory's policy")
 
