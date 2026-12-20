@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.12.23 — 2026-12-20
+
+### Bug Fixes
+- **plugin:** ship only the five live images and point the icon at one of them (#130)
+
 ## v1.12.22 — 2026-12-20
 
 ### Bug Fixes
