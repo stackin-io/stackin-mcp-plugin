@@ -1,11 +1,14 @@
 {
   "name": "stackin",
   "displayName": "Stackin",
-  "version": "1.12.20",
+  "version": "1.12.21",
   "description": "Emita NF-e e NFS-e, consulte notas, PDFs e rejeições, e gerencie clientes pelo Claude.",
   "author": {
-    "name": "Stackin"
+    "name": "Stackin",
+    "url": "https://app.stackin.io"
   },
+  "homepage": "https://app.stackin.io",
+  "repository": "https://github.com/stackin-io/stackin-mcp-plugin",
   "license": "MIT",
   "keywords": [
     "brazil",
