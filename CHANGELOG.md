@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.12.20 — 2026-12-20
+
+### Bug Fixes
+- **plugin:** drop the icon field, the directory picks the PNG up without it (#121)
+
 ## v1.12.19 — 2026-12-20
 
 ### Bug Fixes
