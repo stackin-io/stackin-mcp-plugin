@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.12.21 — 2026-12-20
+
+### Bug Fixes
+- **plugin:** remove the icon image the directory cannot check (#124)
+
 ## v1.12.20 — 2026-12-20
 
 ### Bug Fixes
