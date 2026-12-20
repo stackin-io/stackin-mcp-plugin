@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.12.19 — 2026-12-20
+
+### Bug Fixes
+- **plugin:** add the icon the directory requires (#118)
+
 ## v1.12.18 — 2026-12-19
 
 ### Bug Fixes
