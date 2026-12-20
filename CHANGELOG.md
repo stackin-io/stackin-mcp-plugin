@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.12.22 — 2026-12-20
+
+### Bug Fixes
+- **plugin:** match the live listing: author url, homepage and the live images (#127)
+
 ## v1.12.21 — 2026-12-20
 
 ### Bug Fixes
