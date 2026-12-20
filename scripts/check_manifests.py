@@ -28,6 +28,14 @@ ALLOWED_SUFFIXES = {".md", ".txt", ".json", ".yaml", ".yml", ".png", ".jpg", ".j
 ALLOWED_NAMES = {"LICENSE", "LICENSE.md", "LICENSE.txt", ".gitignore"}
 FORBIDDEN_NAMES = {"AGENTS.md", "CLAUDE.md"}
 MAX_DESCRIPTION = 120
+LIVE_IMAGES = {
+    ".claude-plugin/icon.png",
+    "assets/composer-icon.png",
+    "assets/directory-icon.png",
+    "assets/icon.png",
+    "assets/logo-dark.png",
+    "assets/logo.png",
+}
 BINARY_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ico", ".woff", ".woff2", ".ttf", ".otf", ".eot"}
 MAX_NAME = 64
 SEMVER = re.compile(r"^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$")
@@ -134,7 +142,7 @@ def check_claude_plugin(data: dict, errors: list[str]) -> None:
         errors.append("plugin/.claude-plugin/icon.png: missing, the directory requires it")
 
     for path in sorted(PLUGIN.rglob("*")):
-        if path == PLUGIN / ".claude-plugin" / "icon.png":
+        if path.relative_to(PLUGIN).as_posix() in LIVE_IMAGES:
             continue
 
         if path.suffix.lower() in BINARY_SUFFIXES:
