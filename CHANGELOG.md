@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.13.0 — 2026-12-25
+
+### Features
+- **skills:** document the received sync switch, the NFS-e CPF address and the document counter (#133)
+
 ## v1.12.23 — 2026-12-20
 
 ### Bug Fixes
