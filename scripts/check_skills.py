@@ -39,7 +39,7 @@ def mentioned_tools() -> dict[str, set[str]]:
     for path in sorted(SKILLS.glob("*/SKILL.md")):
         text = path.read_text()
         names = set(re.findall(r"`?\b([a-z]+(?:_[a-z]+)+)\b(?!\.[a-z])`?", text))
-        names |= set(re.findall(r"`(notifications)`", text))
+        names |= set(re.findall(r"`(notifications|stock)`", text))
         found[path.parent.name] = names
     return found
 
