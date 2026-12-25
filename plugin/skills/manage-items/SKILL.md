@@ -62,6 +62,29 @@ one instead.
 is checked as a whole: turning a product into a service while it still has an `ncm` is
 refused. `source` never changes.
 
+## Deleting one for good
+
+`delete_item_permanently` with `item_id` and `confirm` removes an item and cannot be undone.
+Prefer `deactivate_item`, and delete only when the person asks for it to be gone for good,
+after confirming which item. An item ever used on an issued document is refused
+(`ITEM_IN_USE`): deactivate it instead. It needs `product:delete` or `service:delete`, by
+kind; a 403 names the missing scope, so ask the person to grant it.
+
+## Stock
+
+`stock` reads and keeps the balance of catalog products. Homologation and production keep
+separate stock. A product has a balance only after `action` `settings` sets
+`controls_stock` to true. `balances` and `movements` read; `record` writes a movement and
+needs `confirm` true once the person agreed to that movement; `policy` reads or sets what
+happens with insufficient stock. The ledger is never edited, so a mistake is fixed by another
+movement. Authorized NF-e lines move stock by themselves.
+
+## Point-of-sale sales
+
+`list_pos_sales` lists the sales the company's points of sale recorded, with their items,
+payments and NFC-e state, filtered by `status`, `nfce_state` and the `sold_from` and
+`sold_to` dates. It only reads: it changes no sale and no stock. Amounts are in cents.
+
 ## Issuing from the catalog
 
 On an `issue_invoice` line, `item_id` fills what the line leaves out — what the line sends
