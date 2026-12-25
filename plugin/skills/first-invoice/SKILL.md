@@ -56,6 +56,31 @@ owner may change them.
 `update_company` answers with the readiness fields themselves. When `ready` is now true,
 there is no need to ask `get_company_readiness` again.
 
+### Settings the person may ask for
+
+Only when the person asks, and only the company's owner may change them:
+
+- `nfse_recipient_cpf_address` — for an NFS-e to an individual recipient: `1` sends the
+  recipient's address, `0` leaves it out, an empty string clears it. Even with `0` the API
+  still sends it when the recipient withholds the ISS or the IBS/CBS group places the supply
+  at the recipient's address.
+- `received_sync_enabled` — `false` stops every read of received NF-e, scheduled and manual,
+  and `true` resumes it; see `received-invoices`.
+
+### Setting the next document number
+
+`set_document_counter` sets the number the next NF-e or NFS-e of a series takes, for a
+company whose numbers were already used elsewhere. Only the company's owner may use it, and
+it needs `company:write`.
+
+1. Read where it stands with `get_company_info` and `view` `document_counters`.
+2. Ask the person for the document type, the series and the number. Never choose one.
+3. Say that it only moves the numbering of the next documents, never one already issued, that
+   a lower number than the current one is accepted, and that a number already authorized by
+   the tax authority is refused at issuance.
+4. Only after they agree to that type, series and number, call `set_document_counter` with
+   `confirm` set to true.
+
 ### When `update_company` is refused
 
 A connection made before company settings existed does not have `company:write`. The refusal

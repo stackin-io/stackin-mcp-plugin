@@ -23,6 +23,14 @@ that it is too soon and says when to try; do not retry in a loop.
 
 The list pages the same way `list_invoices` does, with `limit` and `offset`.
 
+## Stopping and resuming the reading
+
+`update_company` with `received_sync_enabled` set to `false` stops every read of received
+NF-e, scheduled and manual: nothing new is stored or billed, and the documents already
+received stay listed. Set to `true` it resumes from where it stopped. Only the company's
+owner may change it, and only when the person asks for it. Until it is back on,
+`sync_received_invoices` reads nothing.
+
 ## Downloading the full XML
 
 `get_received_invoice_xml` with the access key returns the stored `procNFe`. Downloading is
