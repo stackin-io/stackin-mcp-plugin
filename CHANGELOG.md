@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.14.0 — 2026-12-31
+
+### Bug Fixes
+- **manifests:** sync manifest versions to 1.13.0 (#137) (#138)
+
+### Docs
+- **skills:** describe supply_place_indicator as reserved (#140)
+
 ## v1.13.0 — 2026-12-25
 
 ### Features
