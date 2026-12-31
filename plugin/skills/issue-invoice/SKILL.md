@@ -143,10 +143,22 @@ which — never pick the first.
   offset; defaults to the emission moment and may not be later than it) and
   `contingency_reason` (why, 15 to 256 characters; the API has a default reason) may be sent.
   Both are refused without `contingency`, and only when the person gave them.
+- **`transport`** — NF-e only. `freight_mode` (modFrete): `0` sender, `1` recipient, `2` third
+  party, `3` the sender's own, `4` the recipient's own, `9` none. Ask the person; never infer it.
+  `carrier` names who carries and is sent only with data the person gave, never inferred, and
+  never empty. Every field is optional: `tax_id` (the carrier's CNPJ, never a CPF asked in the chat; left out for a carrier abroad),
+  `name` (2 to 60 characters), `state_registration` (2 to 14 digits or `ISENTO`; needs `state`),
+  `address` and `city` (1 to 60 characters) and `state` (one of the 27 states, or `EX`). The
+  API refuses a carrier with freight `9` (`CARRIER_NOT_ALLOWED_WITHOUT_TRANSPORT`), an
+  `state_registration` without `state` (`CARRIER_STATE_REQUIRED`), freight `3` with a carrier
+  other than the sender (`CARRIER_IS_NOT_THE_SENDER`) and freight `4` with one other than the
+  recipient (`CARRIER_IS_NOT_THE_RECEIVER`): read the refusal, do not work around it. Vehicle and
+  trailer are not accepted. `volumes` is the other optional part.
 - **The reform fields** — NF-e only, each only when the person gave the value; nothing is
   inferred and a field the person did not mention stays out of the call:
-  - On the order: `supply_place_indicator` (cIndOp, six digits; `010104` and `010105` are
-    refused), `advance_payment_keys` (1 to 99 keys of the model 55 NF-es that billed advance
+  - Never send `supply_place_indicator` (cIndOp): it is reserved, and the API accepts no value
+    on an NF-e today.
+  - On the order: `advance_payment_keys` (1 to 99 keys of the model 55 NF-es that billed advance
     payments), `issuer_ibs_cbs_regime` (`"1"` to `"4"`: `"1"` only for CRT 1 or 2, the others
     only for CRT 3), `issuer_suframa_registration` (8 or 9 digits) and the payment list (1 to 99
     entries of `transaction_id`, `method`, `receiver_tax_id`, `psp_tax_id_root`).
@@ -156,7 +168,8 @@ which — never pick the first.
     `ibs_rate` where the issuer's regime asks for it).
   - In production, `issuer_ibs_cbs_regime`, the payment list, `simples_activity`, the net
     values and `simples_national` are refused before 2026-12-14 (Brasília); homologation takes
-    them now. The other four reach production now.
+    them now. `advance_payment_keys`, `issuer_suframa_registration` and `referenced_document`
+    reach production now.
 - **The NFS-e fields of NT 009** — homologation only, production refuses them, and only when
   the person gave them: the `foreign_trade` documents under `nfse` (`invoice_number`, `invoice_amount`,
   `import_duimp`, `export_due`, `exchange_contract`), `foreign_trade_adjustment` under the `nfse` deductions
