@@ -146,7 +146,7 @@ which — never pick the first.
 - **`transport`** — NF-e only. `freight_mode` (modFrete): `0` sender, `1` recipient, `2` third
   party, `3` the sender's own, `4` the recipient's own, `9` none. Ask the person; never infer it.
   `carrier` names who carries and is sent only with data the person gave, never inferred, and
-  never empty. Every field is optional: `tax_id` (CNPJ or CPF; left out for a carrier abroad),
+  never empty. Every field is optional: `tax_id` (the carrier's CNPJ, never a CPF asked in the chat; left out for a carrier abroad),
   `name` (2 to 60 characters), `state_registration` (2 to 14 digits or `ISENTO`; needs `state`),
   `address` and `city` (1 to 60 characters) and `state` (one of the 27 states, or `EX`). The
   API refuses a carrier with freight `9` (`CARRIER_NOT_ALLOWED_WITHOUT_TRANSPORT`), an
