@@ -143,6 +143,17 @@ which — never pick the first.
   offset; defaults to the emission moment and may not be later than it) and
   `contingency_reason` (why, 15 to 256 characters; the API has a default reason) may be sent.
   Both are refused without `contingency`, and only when the person gave them.
+- **`transport`** — NF-e only. `freight_mode` (modFrete): `0` sender, `1` recipient, `2` third
+  party, `3` the sender's own, `4` the recipient's own, `9` none. Ask the person; never infer it.
+  `carrier` names who carries and is sent only with data the person gave, never inferred, and
+  never empty. Every field is optional: `tax_id` (CNPJ or CPF; left out for a carrier abroad),
+  `name` (2 to 60 characters), `state_registration` (2 to 14 digits or `ISENTO`; needs `state`),
+  `address` and `city` (1 to 60 characters) and `state` (one of the 27 states, or `EX`). The
+  API refuses a carrier with freight `9` (`CARRIER_NOT_ALLOWED_WITHOUT_TRANSPORT`), an
+  `state_registration` without `state` (`CARRIER_STATE_REQUIRED`), freight `3` with a carrier
+  other than the sender (`CARRIER_IS_NOT_THE_SENDER`) and freight `4` with one other than the
+  recipient (`CARRIER_IS_NOT_THE_RECEIVER`): read the refusal, do not work around it. Vehicle and
+  trailer are not accepted. `volumes` is the other optional part.
 - **The reform fields** — NF-e only, each only when the person gave the value; nothing is
   inferred and a field the person did not mention stays out of the call:
   - Never send `supply_place_indicator` (cIndOp): it is reserved, and the API accepts no value
