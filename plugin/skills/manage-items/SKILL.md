@@ -56,6 +56,16 @@ the same call twice never makes two items. A `code` that belongs to a *different
 refused with that item's id — read it with `get_item`, show it to the person, and update that
 one instead.
 
+## Saving many at once
+
+`save_items` creates or updates up to 1000 items in one call, matching each entry the way
+`save_item` does; a field left empty never erases a saved value. Run it with `dry_run` true
+first (the default): it writes nothing and answers a preview and a `preview_token`. Show the
+preview, and only after the person agrees send the same items with `dry_run` false and that
+token; it is refused if the catalog changed since. Entries with a problem are left out and
+listed with the reason, and the rest are one batch the company can undo on the dashboard for
+90 days. Confirm any code you inferred with the person first; nothing here issues a document.
+
 ## Fixing one
 
 `save_item` with `item_id` updates that item, and **only the fields sent change**. The result
@@ -84,6 +94,23 @@ movement. Authorized NF-e lines move stock by themselves.
 `list_pos_sales` lists the sales the company's points of sale recorded, with their items,
 payments and NFC-e state, filtered by `status`, `nfce_state` and the `sold_from` and
 `sold_to` dates. It only reads: it changes no sale and no stock. Amounts are in cents.
+
+## Copying between environments
+
+`start_environment_copy` builds a preview of copying the company's items, clients or both
+from `source` to `target` (`homologation` or `production`, never the same) and writes nothing
+at the target. `item_ids` and `client_ids` narrow it to chosen records; without them, all of
+the type. It needs the company owner's production credential, and one copy is open per
+company. Notes, numbering, certificates and stock are not copied, nothing is deleted at the
+target, and an empty value at the source never erases the target's.
+
+`get_environment_copy` reads it: `view` `status` while it is `previewing` or `applying`,
+`rows` for each record with what it would do (`create`, `update`, `unchanged`, `skip`) and
+why, and `list` for the last 20 copies. Show the person the counts and the skipped rows.
+`confirm_environment_copy` applies a copy that is `ready`, only with `confirm` true after the
+person agreed; copied clients cannot be undone. `cancel_environment_copy` gives up an open
+copy and undoes nothing already written. `not_found` counts records absent at the source:
+tell the person, they are not the same as `left_out`.
 
 ## Issuing from the catalog
 
