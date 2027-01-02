@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.14.1 — 2027-01-02
+
+### Docs
+- **skills:** imagens de item na skill manage-items (#144)
+
 ## v1.14.0 — 2026-12-31
 
 ### Bug Fixes
