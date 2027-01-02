@@ -102,7 +102,7 @@ descrição de uma ferramenta não carrega sozinha.
 | `fiscal-lookup` | Resolve um NCM, CFOP ou CEST antes de emitir e simula IBS/CBS |
 | `taxpayer-lookup` | Confirma de quem é um CNPJ |
 | `manage-clients` | Busca, salva e corrige os clientes salvos |
-| `manage-items` | Busca, salva e corrige o catálogo de produtos e serviços |
+| `manage-items` | Busca, salva e corrige o catálogo de produtos e serviços e as imagens de cada item |
 | `select-company` | Escolhe para qual empresa uma chamada age quando uma conexão cobre várias |
 | `account-billing` | Lê o plano, o uso, o extrato de créditos e os pacotes à venda; nunca compra créditos nem muda de plano |
 | `notifications` | Lê a caixa de entrada, não lidas primeiro, e marca como lida só quando pedido |
