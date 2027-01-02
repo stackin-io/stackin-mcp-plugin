@@ -1,6 +1,6 @@
 ---
 name: manage-items
-description: Find, read, save and fix the company's catalog of products and services — the lines reused between issuances — without issuing anything.
+description: Find, read, save and fix the company's catalog of products and services, and manage the images of each item — the lines reused between issuances — without issuing anything.
 ---
 
 # The company's catalog
@@ -119,10 +119,43 @@ wins. See `issue-invoice`. Two refusals worth reading, not working around: a ser
 or a product on an NFS-e (`ITEM_KIND_MISMATCH`), and a tax situation that needs a base and a
 rate the catalog does not keep (`ITEM_TAX_REQUIRED`), where the line has to send its own `tax`.
 
+## Images
+
+An item holds up to 10 images, one of them the primary. `item_images` manages them; the
+`action` says what it does, and `item_id` is always required:
+
+- `list` reads the gallery. Reading needs `item:read`, or `product:read` or `service:read` by the item's kind.
+- `add_url` with `url` asks the API to download a public image. `source` is `manual`
+  (default), `nuvemshop`, `yampi`, `wix`, `shopify` or `woocommerce`; `external_reference`
+  is the image's id in that store; `is_primary` makes it the primary one. The same image
+  (same bytes, or same `source` and `external_reference`) is kept once: the answer says it
+  already existed.
+- `order` with `image_ids` sets the gallery order; every image of the item goes in, once each.
+- `primary` with `image_id` makes that image the primary one.
+- `delete` with `image_id` removes it; removing the primary promotes the next one. It
+  needs `confirm=true`, sent only after the person said yes to that removal.
+
+Everything but `list` changes the catalog, needs `item:write`, or `product:write` or
+`service:write` by the item's kind, and should be confirmed with the person first. The connection sends no files: only an https
+URL on the public internet.
+
+JPEG, PNG or WebP only. JPEG and PNG up to 4096 x 4096 pixels, WebP up to 2048 x 2048,
+5 MB from a URL; animated images are refused. The `url` of each
+image is signed and valid for one hour: never save it, read the item again. `get_item` and
+`list_items` carry `images` and `primary_image_url`.
+
+Read `enabled` on the `list` answer before sending. While it is false the API answers 503
+`ITEM_IMAGES_UNAVAILABLE` to sending and removing: tell the person the feature is not
+available yet and do not insist. A 503 while `enabled` is true means the API is busy or the
+storage failed for a moment: try again later. A full gallery is refused with
+`ITEM_IMAGE_LIMIT_REACHED`: remove one first, with the person's yes. Sending is limited to
+120 requests per minute per company.
+
 ## What not to do
 
 - Do not save an NCM, a CFOP or a tax situation you inferred. A `classify_item` suggestion is
   a suggestion: show it, and save it only after the person confirms it. The next invoice
   will trust it.
 - Do not create a second item for one that is only deactivated, or only on another page.
+- Do not offer to upload a file or to fetch a URL that is not a public https image.
 - Do not save an item to work around a lookup: classification belongs to `fiscal-lookup`.

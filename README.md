@@ -508,7 +508,7 @@ descrição de uma ferramenta não carrega sozinha.
 | `fiscal-lookup` | Resolver um NCM, CFOP ou CEST antes de emitir, tratar uma sugestão de `classify_item` como sugestão e simular IBS/CBS com `calculate_ibs_cbs` |
 | `taxpayer-lookup` | Confirmar de quem é um CNPJ e por que um 404 não significa CNPJ inválido |
 | `manage-clients` | Buscar, salvar e corrigir os clientes salvos da empresa e por que um duplicado é recusado |
-| `manage-items` | Buscar, salvar e corrigir o catálogo de produtos e serviços da empresa e emitir a partir dele com `item_id` |
+| `manage-items` | Buscar, salvar e corrigir o catálogo de produtos e serviços da empresa e emitir a partir dele com `item_id`; listar, enviar por URL, ordenar, definir a principal e remover as imagens de cada item com `item_images` |
 | `select-company` | Escolher para qual empresa uma chamada age quando uma conexão cobre várias e ver os apps conectados a ela |
 | `account-billing` | Ler o perfil da pessoa, o plano e o uso da conta, o extrato de créditos e os pacotes à venda; nunca comprar créditos nem mudar de plano |
 | `notifications` | Ler a caixa de entrada, não lidas primeiro, e marcar como lida só quando pedido |

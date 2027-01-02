@@ -20,7 +20,7 @@ tool description cannot: the order of operations or a fiscal rule.
 | `fiscal-lookup` | Resolve an NCM, CFOP or CEST before it goes on a document; `classify_item` only suggests; `calculate_ibs_cbs` simulates IBS/CBS |
 | `taxpayer-lookup` | Confirm who a tax id belongs to before invoicing them |
 | `manage-clients` | Find, read, save and fix the company's saved clients |
-| `manage-items` | Find, read, save and fix the company's catalog of products and services |
+| `manage-items` | Find, read, save and fix the company's catalog of products and services, and the images of each item |
 | `select-company` | Pick which company a call acts for when one connection covers several, and see the apps connected to a company |
 | `account-billing` | Read the profile, plan, usage, credit ledger and credit packs with `get_account` and `get_billing`; never buys or changes a plan |
 | `notifications` | Read the inbox with `notifications`, and mark read only when asked |
